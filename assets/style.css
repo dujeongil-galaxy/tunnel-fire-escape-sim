@@ -71,6 +71,7 @@ button.opt .idx{color:var(--dim);font-size:12px;margin-right:8px;font-variant-nu
 .verdict.bad .tag{color:var(--bad);font-size:22px;font-weight:600;margin-bottom:8px}
 .verdict.good .tag{color:var(--ok);font-size:22px;font-weight:600;margin-bottom:10px}
 .verdict p{margin:0 0 10px;font-size:14.5px;color:#b9bec9}
+.verdict p.advice{margin:0;padding:10px 12px;border-left:2px solid rgba(229,72,77,.6);background:rgba(229,72,77,.08);border-radius:0 8px 8px 0;color:#e7e9ee;font-size:15px}
 .verdict p:last-child{margin-bottom:0}
 .verdict .meta{font-size:12px;color:#6d7380;margin-top:14px;letter-spacing:.06em}
 /* 评级大字 */

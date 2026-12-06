@@ -136,7 +136,7 @@ async function run(lang, script, opts){
     tip: (registry["achTip"]._text || "").replace(/\s+/g, " ").slice(-42),
     steam: steamEl ? steamEl._html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() : "（无新解锁面板）",
     star: registry["starNote"]._text.replace(/\s+/g, " ").slice(0, 40),
-    verdict: box ? (box.className || "") + " | " + (box._html || "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").slice(0, 70) : "无",
+    verdict: box ? (box.className || "") + " | " + (box._html || "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").slice(0, 400) : "无",
     ach: registry["achCount"]._text,
     links: registry["links"]._html || "",
     keys: Object.keys(store)

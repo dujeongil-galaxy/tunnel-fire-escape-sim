@@ -17,7 +17,7 @@ A browser-only, zero-dependency text simulation about escaping a coach fire insi
 
 It is **not** a reconstruction of any real accident and does not depict real victims. The scenario is fictional; the escape facts are general coach and tunnel fire-safety practice.
 
-- **53 nodes**, 16 endings — **1** of them is survival.
+- **54 nodes**, 18 endings — **1** of them is survival.
 - **Three difficulty tiers** with different timer rules.
 - **A different main line every run**: which way the smoke comes in, whether the door opens at all, how many windows can be opened, **which side the cross passage is on and how far**, whether the release knob is still intact, and the order of the options — so the "right answer" from last run is often wrong this run. The opening screen shows this run's layout; read it before you move.
 - **90 seconds, hard.** Past 90 s you are dead — no 95, no 100. Real smoke does not grant a grace period.
@@ -101,7 +101,7 @@ MIT License.
 
 它不是任何真实事故的还原，也不指涉真实遇难者。场景虚构，逃生知识点取自通用的客运与隧道消防安全常识。
 
-- **53 个节点、16 种结局**，只有 **1 种**能活着走出去。
+- **54 个节点、18 种结局**，只有 **1 种**能活着走出去。
 - **三档难度**，计时规则不同。
 - **每一局的主线都不一样**：烟从车头还是车尾灌进来、车门到底能不能开（能开 / 变形卡死 / 应急阀本来就被拧断）、有几扇可开启逃生窗、**绿门在左侧右侧还是身后、离你多远**、**应急阀旋钮有没有被人拧断**，连选项的排列顺序都是随机的。上一局的正确答案，这一局经常是死的。开局那排车况卡片就是本局布置，先读再动。
 - **90 秒是硬死线**：超过 90 秒就是死了，没有 95 秒、100 秒这种缓冲。真实的烟不会因为你「快到了」多给你五秒。

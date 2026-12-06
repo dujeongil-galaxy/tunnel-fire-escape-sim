@@ -68,7 +68,8 @@ var G = {
   at_door:{w:22, sm:10, ch:[{k:0,n:"valve",cost:8},{k:1,n:"d_wait_driver",cost:14,sm:12},{k:2,n:"hammer",cost:10,sm:8}]},
   valve:{w:22, v:function(){ return (!RUN.valveOk || RUN.doorState === "dead") ? "broken" : "ok"; },
     ch:function(){
-      if(!RUN.valveOk) return [{k:0,n:"hammer",cost:14,sm:10},{k:1,n:"d_pull",cost:12,sm:12}];
+      // 注意：这里必须和上面的变体判定同源，否则会出现"文案说旋钮断子，选项却还是能拧"的空按钮
+      if(!RUN.valveOk || RUN.doorState === "dead") return [{k:0,n:"hammer",cost:14,sm:10},{k:1,n:"d_pull",cost:12,sm:12}];
       return [{k:0,n:"door_open",cost:10},{k:1,n:"pull_retry",cost:12,sm:10},{k:2,n:"hammer",cost:12,sm:8}];
     }},
   pull_retry:{w:18, sm:14, ch:[{k:0,n:"door_open",cost:8,sm:6},{k:1,n:"d_pull",cost:12,sm:14}]},
@@ -78,9 +79,11 @@ var G = {
     ch:function(){
       if(RUN.hammer === "ok") return [{k:0,n:"got_hammer",cost:4}];
       if(RUN.hammer === "tied") return [{k:0,n:"got_hammer",cost:10},{k:1,n:"hammer_help",cost:18,sm:8},{k:2,n:"d_weak",cost:12,sm:10}];
-      return [{k:0,n:"no_hammer",cost:16},{k:1,n:"d_weak",cost:10,sm:10},{k:2,n:"push_window",cost:RUN.window?12:16,sm:RUN.window?0:8}];
+      return [{k:0,n:"no_hammer",cost:16},{k:1,n:"headrest",cost:10,sm:6},{k:2,n:"push_window",cost:RUN.window?12:16,sm:RUN.window?0:8}];
     }},
   no_hammer:{w:20, sm:8, ch:[{k:0,n:"out_window",cost:14},{k:1,n:"d_center",cost:16}]},
+  /* 头枕金属杆：没有锤、也没有灭火器时的兜底破窗手段 */
+  headrest:{w:16, sm:6, ch:[{k:0,n:"out_window",cost:6,sm:2},{k:1,n:"out_window",cost:5,sm:3}]},
   hammer_help:{w:16, sm:10, v:function(){ return RUN.helper ? "helper" : "alone"; },
     ch:function(){
       if(!RUN.helper) return [{k:0,n:"got_hammer",cost:16,sm:10}];
@@ -94,9 +97,9 @@ var G = {
       return a;
     }},
   push_fail:{w:16, sm:10, ch:[{k:0,n:"out_window",cost:10},{k:1,n:"d_center",cost:14}]},
-  push_window:{w:18, sm:10, v:function(){ return (RUN.window && RUN.carried) ? "win" : "nowin"; },
+  push_window:{w:18, sm:10, v:function(){ return (RUN.window && tooled()) ? "win" : "nowin"; },
     ch:function(){
-      if(!RUN.window || !RUN.carried) return [{k:0,n:"no_hammer",cost:14,sm:10},{k:1,n:"d_weak",cost:12,sm:12}];
+      if(!RUN.window || !tooled()) return [{k:0,n:"no_hammer",cost:14,sm:10},{k:1,n:"headrest",cost:8,sm:6}];
       return [{k:0,n:"out_clean",cost:8},{k:1,n:"let_others",cost:16,sm:12}];
     }},
   let_others:{w:14, sm:14, ch:[{k:0,n:"out_clean",cost:12,sm:10},{k:1,n:"d_back",cost:25,sm:20}]},
@@ -129,7 +132,9 @@ G.d_wait_driver.redirect = function(){ return RUN.driver === "helping" ? "driver
 /* 门被撞变形：泄了压也得有人一起顶，一个人推不开 */
 G.door_open.redirect = function(){ return (RUN.doorState === "jam" && !RUN.helper) ? "d_jam" : null; };
 /* 没有锤子（或灭火器罐底）就别谈砸窗：手肘和手机都砸不开钢化玻璃 */
-G.out_window.redirect = function(){ return RUN.carried ? null : "d_weak"; };
+/* 手里有没有能破窗的家伙：锤子、灭火器罐底、或者头枕金属杆 */
+function tooled(){ return !!(RUN && (RUN.carried || RUN.flags.tool === "ext" || RUN.flags.tool === "bar")); }
+G.out_window.redirect = function(){ return tooled() ? null : "d_weak"; };
 
 /* ---------------- 难度 ---------------- */
 var DIFFS = {
@@ -170,7 +175,7 @@ function achData(){ var o = lsGet(K_ACH, {}); return (o && typeof o === "object"
 function endData(){ var a = lsGet(K_END, []); return Array.isArray(a) ? a : []; }
 /* 结局编号用固定顺序，不随收集顺序变化 */
 var END_ORDER = ["safe","d_back","d_phone","d_wait_crowd","d_wait_driver","d_bag","d_pull",
-  "d_weak","d_center","d_hatch","d_fire","d_dark","d_breath","d_knock","d_smoke_generic","d_frozen"];
+  "d_weak","d_center","d_hatch","d_fire","d_dark","d_breath","d_knock","d_smoke_generic","d_frozen","d_timeout","d_jam"];
 function endIndex(id){
   var i = END_ORDER.indexOf(id);
   return i >= 0 ? i + 1 : END_ORDER.length + 1;
@@ -424,7 +429,7 @@ function nodeChoices(id){
 /* 现在你在车厢的哪一块——突发会把你推回/推到另一块，主线随之改道 */
 var REGION_OF = {
   start:"car", sleep:"car", shout:"car", look:"car", bag:"car", alarm:"car",
-  door_help:"car", hammer:"car", no_hammer:"car", hammer_help:"car", got_hammer:"car",
+  door_help:"car", hammer:"car", no_hammer:"car", headrest:"car", hammer_help:"car", got_hammer:"car",
   push_fail:"car", push_window:"car", let_others:"car", hatch:"car", look_back:"car",
   at_door:"door", valve:"door", pull_retry:"door", door_open:"door", wait_aid:"door", driver_helps:"door",
   out_window:"win", out_cut:"tunnel", out_clean:"tunnel", tunnel:"tunnel", cross:"tunnel"
@@ -435,6 +440,7 @@ function markFlags(id){
   if(REGION_OF[id]) RUN.region = REGION_OF[id];
   if(id === "valve") f.valve = true;
   if(id === "got_hammer"){ f.tool = f.tool || "hammer"; RUN.carried = true; }
+  if(id === "headrest"){ f.bar = true; f.tool = f.tool || "bar"; }
   if(id === "no_hammer"){ f.ext = true; f.tool = f.tool || "ext"; }
   if(id === "push_window" && RUN.window) f.window = true;
   if(id === "out_clean" && RUN.window) f.window = true;
@@ -601,6 +607,10 @@ function renderEnd(g, id){
   if(l && l.length){
     html += '<h2 style="margin-top:16px">' + UI.review + "</h2>";
     l.forEach(function(x){ html += "<p>· " + x + "</p>"; });
+  }
+  if(!isGood && P.advice && P.advice[id]){
+    html += '<h2 style="margin-top:16px">' + UI.advice + "</h2>";
+    html += '<p class="advice">→ ' + P.advice[id] + "</p>";
   }
   html += '<div class="meta">' + fmt(UI.meta, {
     d: P.diff[DIFF.key].name, seed: seed,

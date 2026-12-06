@@ -23,6 +23,7 @@ ui:{
   verdictTitle:"RUN RESULT",
   survived:"SURVIVED", died:"DIED",
   statLine:"{t}s elapsed · final smoke density {s}%",
+  advice:"Next run, try this",
   review:"Debrief · what went wrong",
   meta:"Difficulty {d}　·　seed #{seed}　·　endings {a} / {b}",
   steamNew:"{n} achievement(s) unlocked this run",
@@ -104,6 +105,24 @@ ach:[
   ["Veteran Passenger","Hidden achievement."],
   ["Last One Alive","Hidden achievement."]
 ],
+advice:{
+  d_hatch:"The roof hatch opens into the tunnel crown — the hottest, thickest smoke. In a tunnel fire, never go up; go sideways to a cross-passage.",
+  d_wait_driver:"The driver may already be gone. Do not stake your life on someone you cannot see — open it yourself.",
+  d_dark:"Dark is not an exit. Move along the wall, test doors with the back of your hand, count them.",
+  d_frozen:"Freezing is the most expensive choice. Make an imperfect decision within three seconds.",
+  d_bag:"A bag is not worth this. Empty hands, head low, go.",
+  d_pull:"Pulling the handle only fights the latch, not the air pressure. Release the pressure with the red knob above the frame, then push.",
+  d_timeout:"90 seconds is a hard line. Fewer turns, fewer second thoughts, keep it to three moves.",
+  d_wait_crowd:"Everyone piling at one door is a queue for smoke. On entering, count the openings: any openable window, any second door.",
+  d_smoke_generic:"Smoke kills, not flames. Every step, ask: will this make me breathe more of it?",
+  d_back:"Turning back means walking into the smoke. Exits in a tunnel are side cross-passages — find the green door first.",
+  d_knock:"Knocking and shouting buys no air. Find a window or door you can open yourself.",
+  d_weak:"Tempered glass needs a hard point and a corner. No hammer? Grab the extinguisher and strike with the base — not your elbow, phone or heel.",
+  d_fire:"The bright end is the front of the coach, and the fire is there. Follow markings, not brightness — green door, cross-passage.",
+  d_breath:"One lungful of hot smoke puts you down. Stay 30 cm off the floor, cover your mouth, take it one step at a time.",
+  d_center:"The centre is the strongest part. Pick one corner (the lower one), keep hitting it until the whole pane goes.",
+  d_phone:"A phone light in thick smoke mostly reflects back into your eyes. Bend low, follow the wall, feel your way with your feet.",
+},
 nodes:{
 start:{t:"02:17. A long-distance sleeper coach. You are in the {seat}.\n\nA steady shuddering wakes you. Somewhere in the coach a voice mumbles: “Driver — did we blow a tyre?”\n\nYou turn over and look out through the gap in the curtain. Orange light is sweeping across the tunnel wall, patch after patch.\n\nThat is not a lamp.\n\nThirty meters ahead a truck is stopped across the lane, and a stack of woven sacks on its bed is giving off white smoke. The smoke spreads flat along the tunnel ceiling like a grey tongue, and it is crawling toward you from {fire}.",
   c:["Roll over and shut your eyes — the driver hasn't said anything, not my problem","Sit up and open the curtain to see exactly what is ahead","Shout forward: “Driver, what's going on?”"]},
@@ -167,6 +186,8 @@ hammer:{v:{
 no_hammer:{t:"You haul the dry-powder extinguisher out of its bracket. It is heavy, the base a thick steel dish.\n\nSomething from fire training comes back: when you need to break in, the base of an extinguisher works as a hammer.\n\nYou hold the cylinder in both arms and line the base up with a corner of the glass.",
   c:["Strike the four corners with the sharp edge of the base","One big hit straight at the middle"]},
 
+headrest:{t:"You turn, grip the clips at both sides of the headrest, press down and pull the whole thing out with its steel post.\n\nOne end is the square tang that sat in the seat-back; the other is a hollow steel tube, heavy as a pry bar.\n\nThe side window is right in front of you, its glass held by a black rubber seal.",
+  c:["Jam the tube end into the corner seal and lever down hard","Grip the middle and strike the lower corner of the glass"]},
 hammer_help:{v:{
   helper:{t:"A big guy comes over and together you snap the cable tie; the hammer clatters to the floor.\n\nHe picks it up, hands it to you, and goes to check the other pillars.\n\nYou both crowd the same window, getting in each other's way.",
     c:["Let him swing first — I'll check another window","Forget it, I'll do it myself"]},

@@ -15,6 +15,7 @@
     "wait_aid": "walk",
     "hammer": "walk",
     "no_hammer": "walk",
+    "headrest": "walk",
     "hammer_help": "walk",
     "got_hammer": "walk",
     "push_fail": "walk",
@@ -195,11 +196,13 @@
         18
       ],
       "d_weak": [
-        12,
-        10
+        12
       ],
       "no_hammer": [
         16
+      ],
+      "headrest": [
+        10
       ],
       "push_window": [
         16,
@@ -212,6 +215,12 @@
       ],
       "d_center": [
         16
+      ]
+    },
+    "headrest": {
+      "out_window": [
+        6,
+        5
       ]
     },
     "hammer_help": {
@@ -250,8 +259,8 @@
       "no_hammer": [
         14
       ],
-      "d_weak": [
-        12
+      "headrest": [
+        8
       ],
       "out_clean": [
         8
