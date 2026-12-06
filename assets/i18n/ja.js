@@ -31,6 +31,7 @@ ui:{
   starCount:"世界で {n} 人がStar",
   starDone:"提出済み・GitHubの照合待ち",
   starGate:"Starしたアカウントの提出のみ世界ランキングに集計されます",
+  linksTitle:"リンク",
   scoreBtn:"世界ランキングに記録を提出",
   scoreHint:"GitHubアカウントが必要です。入力済みのissueが開くのでSubmitを押すだけ。アカウントごとに1回だけ集計され、StarしているかはGitHubが確認するため、Starしていないアカウントの提出は除外されます。更新は既存のissueを編集してください。",
   pctLocked:"提出するとランキングに反映されます",
@@ -39,6 +40,14 @@ ui:{
 },
 seats:["下段ベッド・通路側","下段ベッド・窓側","上段ベッド・中央","上段ベッド・通路側"],
 cardLabels:["位置","煙","人数"],
+  links:[
+  {n:"ShuangxiuGo",d:"週休2日の評価を検索 — 996や隔週休みを避ける",u:"https://dujeongil-galaxy.github.io/shuangxiugou/"},
+  {n:"トンネル火災 脱出ガイド",d:"鍵を残す理由、避難横坑の位置を1ページで",u:"https://dujeongil-galaxy.github.io/tunnel-fire-escape/"},
+  {n:"鍋に入る前に",d:"痛みについての観察ノート、4言語",u:"https://dujeongil-galaxy.github.io/crab-pain/"},
+  {n:"チェンドゥ・メトロ16年",d:"1路線から758kmへ、路線網の成長を可視化",u:"https://dujeongil-galaxy.github.io/chengdu-metro-16-years/"},
+  {n:"ETC料金の比較",d:"メーカー別のETC開通費とNOA課金方式",u:"https://dujeongil-galaxy.github.io/etc-fee-comparison/"},
+  {n:"プティエン系病院リスト",d:"公開データの整理、受診前の参考に",u:"https://dujeongil-galaxy.github.io/putian-hospital-list/"}
+  ],
 diff:{
   easy:{name:"ゆったり",sub:"ゆっくり読んでいい",note:"文字が出きったあと3秒待ってからタイマー開始。制限時間+45%。"},
   normal:{name:"標準",sub:"読んだら動く",note:"文字が出きって1.5秒後にタイマー開始。制限時間は元の値。推奨。"},

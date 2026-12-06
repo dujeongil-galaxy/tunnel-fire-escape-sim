@@ -31,6 +31,7 @@ ui:{
   starCount:"{n} stars worldwide",
   starDone:"Submitted, awaiting GitHub verification",
   starGate:"Only submissions from accounts that starred the repo are counted",
+  linksTitle:"FRIENDS",
   scoreBtn:"SUBMIT TO GLOBAL BOARD",
   scoreHint:"Needs a GitHub account: it opens a pre-filled issue — just hit Submit. Entries are de-duplicated per account and checked against the repo's stargazers; submissions from accounts that have not starred are ignored. To update, edit your existing issue.",
   pctLocked:"Counted after you submit",
@@ -39,6 +40,14 @@ ui:{
 },
 seats:["lower berth, aisle side","lower berth, window side","upper berth, middle","upper berth, aisle side"],
 cardLabels:["SEAT","SMOKE","PEOPLE"],
+  links:[
+  {n:"ShuangxiuGo",d:"Company ratings for real days off — dodge 996 and six-day weeks",u:"https://dujeongil-galaxy.github.io/shuangxiugou/"},
+  {n:"Tunnel Fire Escape Guide",d:"Why you leave the keys, where the cross-passages are — one page",u:"https://dujeongil-galaxy.github.io/tunnel-fire-escape/"},
+  {n:"Before the Pot",d:"Notes on pain, in four languages",u:"https://dujeongil-galaxy.github.io/crab-pain/"},
+  {n:"Chengdu Metro: 16 Years",d:"From one line to 758 km, a network-growth visualisation",u:"https://dujeongil-galaxy.github.io/chengdu-metro-16-years/"},
+  {n:"ETC Fees, Compared",d:"What each automaker charges to enable ETC and NOA",u:"https://dujeongil-galaxy.github.io/etc-fee-comparison/"},
+  {n:"Putian Hospital List",d:"A public-data list worth checking before you go",u:"https://dujeongil-galaxy.github.io/putian-hospital-list/"}
+  ],
 diff:{
   easy:{name:"LEISURELY",sub:"read at your pace",note:"Text types out, then a 3-second buffer before the timer starts. Time limit +45%."},
   normal:{name:"DEFAULT",sub:"read, then move",note:"Timer starts 1.5s after the text finishes. Original time limits. Recommended."},

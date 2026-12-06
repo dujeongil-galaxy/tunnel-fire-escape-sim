@@ -592,6 +592,19 @@ function paintStarNote(){
   el.textContent = bits.join("　·　");
 }
 
+/* ---------------- 友链 ---------------- */
+function paintLinks(){
+  var box = $("links");
+  if(!box || !P.links || !P.links.length) return;
+  var html = '<h3 class="lhead">' + UI.linksTitle + "</h3><div class=\"lgrid\">";
+  P.links.forEach(function(l){
+    html += '<a class="lcard" href="' + l.u + '" target="_blank" rel="noopener">'
+      + "<b>" + l.n + "</b><span>" + l.d + "</span></a>";
+  });
+  html += "</div>";
+  box.innerHTML = html;
+}
+
 /* ---------------- 开场 ---------------- */
 function paintIntro(){
   document.documentElement.lang = P.meta.html;
@@ -695,6 +708,7 @@ document.addEventListener("DOMContentLoaded", function(){
   sb.addEventListener("click", function(){ setTimeout(loadStars, 1200); });
 
   paintIntro();
+  paintLinks();
   renderAch();
   loadGlobal(function(){ renderAch(); });
   loadStars();

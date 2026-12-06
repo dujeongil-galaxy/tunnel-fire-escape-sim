@@ -28,7 +28,7 @@ function el(id){
 const IDS = ["smokeVal","smokeBar","mindVal","mindBar","clock","step","timerWrap","scene","cards",
   "choices","intro","hud","foot","difTag","begin","achBtn","starBtn","starNote","achModal",
   "achClose","achTitle","achCount","achBar","achTip","achList","langs","diffs","title",
-  "subtitle","intro1","introRule","collect"];
+  "subtitle","intro1","introRule","collect","links"];
 
 function makeGame(langPrefix, opts){
   opts = opts || {};
@@ -129,6 +129,7 @@ async function run(lang, script, opts){
     star: registry["starNote"]._text.replace(/\s+/g, " ").slice(0, 40),
     verdict: box ? (box.className || "") + " | " + (box._html || "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").slice(0, 70) : "无",
     ach: registry["achCount"]._text,
+    links: registry["links"]._html || "",
     keys: Object.keys(store)
   };
 }
@@ -175,4 +176,6 @@ async function run(lang, script, opts){
   console.log("  面板脚注:", g.tip);
   console.log("  Star 提示:", g.star);
   console.log("  本地是否被写入伪造星标:", g.keys.indexOf("tfe_star_v1") >= 0 ? "是 ❌" : "否 ✅");
+  console.log("  友链卡片数:", (g.links.match(/class="lcard"/g) || []).length);
+  console.log("  友链首条:", (g.links.match(/<b>(.*?)<\/b>/) || [,""])[1]);
 })().catch(err => { console.error("RUNTIME ERROR:", err); process.exit(1); });

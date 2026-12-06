@@ -31,6 +31,7 @@ ui:{
   starCount:"全球 {n} 人已 Star",
   starDone:"已提交，等待 GitHub 校验",
   starGate:"只有 Star 过的账号，提交的成绩才计入全球排行",
+  linksTitle:"友 链",
   scoreBtn:"提 交 成 绩 到 全 球 榜",
   scoreHint:"需要 GitHub 账号：会打开一个预填好的 issue 页面，点 Submit 即可。系统按账号去重，并核对你是否 Star 过本仓库，没 Star 的提交不计入排行。想更新成绩请编辑自己那条 issue。",
   pctLocked:"提交后才计入全球排行",
@@ -39,6 +40,14 @@ ui:{
 },
 seats:["下铺，靠过道","下铺，靠窗","上铺，中间","上铺，靠过道"],
 cardLabels:["位置","烟情","人手"],
+  links:[
+  {n:"双休购",d:"查公司双休评级，避雷单休、大小周、996",u:"https://dujeongil-galaxy.github.io/shuangxiugou/"},
+  {n:"隧道火灾怎么逃生",d:"弃车为什么留钥匙、人行横通道在哪，一页讲清",u:"https://dujeongil-galaxy.github.io/tunnel-fire-escape/"},
+  {n:"在它入锅之前",d:"一份关于疼痛的观察笔记，四种语言",u:"https://dujeongil-galaxy.github.io/crab-pain/"},
+  {n:"成都地铁16年",d:"从 1 条线到 758 公里，线网生长可视化",u:"https://dujeongil-galaxy.github.io/chengdu-metro-16-years/"},
+  {n:"买车前算清这笔账",d:"各车企 ETC 开通费与 NOA 收费方式对比",u:"https://dujeongil-galaxy.github.io/etc-fee-comparison/"},
+  {n:"莆田系医院名单",d:"公开数据整理，就医前先查一眼",u:"https://dujeongil-galaxy.github.io/putian-hospital-list/"}
+  ],
 diff:{
   easy:{name:"从容",sub:"慢慢读，不赶你",note:"文字逐字呈现后，再缓冲 3 秒才开始计时；时限放宽 45%。"},
   normal:{name:"默认",sub:"读完就走",note:"文字呈现完毕 + 1.5 秒缓冲开始计时，时限按剧本原值。推荐。"},

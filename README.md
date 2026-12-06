@@ -245,3 +245,15 @@ cd tunnel-fire-escape-sim
 教育・訓練用です。実際の消防訓練の代替ではなく、特定事故の調査結果でもありません。実際の煙に遭ったら、姿勢を低くし、緑の標識に従って横断連絡坑へ。
 
 MITライセンス。
+---
+
+## Friends
+
+Sister sites from the same author, linked both ways:
+
+- [ShuangxiuGo](https://dujeongil-galaxy.github.io/shuangxiugou/) — company ratings for real days off
+- [Tunnel Fire Escape Guide](https://dujeongil-galaxy.github.io/tunnel-fire-escape/) — one-page survival guide for tunnel coach fires
+- [Before the Pot](https://dujeongil-galaxy.github.io/crab-pain/) — notes on pain, four languages
+- [Chengdu Metro: 16 Years](https://dujeongil-galaxy.github.io/chengdu-metro-16-years/) — one line to 758 km, visualised
+- [ETC Fees, Compared](https://dujeongil-galaxy.github.io/etc-fee-comparison/) — what automakers charge for ETC and NOA
+- [Putian Hospital List](https://dujeongil-galaxy.github.io/putian-hospital-list/) — public-data list to check before a visit
