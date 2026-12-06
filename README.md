@@ -63,19 +63,14 @@ Language is auto-detected from the browser, remembered in `localStorage`, and ov
 
 ## Global stats
 
-Completion percentages are aggregated server-side; there is no fake number on the page.
+Percentages are aggregated from GitHub issues by a workflow — **no server, no database, no Cloudflare**, so it works from mainland China.
 
-- Without a backend configured, the game is fully playable and stores achievements locally. Percentages simply do not appear.
-- `assets/config.js` has an `apiBase` field. Point it at a deployed copy of `server/worker.js` (Cloudflare Worker + KV) and the wall starts showing real global rates.
+- Finish a run → click **SUBMIT TO GLOBAL BOARD** → a pre-filled issue opens → hit Submit. That is the whole flow.
+- `.github/workflows/global-stats.yml` scans every issue containing `<!-- TFE:ach=... -->`, merges achievements **per issue author** (one player per account, union across runs), and writes `stats.json`.
+- The page reads `stats.json` from the same origin and renders `count / players` on the wall. Starring the repo is required to see percentages (`starGate` in `assets/config.js`).
+- Nothing is sent silently: no cookie, no IP, no analytics, and no network call at all until you press Submit.
 
-`server/worker.js` exposes:
-
-| Route | Method | Purpose |
-|---|---|---|
-| `/stats` | GET | `{players, ach:{id:count}}` |
-| `/submit` | POST | `{ids:[...]}` — increments counters |
-
-Scores are anonymous: no account, no cookie, no IP stored.
+Editing your own issue updates your row; opening a second one does not create a duplicate player.
 
 ## SEO / discovery
 
@@ -128,12 +123,14 @@ cd tunnel-fire-escape-sim
 
 ## 全球统计
 
-达成率由后端聚合，**页面上不会出现编造的数字**。
+达成率由 GitHub Actions 从 issue 汇总，**不需要服务器、不需要数据库、也不用 Cloudflare**，大陆可直连。
 
-- 不配后端时游戏完全可玩，成就存在本地，只是不显示百分比。
-- `assets/config.js` 里有 `apiBase`，指向部署好的 `server/worker.js`（Cloudflare Worker + KV）即可启用真实全球达成率。
+- 一局结束后点「提交成绩到全球榜」→ 打开一条预填好的 issue → 点 Submit，就完成了。
+- `.github/workflows/global-stats.yml` 扫描所有含 `<!-- TFE:ach=... -->` 的 issue，按 **issue 作者** 去重合并（一个账号算一位玩家，多局取并集），生成 `stats.json`。
+- 页面同源读取 `stats.json`，在成就墙上显示 `达成人数 / 玩家数`；未 Star 时只显示文字门槛，不显示百分比（`assets/config.js` 里的 `starGate`）。
+- 全程不偷传数据：不写 Cookie、不存 IP、不接统计服务，你不点提交，就没有任何网络请求。
 
-匿名统计：不注册、不写 Cookie、不存 IP。
+重复提交请编辑自己那条 issue，不会重复计入玩家数。
 
 ## 免责
 
@@ -180,12 +177,14 @@ cd tunnel-fire-escape-sim
 
 ## 글로벌 통계
 
-달성률은 서버에서 집계되며, **페이지에 가짜 숫자는 표시되지 않습니다**.
+달성률은 GitHub Actions가 issue에서 집계합니다. **서버도, 데이터베이스도, Cloudflare도 필요 없습니다.** 중국 본토에서 바로 접속됩니다.
 
-- 백엔드가 없어도 게임은 완전히 동작하고 업적은 로컬에 저장됩니다. 다만 퍼센트가 나타나지 않습니다.
-- `assets/config.js`의 `apiBase`를 배포한 `server/worker.js`(Cloudflare Worker + KV)로 지정하면 실제 글로벌 달성률이 표시됩니다.
+- 한 판을 마친 뒤 「세계 순위에 기록 제출」을 누르면 미리 채워진 issue가 열리고, Submit만 누르면 끝입니다.
+- `.github/workflows/global-stats.yml`이 `<!-- TFE:ach=... -->`가 들어 있는 모든 issue를 읽어 **issue 작성자별로 중복 제거**(계정당 1명, 여러 판은 합집합)하고 `stats.json`을 만듭니다.
+- 페이지는 같은 출처의 `stats.json`을 읽어 업적 벽에 `달성 인원 / 플레이어 수`를 표시합니다. Star하지 않으면 퍼센트는 보이지 않습니다(`assets/config.js`의 `starGate`).
+- 몰래 보내는 데이터는 없습니다. 쿠키도, IP도, 분석 도구도 없으며 Submit을 누르기 전에는 네트워크 요청 자체가 없습니다.
 
-익명 통계: 가입 없음, 쿠키 없음, IP 저장 없음.
+기록을 갱신하려면 자신의 issue를 수정하세요. 새로 만들면 같은 계정이 중복 집계되지 않습니다.
 
 ## 면책
 
@@ -232,12 +231,14 @@ cd tunnel-fire-escape-sim
 
 ## 世界統計
 
-達成率はサーバー側で集計され、**ページに作り話の数字は出ません**。
+達成率は GitHub Actions が issue から集計します。**サーバーもデータベースも Cloudflare も不要**で、中国本土からもそのまま繋がります。
 
-- バックエンド未設定でもゲームは完全に動作し、実績はローカル保存です。ただし割合は表示されません。
-- `assets/config.js` の `apiBase` に、デプロイした `server/worker.js`（Cloudflare Worker + KV）を指定すると実際の世界達成率が出ます。
+- 1プレイ終了後に「世界ランキングに記録を提出」を押すと、入力済みの issue が開きます。Submit を押せば完了です。
+- `.github/workflows/global-stats.yml` が `<!-- TFE:ach=... -->` を含むすべての issue を読み、**issue 作成者ごとに重複排除**（1アカウント＝1プレイヤー、複数プレイは和集合）して `stats.json` を書き出します。
+- ページは同一オリジンの `stats.json` を読み、実績ウォールに `達成人数 / プレイヤー数` を表示します。Star していない場合は割合を出しません（`assets/config.js` の `starGate`）。
+- 無断送信はありません。Cookie も IP も解析ツールも使わず、Submit を押すまでネットワーク通信は一切発生しません。
 
-匿名統計：登録なし、Cookieなし、IP保存なし。
+記録の更新は自分の issue を編集してください。新規作成しても同じアカウントは重複計上されません。
 
 ## 免責
 

@@ -31,6 +31,10 @@ ui:{
   starCount:"{n} stars worldwide",
   starDone:"Starred — you are counted in global rates",
   starGate:"Star the repo to join the global completion statistics",
+  scoreBtn:"SUBMIT TO GLOBAL BOARD",
+  scoreHint:"Needs a GitHub account: it opens a pre-filled issue — just hit Submit. Entries are de-duplicated per account (one row each); to update, edit your existing issue instead of opening a new one. Percentages appear on the wall about a minute later.",
+  pctLocked:"Star the repo to see global percentages",
+  pctPlayers:"{n} players worldwide",
   foot:"A tunnel coach fire escape training simulation. The scenario is fictional and does not depict any real accident or person.<br>Escape points follow general coach and tunnel fire-safety practice."
 },
 seats:["lower berth, aisle side","lower berth, window side","upper berth, middle","upper berth, aisle side"],

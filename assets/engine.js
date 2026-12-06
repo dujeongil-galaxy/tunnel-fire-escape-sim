@@ -445,9 +445,20 @@ function renderEnd(g, id){
   btn.id = "restart"; btn.textContent = UI.restart;
   btn.onclick = function(){ start(); };
   wrap.appendChild(btn);
-  choicesEl.appendChild(wrap);
 
-  submitGlobal(got);
+  if(CONFIG.statsUrl){
+    var sbtn = document.createElement("button");
+    sbtn.id = "scoreBtn";
+    sbtn.className = "ghost";
+    sbtn.textContent = UI.scoreBtn;
+    sbtn.onclick = function(){ window.open(scoreIssueUrl(), "_blank"); };
+    wrap.appendChild(sbtn);
+    var tip = document.createElement("div");
+    tip.className = "scoretip";
+    tip.textContent = UI.scoreHint;
+    wrap.appendChild(tip);
+  }
+  choicesEl.appendChild(wrap);
 }
 
 /* ---------------- 成就 ---------------- */
@@ -504,10 +515,15 @@ function evaluateEnd(g, id){
 
 function renderAch(){
   var d = achData();
+  var locked = CONFIG.starGate && !starred();
   var got = 0;
   ACH.forEach(function(a){ if(d[a.id]) got++; });
   $("achCount").textContent = got + " / " + ACH.length;
   $("achBar").style.width = (got / ACH.length * 100) + "%";
+  if($("achTip")){
+    $("achTip").textContent = UI.achTip + (locked ? "　·　" + UI.pctLocked
+      : (GLOBAL && GLOBAL.players ? "　·　" + fmt(UI.pctPlayers, {n:GLOBAL.players}) : ""));
+  }
 
   var order = ACH.slice().sort(function(a,b){
     var ua = d[a.id] ? 1 : 0, ub = d[b.id] ? 1 : 0;
@@ -521,7 +537,7 @@ function renderAch(){
     var nm = hid ? "???" : a.name;
     var ds = hid ? UI.achHidden : a.desc;
     var pct = "";
-    if(GLOBAL && GLOBAL.players > 0 && GLOBAL.ach && GLOBAL.ach[a.id] !== undefined){
+    if(!locked && GLOBAL && GLOBAL.players > 0 && GLOBAL.ach && GLOBAL.ach[a.id] !== undefined){
       pct = '<span class="pct">' + (GLOBAL.ach[a.id] / GLOBAL.players * 100).toFixed(1) + "%</span>";
     }
     var when = "";
@@ -535,23 +551,32 @@ function renderAch(){
   $("achList").innerHTML = html;
 }
 
-/* ---------------- 云端统计（可选） ---------------- */
+/* ---------------- 全球统计（GitHub Issue + Actions 聚合，无需任何服务器） ---------------- */
 var GLOBAL = null, STARS = null;
-function apiBase(){ return (CONFIG.apiBase || "").replace(/\/$/, ""); }
+var K_SUBMIT = "tfe_submit_v1";
+function statsSrc(){
+  var u = CONFIG.statsUrl || "";
+  if(!u) return "";
+  return u + (u.indexOf("?") < 0 ? "?" : "&") + "v=" + Math.floor(Date.now() / 300000);
+}
 function loadGlobal(cb){
-  if(!apiBase()){ if(cb) cb(null); return; }
-  fetch(apiBase() + "/stats").then(function(r){ return r.json(); }).then(function(d){
-    GLOBAL = d; if(cb) cb(d);
+  if(!statsSrc()){ if(cb) cb(null); return; }
+  fetch(statsSrc()).then(function(r){ return r.json(); }).then(function(d){
+    GLOBAL = (d && d.players) ? d : null; if(cb) cb(GLOBAL);
   }).catch(function(){ GLOBAL = null; if(cb) cb(null); });
 }
-function submitGlobal(ids){
-  if(!apiBase() || !ids.length) return;
-  try{
-    fetch(apiBase() + "/submit", {
-      method:"POST", headers:{"Content-Type":"application/json"},
-      body: JSON.stringify({ids:ids, lang:LANG, diff:DIFF.key, t:S.t})
-    }).catch(function(){});
-  }catch(e){}
+function scoreIssueUrl(){
+  var ids = Object.keys(achData());
+  var names = ids.map(function(id){ return ACH[ACH_IDX[id]].name; }).join("、");
+  var body =
+    "<!-- TFE:ach=" + ids.join(",") + " -->\n" +
+    "已解锁成就：" + (names || "（无）") + "\n\n" +
+    "难度：" + P.diff[DIFF.key].name + "　用时：" + S.t + " 秒　种子 #" + seed + "\n\n" +
+    "> 系统按 issue 作者去重合并，多局只算一次。想更新成绩请**编辑这条 issue**，不要新建。";
+  var title = "[成绩] " + ids.length + "/" + ACH.length + " · " + new Date().toISOString().slice(0, 10);
+  return "https://github.com/" + CONFIG.repo + "/issues/new?labels=score"
+    + "&title=" + encodeURIComponent(title)
+    + "&body=" + encodeURIComponent(body);
 }
 function loadStars(){
   fetch("https://api.github.com/repos/" + CONFIG.repo)
@@ -676,6 +701,7 @@ document.addEventListener("DOMContentLoaded", function(){
 
   paintIntro();
   renderAch();
+  loadGlobal(function(){ renderAch(); });
   loadStars();
 });
 })();

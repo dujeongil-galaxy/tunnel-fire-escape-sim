@@ -30,8 +30,10 @@ const IDS = ["smokeVal","smokeBar","mindVal","mindBar","clock","step","timerWrap
   "achClose","achTitle","achCount","achBar","achTip","achList","langs","diffs","title",
   "subtitle","intro1","introRule","collect"];
 
-function makeGame(langPrefix){
+function makeGame(langPrefix, opts){
+  opts = opts || {};
   const registry = {};
+  const opened = [];
   IDS.forEach(i => registry[i] = el(i));
   const listeners = {}, store = {};
   const document = {
@@ -51,17 +53,24 @@ function makeGame(langPrefix){
       getItem: k => (k in store ? store[k] : null),
       setItem: (k, v) => { store[k] = String(v); }
     },
-    fetch: () => Promise.reject(new Error("offline"))
+    open: u => { opened.push(u); },
+    fetch: u => {
+      if(opts.stats && String(u).indexOf("stats.json") >= 0){
+        return Promise.resolve({ json: () => Promise.resolve(opts.stats) });
+      }
+      return Promise.reject(new Error("offline"));
+    }
   };
   sandbox.window = sandbox;
   sandbox.window.scrollTo = () => {};
+  if(opts.star){ store["tfe_star_v1"] = String(Date.now()); }
   vm.createContext(sandbox);
   ["assets/i18n/zh.js","assets/i18n/en.js","assets/i18n/ko.js","assets/i18n/ja.js",
    "assets/config.js","assets/engine.js"].forEach(f => {
     vm.runInContext(fs.readFileSync(f, "utf8"), sandbox, { filename: f });
   });
   (listeners["DOMContentLoaded"] || []).forEach(f => f());
-  return { registry, store };
+  return { registry, store, opened };
 }
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -73,8 +82,8 @@ function clickIndex(host, i){
   return true;
 }
 
-async function run(lang, script){
-  const { registry, store } = makeGame(lang);
+async function run(lang, script, opts){
+  const { registry, store, opened } = makeGame(lang, opts);
   registry["diffs"].children[2].onclick();   // 硬核：无打字机、无缓冲
   registry["begin"].onclick();
   const trail = [];
@@ -97,12 +106,27 @@ async function run(lang, script){
   }
   if(registry["starBtn"] && registry["starBtn"].onclick){ registry["starBtn"].onclick(); }
   if(registry["starBtn"] && registry["starBtn"]._h && registry["starBtn"]._h.click){ registry["starBtn"]._h.click(); }
+  await sleep(30);
   const box = registry["choices"].children[0];
   const steamEl = registry["choices"].children.find(c => c.className === "steam");
+  const findById = (node, id) => {
+    if(!node || !node.children) return null;
+    for(const c of node.children){ if(c.id === id) return c; const r = findById(c, id); if(r) return r; }
+    return null;
+  };
+  const sbtn = findById(registry["choices"], "scoreBtn");
+  if(sbtn) sbtn.onclick();
+  const listHtml = registry["achList"]._html || "";
+  const pcts = [...listHtml.matchAll(/>([\d.]+)%</g)].map(m => m[1] + "%");
   return {
     trail,
+    scoreBtn: sbtn ? "有" : "无",
+    scoreUrl: opened.length ? opened[opened.length - 1].slice(0, 88) : "（未触发）",
+    pctCount: pcts.length,
+    pctSample: pcts.slice(0, 4).join(" "),
+    tip: (registry["achTip"]._text || "").replace(/\s+/g, " ").slice(-42),
     steam: steamEl ? steamEl._html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() : "（无新解锁面板）",
-    star: registry["starNote"]._text.replace(/\s+/g, " ").slice(0, 40) || registry["starNote"]._html.replace(/<[^>]+>/g, "").slice(0, 40),
+    star: registry["starNote"]._text.replace(/\s+/g, " ").slice(0, 40),
     verdict: box ? (box.className || "") + " | " + (box._html || "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").slice(0, 70) : "无",
     ach: registry["achCount"]._text,
     keys: Object.keys(store)
@@ -140,4 +164,19 @@ async function run(lang, script){
   const e = await run("ja-JP", [0, 0]);
   console.log("【日语环境】");
   console.log("  结算:", e.verdict.slice(0, 60));
+
+  // 全球统计：有数据 + 已 Star → 应显示百分比与提交按钮
+  const fakeStats = { players: 40, ach: { survive: 12, first_step: 40, die_smoke: 26, fast60: 3 } };
+  const g = await run("zh-CN", [1, 0, 1, 0, 0, 0, 0], { stats: fakeStats, star: true });
+  console.log("【全球统计·已 Star】");
+  console.log("  提交按钮:", g.scoreBtn);
+  console.log("  提交链接:", g.scoreUrl);
+  console.log("  百分比条数:", g.pctCount, "样例:", g.pctSample);
+  console.log("  面板脚注:", g.tip);
+
+  // 未 Star：不应出现百分比
+  const h = await run("zh-CN", [1, 0, 1, 0, 0, 0, 0], { stats: fakeStats, star: false });
+  console.log("【全球统计·未 Star】");
+  console.log("  百分比条数:", h.pctCount, "（应为 0）");
+  console.log("  面板脚注:", h.tip);
 })().catch(err => { console.error("RUNTIME ERROR:", err); process.exit(1); });
