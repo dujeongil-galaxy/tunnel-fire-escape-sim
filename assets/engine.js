@@ -109,6 +109,7 @@ var G = {
   d_smoke_generic:{dead:1}, d_frozen:{dead:1},
   driver_helps:{w:18, sm:6, ch:[{k:0,n:"door_open",cost:12,sm:6},{k:1,n:"door_open",cost:6,sm:4}]}
 };
+G.d_wait_driver.v = function(){ return RUN.driver; };
 G.d_wait_driver.redirect = function(){ return RUN.driver === "helping" ? "driver_helps" : null; };
 
 /* ---------------- 难度 ---------------- */
@@ -256,13 +257,27 @@ var vk = null;
 function nodeText(id){
   var pk = P.nodes[id];
   if(!pk) return "";
-  var t = pk.v ? (pk.v[vk] ? pk.v[vk].t : "") : pk.t;
-  return String(t).replace(/\{seat\}/g, P.seats[RUN.seat]);
+  var t = pk.t;
+  if(pk.v){
+    var entry = pk.v[vk];
+    if(!entry){
+      var keys = Object.keys(pk.v);
+      entry = pk.v[keys[0]];
+    }
+    t = entry ? entry.t : "";
+  }
+  return String(t || "").replace(/\{seat\}/g, P.seats[RUN.seat]);
 }
 function nodeChoices(id){
   var g = G[id], pk = P.nodes[id];
   var logic = (typeof g.ch === "function") ? g.ch() : g.ch;
-  var labels = pk.v ? (pk.v[vk] ? pk.v[vk].c : []) : pk.c;
+  var labels;
+  if(pk.v){
+    var entry = pk.v[vk] || pk.v[Object.keys(pk.v)[0]];
+    labels = (entry && entry.c) || [];
+  }else{
+    labels = pk.c || [];
+  }
   return logic.map(function(x,i){
     return {t: labels[i] || "", n:x.n, cost:x.cost||0, smoke:x.smoke||0};
   });
@@ -310,7 +325,7 @@ function render(id){
     for(var ci=0; ci<3; ci++){
       var d = document.createElement("div");
       d.className = "card";
-      var b = document.createElement("b"); b.textContent = P.ui.cardLabels[ci];
+      var b = document.createElement("b"); b.textContent = P.cardLabels[ci];
       d.appendChild(b); d.appendChild(document.createTextNode(vals[ci]));
       cardsEl.appendChild(d);
     }
@@ -402,7 +417,7 @@ function renderEnd(g, id){
     l.forEach(function(x){ html += "<p>· " + x + "</p>"; });
   }
   html += '<div class="meta">' + fmt(UI.meta, {
-    d: UI.diff[DIFF.key], seed: seed, a: endData().length, b: P.nodes ? 16 : 16
+    d: P.diff[DIFF.key], seed: seed, a: endData().length, b: P.nodes ? 16 : 16
   }) + "</div>";
   box.innerHTML = html;
   choicesEl.innerHTML = "";
@@ -587,7 +602,7 @@ function paintIntro(){
   var box = $("diffs");
   box.innerHTML = "";
   ["easy","normal","hard"].forEach(function(k){
-    var d = DIFFS[k], t = UI.diff[k];
+    var d = DIFFS[k], t = P.diff[k];
     var b = document.createElement("button");
     b.className = "diff";
     b.innerHTML = '<div class="top"><span class="nm">' + t.name + '</span><span class="sb">' + t.sub + "</span></div>"
@@ -637,7 +652,7 @@ function start(){
   $("hud").style.display = "block";
   $("foot").style.display = "block";
   $("foot").innerHTML = UI.foot;
-  $("difTag").textContent = UI.diff[DIFF.key].name;
+  $("difTag").textContent = P.diff[DIFF.key].name;
   cardsEl.innerHTML = "";
   choicesEl.innerHTML = "";
   render("start");

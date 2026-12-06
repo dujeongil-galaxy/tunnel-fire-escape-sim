@@ -54,11 +54,28 @@ langs.forEach(L=>{
   if(I18N[L].seats.length !== 4){ ok=false; console.log(`[${L}] 座位数错误`); }
 });
 
-// 引擎图与语言包对照
+// 引擎图与语言包对照（用花括号深度解析，避免漏掉同一行多个节点）
 const eng = fs.readFileSync(path.join(dir,'engine.js'),'utf8');
-const gKeys = [...eng.matchAll(/^  ([a-z_]+):\{/gm)].map(m=>m[1]).filter(k=>zh[k]);
+function gKeysOf(src){
+  const s = src.indexOf('var G = {');
+  if(s < 0) return [];
+  let i = src.indexOf('{', s), depth = 0, keys = [], start = i + 1;
+  for(; i < src.length; i++){
+    const c = src[i];
+    if(c === '{' || c === '['){ depth++; }
+    else if(c === '}' || c === ']'){ depth--; if(depth === 0) break; }
+    else if(depth === 1 && /[A-Za-z_]/.test(c) && /[\s,{]/.test(src[i-1])){
+      const m = /^([A-Za-z_]+)\s*:/.exec(src.slice(i));
+      if(m){ keys.push(m[1]); i += m[1].length - 1; }
+    }
+  }
+  return [...new Set(keys)];
+}
+const gKeys = gKeysOf(eng).filter(k=>zh[k]);
 console.log('引擎节点:', gKeys.length, ' 语言包节点:', zhKeys.length, ' 已对齐:', gKeys.length);
-const gOnly = gKeys.filter(k=>!zh[k]);
+const gOnly = gKeysOf(eng).filter(k=>!zh[k]);
 if(gOnly.length){ ok=false; console.log('引擎有但语言包没有:', gOnly.join(',')); }
+const missed = zhKeys.filter(k=>!gKeysOf(eng).includes(k));
+if(missed.length){ ok=false; console.log('语言包有但引擎没有:', missed.join(',')); }
 
 console.log(ok ? '✅ 全部一致' : '❌ 存在不一致');
