@@ -63,9 +63,9 @@ cardLabels:["SEAT","SMOKE FROM","DOOR","OPEN WINDOWS","SMOKE","PEOPLE","GREEN DO
   {n:"After the Camps",d:"The 2016 Zhaodong case, documented",u:"https://dujeongil-galaxy.github.io/internet-addiction-camps/"}
   ],
 diff:{
-  easy:{name:"LEISURELY",sub:"read at your pace",note:"Text types out, then a 3-second buffer before the timer starts. Time limit +45%."},
-  normal:{name:"DEFAULT",sub:"read, then move",note:"Timer starts 1.5s after the text finishes. Original time limits. Recommended."},
-  hard:{name:"HARDCORE",sub:"no time to blink",note:"Text appears instantly, timer starts at once, limits cut by 28%, more random events."}
+  easy:{name:"LEISURELY",sub:"read at your pace",note:"Text types out, then a 3-second buffer before the timer starts. The 90-second budget is the same for everyone."},
+  normal:{name:"DEFAULT",sub:"read, then move",note:"Timer starts 1.5s after the text finishes. Standard thinking time per step."},
+  hard:{name:"HARDCORE",sub:"no time to blink",note:"Text appears instantly and the clock runs at once. Thinking time per step is cut by 28%, and events hit more often."}
 },
 ev:[
   "Someone slams into you from the side and whatever you were holding flies out of your hand, bounces twice in the dark and is gone. You have nothing now.",
