@@ -123,6 +123,8 @@ advice:{
   d_center:"The centre is the strongest part. Pick one corner (the lower one), keep hitting it until the whole pane goes.",
   d_phone:"A phone light in thick smoke mostly reflects back into your eyes. Bend low, follow the wall, feel your way with your feet.",
 },
+news:{title:"What's new", kicker:"v30 · 2026-12-06", cta:"Start / continue",
+  items:['Fixed the blank option: after the emergency valve snaps, you no longer get a button numbered 02 with no text on it.','Breaking glass is no longer all-or-nothing: hammer, extinguisher base, or a headrest post all count. Only truly bare hands fail.','New seat-headrest branch: pull the whole headrest out, take the steel post, lever the window corner. One extra step, but it gets you out without a hammer.','Every death screen now ends with a Next run, try this line: one concrete tip for each of the 17 ways to die.','Ending counter fixed: 18 endings now (including the 90-second timeout and the jammed door), no more 17/16.']},
 nodes:{
 start:{t:"02:17. A long-distance sleeper coach. You are in the {seat}.\n\nA steady shuddering wakes you. Somewhere in the coach a voice mumbles: “Driver — did we blow a tyre?”\n\nYou turn over and look out through the gap in the curtain. Orange light is sweeping across the tunnel wall, patch after patch.\n\nThat is not a lamp.\n\nThirty meters ahead a truck is stopped across the lane, and a stack of woven sacks on its bed is giving off white smoke. The smoke spreads flat along the tunnel ceiling like a grey tongue, and it is crawling toward you from {fire}.",
   c:["Roll over and shut your eyes — the driver hasn't said anything, not my problem","Sit up and open the curtain to see exactly what is ahead","Shout forward: “Driver, what's going on?”"]},

@@ -876,6 +876,29 @@ function openAch(){
 }
 
 /* ---------------- 启动 ---------------- */
+/* ---------------- 更新公告（每次刷新都会弹，关掉只对本页有效） ---------------- */
+function paintNews(){
+  var n = P.news, list = $("newsList");
+  if(!n || !list) return;
+  $("newsTitle").textContent = n.title;
+  $("newsKicker").textContent = n.kicker || "";
+  var ul = list;
+  ul.innerHTML = "";
+  (n.items || []).forEach(function(x){
+    var li = document.createElement("li");
+    li.textContent = x;
+    ul.appendChild(li);
+  });
+  $("newsCta").textContent = n.cta || "OK";
+}
+function openNews(){
+  var m = $("newsModal");
+  if(!m) return;
+  paintNews();
+  m.classList.add("on");
+}
+function closeNews(){ $("newsModal").classList.remove("on"); }
+
 function start(){
   stopTimer(); stopTyping();
   seed = (Math.random()*1e9) >>> 0;
@@ -904,11 +927,18 @@ document.addEventListener("DOMContentLoaded", function(){
   $("achModal").addEventListener("click", function(e){ if(e.target === this) this.classList.remove("on"); });
   document.addEventListener("keydown", function(e){ if(e.key === "Escape") $("achModal").classList.remove("on"); });
 
+  var nClose = $("newsClose"), nCta = $("newsCta"), nModal = $("newsModal");
+  if(nClose) nClose.onclick = closeNews;
+  if(nCta) nCta.onclick = closeNews;
+  if(nModal) nModal.addEventListener("click", function(e){ if(e.target === this) closeNews(); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape" && nModal && nModal.classList.contains("on")) closeNews(); });
+
   var sb = $("starBtn");
   sb.href = "https://github.com/" + CONFIG.repo;
   sb.addEventListener("click", function(){ setTimeout(loadStars, 1200); });
 
   paintIntro();
+  openNews();
   paintLinks();
   renderAch();
   loadGlobal(function(){ renderAch(); });
