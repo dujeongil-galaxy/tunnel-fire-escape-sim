@@ -1,6 +1,8 @@
 {
   "players": 0,
   "reports": 0,
+  "rejected": 0,
+  "scanned": 0,
   "stars": 1,
   "skippedNoStar": 0,
   "ach": {
@@ -28,5 +30,6 @@
     "veteran": 0,
     "completionist": 0
   },
+  "board": [],
   "updated": "2026-12-06"
 }
