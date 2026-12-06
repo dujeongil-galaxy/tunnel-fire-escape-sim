@@ -1,6 +1,6 @@
 {
   "players": 1,
-  "reports": 1,
+  "reports": 2,
   "stars": 1,
   "skippedNoStar": 0,
   "ach": {
@@ -17,7 +17,7 @@
     "ext_master": 0,
     "last_out": 0,
     "good_driver": 0,
-    "die_wait": 0,
+    "die_wait": 1,
     "die_door": 0,
     "die_glass": 0,
     "die_smoke": 0,
