@@ -150,7 +150,22 @@ async function run(lang, script, opts){
     if(/卧铺大巴|sleeper coach|침대버스|夜行バス/.test(scene)) return has("窗帘") >= 0 ? has("窗帘") : 0;
     if(/喊醒所有人|wake everyone|모두를 깨|全員を起こ/.test(scene)) return has("喊醒") >= 0 ? has("喊醒") : 0;
     if(/应急阀|emergency release|비상 밸브|非常解放/.test(scene)) return has("应急阀") >= 0 ? has("应急阀") : 0;
-    if(/红色旋钮|red knob|빨간 손잡이|赤いノブ/.test(scene)) return has("转到底") >= 0 ? has("转到底") : (has("安全锤") >= 0 ? has("安全锤") : 0);
+    if(/红色旋钮|red knob|빨간 손잡이|赤いノブ/.test(scene)){
+      const k = ["拧", "turn the red", "돌린다", "回す", "转到底"].map(w => has(w)).filter(i => i >= 0);
+      return k.length ? k[0] : 0;
+    }
+    // 突发后的 resume：文案会告诉你绿门在哪一侧、多远
+    if(/绿门的位置|green door is:|초록 문은|緑のドアは/.test(scene)){
+      const pickOne = (keys) => { for(const k of keys){ const i = has(k); if(i >= 0) return i; } return 0; };
+      if(/：左侧|: left|초록 문은 왼쪽|緑のドアは左側/.test(scene)) return pickOne(["左侧", "left tunnel", "왼쪽 터널", "左のトンネル"]);
+      if(/：右侧|: right|초록 문은 오른쪽|緑のドアは右側/.test(scene)) return pickOne(["右侧", "right tunnel", "오른쪽 터널", "右のトンネル"]);
+      return pickOne(["转身", "Turn around", "돌아서서", "振り返って"]);
+    }
+    // 车窗边：窗框上沿有一排卡扣 → 找能推开的那扇
+    if(/窗框上沿|row of latches|창틀 위쪽|枠の上辺/.test(scene)){
+      const i = has("窗框上沿") >= 0 ? has("窗框上沿") : (has("top of the frame") >= 0 ? has("top of the frame") : (has("위쪽") >= 0 ? has("위쪽") : has("上辺")));
+      return i >= 0 ? i : 0;
+    }
     if(/门“哧|hisses|쉬익|シューッ/.test(scene)) return has("贴着车身") >= 0 ? has("贴着车身") : 0;
     if(/你站在车右侧|You stand on the right|차 오른쪽|車の右側/.test(scene)){
       if(/在你左侧|On your left|왼쪽 터널|左のトンネル/.test(scene)) return has("左侧") >= 0 ? has("左侧") : 0;
@@ -272,12 +287,13 @@ async function run(lang, script, opts){
 
   /* 读牌策略 60 局的死因分布：调平衡用，也确认突发没有把胜率吃到 0 */
   const causes = {};
-  let sAlive = 0;
+  let sAlive = 0, sTimeout = 0;
   for(let i = 0; i < 60; i++){
     const r = await run("zh-CN", smart);
     if(r.verdict.indexOf("verdict good") >= 0){ sAlive++; continue; }
     const cause = (r.verdict.match(/评级是 N。([^。]{0,12})/) || [,"其它"])[1];
     causes[cause] = (causes[cause] || 0) + 1;
+    if(/90 秒到了/.test(r.verdict)) sTimeout++;
   }
-  console.log("【读牌 60 局】生还:", sAlive, " 死因:", Object.entries(causes).map(([k,v]) => k + "×" + v).join(" / "));
+  console.log("【读牌 60 局】生还:", sAlive, " 超时:", sTimeout, " 死因:", Object.entries(causes).map(([k,v]) => k + "×" + v).join(" / "));
 })().catch(err => { console.error("RUNTIME ERROR:", err); process.exit(1); });

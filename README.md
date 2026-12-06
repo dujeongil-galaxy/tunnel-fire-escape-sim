@@ -19,7 +19,7 @@ It is **not** a reconstruction of any real accident and does not depict real vic
 
 - **53 nodes**, 16 endings — **1** of them is survival.
 - **Three difficulty tiers** with different timer rules.
-- **A different main line every run**: which way the smoke comes in, whether the door opens at all, how many windows can be opened, **which side the cross passage is on and how far**, and the order of the options — so the "right answer" from last run is often wrong this run. The opening screen shows this run's layout; read it before you move.
+- **A different main line every run**: which way the smoke comes in, whether the door opens at all, how many windows can be opened, **which side the cross passage is on and how far**, whether the release knob is still intact, and the order of the options — so the "right answer" from last run is often wrong this run. The opening screen shows this run's layout; read it before you move.
 - **90 seconds, hard.** Past 90 s you are dead — no 95, no 100. Real smoke does not grant a grace period.
 - **An event is not a pop-up, it is a branch.** When the hammer is knocked out of your hand, the knob snaps off or your helper is dragged away, the game cuts into its own scene with its own choices. Whatever you do there rewrites where you are standing (car / door / window / tunnel) and what you are holding — and then the main line resumes from *that* state, not from the script it was on. Lose a tool and every route that needed it is gone; keep it and a door that was sealed becomes an option again.
 - **Grades N / R / SR / SSR**, from exit time and how much smoke you took — and grades are computed, never typed.
@@ -103,7 +103,7 @@ MIT License.
 
 - **53 个节点、16 种结局**，只有 **1 种**能活着走出去。
 - **三档难度**，计时规则不同。
-- **每一局的主线都不一样**：烟从车头还是车尾灌进来、车门到底能不能开（能开 / 变形卡死 / 应急阀本来就被拧断）、有几扇可开启逃生窗、**绿门在左侧右侧还是身后、离你多远**，连选项的排列顺序都是随机的。上一局的正确答案，这一局经常是死的。开局那排车况卡片就是本局布置，先读再动。
+- **每一局的主线都不一样**：烟从车头还是车尾灌进来、车门到底能不能开（能开 / 变形卡死 / 应急阀本来就被拧断）、有几扇可开启逃生窗、**绿门在左侧右侧还是身后、离你多远**、**应急阀旋钮有没有被人拧断**，连选项的排列顺序都是随机的。上一局的正确答案，这一局经常是死的。开局那排车况卡片就是本局布置，先读再动。
 - **90 秒是硬死线**：超过 90 秒就是死了，没有 95 秒、100 秒这种缓冲。真实的烟不会因为你「快到了」多给你五秒。
 - **突发不是弹窗，是岔路**：锤子被撞掉、旋钮被拧断、帮手被拽走的那一刻，画面会切进一段独立场景，让你当场做选择。你在那里做的任何选择都会改写你所在的位置（车厢 / 车门 / 车窗 / 隧道）和手上的东西，然后主线从**这个新状态**重新长出去，而不是回到原来那条脚本。工具丢了，靠它的路线就断了；工具抢回来了，本来封死的门又变成可选项。
 - **评级 N / R / SR / SSR**，只看出来的用时和吸进去的烟——评级是算出来的，不是你填的。
@@ -160,7 +160,7 @@ MIT 协议。
 
 - **53개 노드, 16개 엔딩** — 그중 살아 나오는 것은 **1개**.
 - **3단계 난이도**, 타이머 규칙이 다릅니다.
-- **매 판 주 경로가 다릅니다**: 연기가 차 앞/뒤 어디로 들어오는지, 문이 열리는지(열림 / 변형되어 끼임 / 밸브 파손), 열리는 창이 몇 개인지, **초록 문이 왼쪽·오른쪽·뒤쪽 중 어디이며 몇 미터인지**, 선택지 순서까지 매번 달라집니다. 지난 판의 정답이 이번 판에서는 죽는 선택이 됩니다. 시작 화면의 카드가 이번 판의 배치입니다.
+- **매 판 주 경로가 다릅니다**: 연기가 차 앞/뒤 어디로 들어오는지, 문이 열리는지(열림 / 변형되어 끼임 / 밸브 파손), 열리는 창이 몇 개인지, **초록 문이 왼쪽·오른쪽·뒤쪽 중 어디이며 몇 미터인지**, 비상 밸브 손잡이가 아직 멀쩡한지, 선택지 순서까지 매번 달라집니다. 지난 판의 정답이 이번 판에서는 죽는 선택이 됩니다. 시작 화면의 카드가 이번 판의 배치입니다.
 - **90초는 절대선**: 90초를 넘기면 죽습니다. 95초, 100초 같은 유예는 없습니다. 진짜 연기는 "거의 다 왔다"고 5초를 더 주지 않습니다.
 - **돌발 상황은 팝업이 아니라 갈림길입니다**: 망치가 튕겨 나가거나 손잡이가 부러지거나 도와주던 사람이 끌려가는 순간, 화면이 별도의 장면으로 전환되고 그 자리에서 선택해야 합니다. 거기서 고른 것은 당신이 서 있는 위치(차 안 / 문 / 창 / 터널)와 손에 든 것을 바꾸고, 주 경로는 **바뀐 상태에서** 다시 뻗어 나갑니다. 원래 각본으로 돌아가지 않습니다. 도구를 잃으면 그 도구에 기댄 경로가 끊기고, 되찾으면 막혀 있던 문이 다시 선택지가 됩니다.
 - **등급 N / R / SR / SSR** — 나온 시간과 들이마신 연기로만 계산되며, 입력하는 값이 아닙니다.
@@ -217,7 +217,7 @@ MIT 라이선스.
 
 - **53のノード、16のエンディング** — 生きて出られるのは **1つ** だけ。
 - **3段階の難易度**、タイマーの規則が異なります。
-- **毎回メインラインが変わります**：煙が車の前寄り／後ろ寄りのどちらから入るか、ドアが開くか（開く／歪んで噛む／バルブ破損）、開く窓が何枚か、**緑のドアが左・右・後方のどこで何メートル先か**、選択肢の並び順まで毎回ランダムです。前回の正解が今回は死に直結します。開始画面のカードが今回の配置です。
+- **毎回メインラインが変わります**：煙が車の前寄り／後ろ寄りのどちらから入るか、ドアが開くか（開く／歪んで噛む／バルブ破損）、開く窓が何枚か、**緑のドアが左・右・後方のどこで何メートル先か**、非常バルブのノブが折られていないか、選択肢の並び順まで毎回ランダムです。前回の正解が今回は死に直結します。開始画面のカードが今回の配置です。
 - **90秒は絶対の線**：90秒を超えたら死です。95秒も100秒もありません。本物の煙は「もうすぐ着く」からといって5秒をくれません。
 - **突発イベントはポップアップではなく分岐です**：ハンマーが弾き飛ばされ、ノブが折れ、助けてくれた人が引き離された瞬間、画面は独立した場面に切り替わり、その場で選ばされます。そこで選んだことは、あなたが立っている場所（車内／ドア／窓／トンネル）と手にしているものを書き換え、メインラインは**その新しい状態から**伸び直します。元の脚本には戻りません。道具を失えばそれに頼った経路は切れ、取り戻せば塞がれていたドアがまた選択肢になります。
 - **評価は N / R / SR / SSR** — 出た時間と吸った煙だけで決まり、入力する値ではありません。

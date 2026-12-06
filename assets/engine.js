@@ -247,61 +247,61 @@ function pickEvent(){
    突发不是"加个提示"：它会插进一段独立场景，你的选择改状态、也改你在车里的位置，
    结束后接回 resume —— 由当前状态重新决定主线往哪走。 */
 G.e0 = {ev:1, w:18, ch:[
-  {k:0, n:"resume", cost:10, sm:8,  do:function(){ if(R() < 0.45){ RUN.carried = true; RUN.hammer = "ok"; RUN.region = "car"; } else { RUN.carried = false; RUN.region = "car"; } }},
-  {k:1, n:"resume", cost:9,  sm:6,  do:function(){ RUN.carried = false; RUN.flags.tool = "ext"; RUN.region = "car"; }}
+  {k:0, n:"resume", cost:7, sm:8,  do:function(){ if(R() < 0.45){ RUN.carried = true; RUN.hammer = "ok"; RUN.region = "car"; } else { RUN.carried = false; RUN.region = "car"; } }},
+  {k:1, n:"resume", cost:6,  sm:6,  do:function(){ RUN.carried = false; RUN.flags.tool = "ext"; RUN.region = "car"; }}
 ]};
 G.e1 = {ev:1, w:18, ch:[
-  {k:0, n:"resume", cost:12, sm:16, do:function(){ RUN.region = "car"; }},
-  {k:1, n:"resume", cost:6,  sm:26, do:function(){ RUN.region = "car"; }},
-  {k:2, n:"resume", cost:10, sm:10, do:function(){ RUN.region = "car"; }}
+  {k:0, n:"resume", cost:8, sm:16, do:function(){ RUN.region = "car"; }},
+  {k:1, n:"resume", cost:5,  sm:26, do:function(){ RUN.region = "car"; }},
+  {k:2, n:"resume", cost:7, sm:10, do:function(){ RUN.region = "car"; }}
 ]};
 G.e2 = {ev:1, w:18, ch:[
-  {k:0, n:"resume", cost:11, sm:12, do:function(){ RUN.doorState = "jam"; RUN.region = "door"; }},
-  {k:1, n:"resume", cost:8,  sm:8,  do:function(){ RUN.region = "win"; }}
+  {k:0, n:"resume", cost:7, sm:12, do:function(){ RUN.doorState = "jam"; RUN.region = "door"; }},
+  {k:1, n:"resume", cost:6,  sm:8,  do:function(){ RUN.region = "win"; }}
 ]};
 G.e3 = {ev:1, w:18, ch:[
-  {k:0, n:"resume", cost:10, sm:12, do:function(){ if(R() < 0.40){ RUN.window = true; RUN.winOpen = 1; } RUN.region = "win"; }},
-  {k:1, n:"resume", cost:8,  sm:6,  do:function(){ RUN.region = "door"; }}
+  {k:0, n:"resume", cost:7, sm:12, do:function(){ if(R() < 0.40){ RUN.window = true; RUN.winOpen = 1; } RUN.region = "win"; }},
+  {k:1, n:"resume", cost:6,  sm:6,  do:function(){ RUN.region = "door"; }}
 ]};
 G.e4 = {ev:1, w:18, ch:[
-  {k:0, n:"resume", cost:12, sm:14, do:function(){ RUN.helper = true; RUN.region = "car"; }},
+  {k:0, n:"resume", cost:8, sm:14, do:function(){ RUN.helper = true; RUN.region = "car"; }},
   {k:1, n:"resume", cost:4,  sm:4,  do:function(){ RUN.helper = false; RUN.region = "car"; }}
 ]};
 G.e5 = {ev:1, w:18, ch:[
-  {k:0, n:"resume", cost:10, sm:8,  do:function(){ RUN.lit = false; }},
-  {k:1, n:"resume", cost:6,  sm:14, do:function(){ RUN.lit = false; }},
-  {k:2, n:"resume", cost:14, sm:4,  do:function(){ RUN.lit = false; }}
+  {k:0, n:"resume", cost:7, sm:8,  do:function(){ RUN.lit = false; }},
+  {k:1, n:"resume", cost:5,  sm:14, do:function(){ RUN.lit = false; }},
+  {k:2, n:"resume", cost:9, sm:4,  do:function(){ RUN.lit = false; }}
 ]};
 G.e6 = {ev:1, w:18, ch:[
-  {k:0, n:"resume", cost:8,  sm:10, do:function(){}},
-  {k:1, n:"resume", cost:12, sm:4,  do:function(){}},
-  {k:2, n:"resume", cost:16, sm:12, do:function(){}}
+  {k:0, n:"resume", cost:6,  sm:10, do:function(){}},
+  {k:1, n:"resume", cost:8, sm:4,  do:function(){}},
+  {k:2, n:"resume", cost:10, sm:12, do:function(){}}
 ]};
 
 /* 突发之后接回这里：文本和选项都由当前状态决定，主线在这里重新分叉 */
 G.resume = {w:20, v:function(){ return RUN.region; },
   ch:function(){
     if(RUN.region === "door") return [
-      {k:0, n:"valve", cost:8, sm:6},
-      {k:1, n:"hammer", cost:10, sm:8},
-      {k:2, n:"pull_retry", cost:12, sm:10}
+      {k:0, n:"valve", cost:6, sm:6},
+      {k:1, n:"hammer", cost:8, sm:8},
+      {k:2, n:"pull_retry", cost:9, sm:10}
     ];
     if(RUN.region === "win") return [
-      {k:0, n:"push_window", cost:8, sm:6},
-      {k:1, n:"out_window", cost:10, sm:8},
-      {k:2, n:"at_door", cost:10, sm:8}
+      {k:0, n:"push_window", cost:6, sm:6},
+      {k:1, n:"out_window", cost:8, sm:8},
+      {k:2, n:"at_door", cost:8, sm:8}
     ];
     if(RUN.region === "tunnel") return [
-      {k:0, n: RUN.crossSide === "left"  ? "cross" : "d_dark",  cost: RUN.crossSide === "left"  ? 8 : 12, sm:8},
-      {k:1, n: RUN.crossSide === "right" ? "cross" : "d_dark",  cost: RUN.crossSide === "right" ? 8 : 12, sm:8},
-      {k:2, n: RUN.crossSide === "behind"? "cross" : "d_back",  cost: RUN.crossSide === "behind"? 9 : 20, sm:9},
-      {k:3, n:"d_fire", cost:10, sm:14}
+      {k:0, n: RUN.crossSide === "left"  ? "cross" : "d_dark",  cost: RUN.crossSide === "left"  ? 6 : 10, sm:8},
+      {k:1, n: RUN.crossSide === "right" ? "cross" : "d_dark",  cost: RUN.crossSide === "right" ? 6 : 10, sm:8},
+      {k:2, n: RUN.crossSide === "behind"? "cross" : "d_back",  cost: RUN.crossSide === "behind"? 7 : 16, sm:9},
+      {k:3, n:"d_fire", cost:8, sm:14}
     ];
     return [
-      {k:0, n:"hammer", cost:10, sm:8},
-      {k:1, n:"at_door", cost:8, sm:6},
-      {k:2, n:"alarm", cost:8, sm:4},
-      {k:3, n:"hatch", cost:14, sm:14}
+      {k:0, n:"hammer", cost:8, sm:8},
+      {k:1, n:"at_door", cost:7, sm:6},
+      {k:2, n:"alarm", cost:7, sm:4},
+      {k:3, n:"hatch", cost:10, sm:14}
     ];
   }};
 
@@ -476,7 +476,8 @@ function render(id){
       fmt(UI.winCount, {n: RUN.winOpen}),
       RUN.smokeRate >= 1.15 ? P.ui.smokeFast : (RUN.smokeRate <= 0.9 ? P.ui.smokeSlow : P.ui.smokeNormal),
       RUN.helper ? P.ui.helperYes : P.ui.helperNo,
-      sideWord + " " + RUN.crossDist + "m"
+      sideWord + " " + RUN.crossDist + "m",
+      RUN.valveOk ? P.ui.valveOk : P.ui.valveDead
     ];
     for(var ci=0; ci<vals.length; ci++){
       var d = document.createElement("div");

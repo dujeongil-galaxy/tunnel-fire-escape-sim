@@ -45,13 +45,14 @@ ui:{
   sideLeft:"left", sideRight:"right", sideBehind:"back the way you came",
   fireFront:"the front of the bus", fireRear:"the rear of the bus",
   doorOk:"opens", doorJam:"buckled, jammed", doorDead:"release valve destroyed",
+  valveOk:"knob intact", valveDead:"knob already snapped off",
   winCount:"{n}",
   toolNone:"your hands are empty", toolHammer:"you have a safety hammer", toolExt:"you are carrying a fire extinguisher",
   regionCar:"in the aisle", regionDoor:"at the door", regionWin:"at a window", regionTunnel:"outside the coach",
   foot:"A tunnel coach fire escape training simulation. The scenario is fictional and does not depict any real accident or person.<br>Escape points follow general coach and tunnel fire-safety practice."
 },
 seats:["lower berth, aisle side","lower berth, window side","upper berth, middle","upper berth, aisle side"],
-cardLabels:["SEAT","SMOKE FROM","DOOR","OPEN WINDOWS","SMOKE","PEOPLE","GREEN DOOR"],
+cardLabels:["SEAT","SMOKE FROM","DOOR","OPEN WINDOWS","SMOKE","PEOPLE","GREEN DOOR","RELEASE VALVE"],
   links:[
   {n:"ShuangxiuGo",d:"Company ratings for real days off",u:"https://dujeongil-galaxy.github.io/shuangxiugou/"},
   {n:"Dating Data Fact-Check",d:"Fact-checking and scam-prevention guide",u:"https://dujeongil-galaxy.github.io/dating-data-factcheck/"},
@@ -307,14 +308,14 @@ e6:{t:"The aisle ahead is blocked by a suitcase thrown clear of a rack, corner u
   c:["Both hands on the case, vault over it","Squeeze past against the seat legs","Drag the case out of the way first"]},
 
 resume:{v:{
-  car:{t:"You are back in the aisle. {tool}. The smoke is at chest height, and someone is still hammering on the door up front.",
-    c:["Go to the pillar for the safety hammer","Push toward the door","Wake the people still lying down","Climb up and force the roof hatch"]},
-  door:{t:"The door is right here. {tool}. The red thing above the frame is still there.",
-    c:["Reach for the emergency release above the door","Turn and get the safety hammer","Keep beating on the door and shouting for the driver"]},
-  win:{t:"The window frame is right in front of you. {tool}. Beyond the glass is tunnel wall.",
-    c:["Look for the handle of an openable escape window","Hammer the four corners","Go back to the door"]},
-  tunnel:{t:"You are on the kerb outside. Smoke is rolling along the tunnel floor. {tool}.",
-    c:["Feel your way along the left tunnel wall","Feel your way along the right tunnel wall","Turn around and go back the way you came","Run toward the firelight — light means an exit"]}
+  car:{t:"You are back in the aisle, your back against a seat. {tool}. Smoke is at chest height; the door up front is jammed with people, dozens of hands hammering on it.",
+    c:["Reach the pillar and feel for the safety hammer on its rack","Push toward the door","Wake the people still lying down","Stand on a seat back and force the roof hatch"]},
+  door:{t:"You are at the door, face against the gap. {tool}. The red knob above the frame is still there — nobody has turned it, everyone is just beating on the door.",
+    c:["Turn the red knob above the door","Turn back into the coach for the safety hammer","Keep beating on the door and shouting for the driver"]},
+  win:{t:"You are against a window; the tunnel wall is so close you can see the grime on it. {tool}. There is a row of latches along the top of the frame.",
+    c:["Feel along the top of the frame for an escape window that opens","Raise the safety hammer and strike the four corners","Give up on the window and go back to the door"]},
+  tunnel:{t:"You are outside, boots on the kerb, smoke rolling along the floor. {tool}. You remember where the green door is: {side}, about {dist} m away. The bright end is the front of the coach, and that is where the fire is.",
+    c:["Feel your way along the left tunnel wall","Feel your way along the right tunnel wall","Turn around and go back the way you came","Run toward the firelight — light must mean an exit"]}
 }},
 }
 };
