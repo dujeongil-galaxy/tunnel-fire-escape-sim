@@ -31,10 +31,11 @@ body{
 #difTag{font-size:10.5px;padding:1px 6px;border:1px solid var(--line);border-radius:4px;color:var(--dim);letter-spacing:.1em}
 
 /* timer */
-#timerWrap{height:2px;background:#1b1e26;margin-bottom:20px;border-radius:1px;overflow:hidden;opacity:0;transition:opacity .3s}
+#timerWrap{position:sticky;top:0;z-index:20;height:6px;background:#14171d;margin-bottom:18px;border-radius:3px;overflow:hidden;opacity:0;transition:opacity .3s}
 #timerWrap.on{opacity:1}
-#timerWrap > i{display:block;height:100%;width:100%;background:var(--ember);transition:width .1s linear}
-#timerWrap.warn > i{background:var(--bad);box-shadow:0 0 12px rgba(229,72,77,.9)}
+#timerWrap > i{display:block;height:100%;width:100%;border-radius:3px;background:#3fbf8f;box-shadow:0 0 10px rgba(63,191,143,.45);transition:width .1s linear,background .25s}
+#timerWrap.mid > i{background:#e5b454;box-shadow:0 0 10px rgba(229,180,84,.6)}
+#timerWrap.warn > i{background:var(--bad);box-shadow:0 0 14px rgba(229,72,77,.95)}
 
 main{flex:1}
 #scene{white-space:pre-wrap;font-size:16.5px;letter-spacing:.01em;color:var(--text);min-height:40px}

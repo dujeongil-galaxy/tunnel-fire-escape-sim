@@ -356,7 +356,7 @@ var timerId = null, remain = 0, curWait = 0;
 function stopTimer(){
   if(timerId){ clearInterval(timerId); timerId = null; }
   var w = $("timerWrap");
-  w.classList.remove("on","warn");
+  w.classList.remove("on","mid","warn");
   w.firstChild.style.width = "0%";
 }
 function startTimer(sec, onEnd){
@@ -368,7 +368,15 @@ function startTimer(sec, onEnd){
     remain -= 0.1;
     var p = Math.max(0, remain/curWait) * 100;
     bar.style.width = p + "%";
-    if(p < 33){ w.classList.add("warn"); if(RUN) RUN.flags.nervous = true; }
+    /* 三档颜色：充足=绿，过半=黄，见底=红（红档同时标记"慌张"，会影响结局判定用语） */
+    if(p < 33){
+      w.classList.add("warn"); w.classList.remove("mid");
+      if(RUN) RUN.flags.nervous = true;
+    }else if(p < 60){
+      w.classList.add("mid"); w.classList.remove("warn");
+    }else{
+      w.classList.remove("warn"); w.classList.remove("mid");
+    }
     if(remain <= 0){ clearInterval(timerId); timerId = null; onEnd(); }
   }, 100);
 }
