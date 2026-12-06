@@ -372,91 +372,49 @@
     },
     "e0": {
       "resume": [
-        5,
-        4
+        0
       ]
     },
     "e1": {
       "resume": [
-        6,
-        4,
-        5
+        0
       ]
     },
     "e2": {
       "resume": [
-        5,
-        4
+        0
       ]
     },
     "e3": {
       "resume": [
-        5,
-        4
+        0
       ]
     },
     "e4": {
       "resume": [
-        6,
-        3
+        0
       ]
     },
     "e5": {
       "resume": [
-        5,
-        4,
-        6
+        0
       ]
     },
     "e6": {
       "resume": [
-        4,
-        6,
-        7
+        0
       ]
     },
     "resume": {
-      "hammer": [
-        6
-      ],
-      "at_door": [
-        5,
-        6
-      ],
       "alarm": [
-        5
-      ],
-      "hatch": [
-        7
-      ],
-      "valve": [
-        4
-      ],
-      "pull_retry": [
-        6
-      ],
-      "push_window": [
-        4
-      ],
-      "out_window": [
-        6
-      ],
-      "cross": [
-        4,
-        5
-      ],
-      "d_dark": [
-        7
-      ],
-      "d_back": [
-        11
-      ],
-      "d_fire": [
-        6
+        0
       ]
     }
   },
   "jumps": {
+    "resume": [
+      "alarm"
+    ],
     "out_window": [
       "d_weak"
     ],

@@ -194,7 +194,7 @@ function rollRun(){
     driver: (function(){ var q = R(); return q < 0.30 ? "fled" : (q < 0.78 ? "calling" : "helping"); })(),
     helper: R() < 0.60,
     smokeRate: pick([0.82,0.90,1.0,1.08,1.25]),
-    valveOk: true, lit: true, carried:false, path:[], region:"car",
+    valveOk: true, lit: true, carried:false, path:[], region:"car", pendingNode:null, pendingCost:0,
     glow: R() < 0.55,
     eventsFired: 0, eventCap: 2,
     flags:{valve:false, ext:false, window:false, hatch:false, aid:false,
@@ -209,9 +209,13 @@ var EVENTS = [
     ok:function(){ return RUN.carried && RUN.hammer !== "gone" && RUN.region !== "tunnel"; },
     apply:function(){ RUN.hammer = "gone"; RUN.flags.stolen = true; RUN.flags.tool = null; }
   },
-  { /* 1 二次爆燃 */
+  { /* 1 二次爆燃：烟更浓，还烧坏一扇能开的逃生窗——实打实地改掉后续可用的路线 */
     ok:function(){ return true; },
-    apply:function(){ RUN.smokeRate = Math.min(2.4, RUN.smokeRate * 1.6); S.smoke += 6 * RUN.smokeRate; }
+    apply:function(){
+      RUN.smokeRate = Math.min(2.4, RUN.smokeRate * 1.6);
+      S.smoke += 6 * RUN.smokeRate;
+      if(RUN.winOpen > 0){ RUN.winOpen--; RUN.window = RUN.winOpen > 0; }
+    }
   },
   { /* 2 应急阀旋钮被拧断：随时可能发生——文案是"听见前面有人喊"，不再假定你正站在门边 */
     ok:function(){ return RUN.valveOk && !RUN.flags.valve; },
@@ -229,9 +233,10 @@ var EVENTS = [
     ok:function(){ return RUN.lit && RUN.region !== "tunnel"; },
     apply:function(){ RUN.lit = false; }
   },
-  { /* 6 过道被行李堵死：只在车厢内。耗时已经算在下面的分支选项里，不再偷偷扣时间 */
+  { /* 6 过道被行李堵死：只在车厢内。绕行把你推回车厢深处，主线接回时目标节点不变，
+       但可用工具/位置已经变了；耗时算在分支选项里，不再偷偷扣时间 */
     ok:function(){ return RUN.region === "car"; },
-    apply:function(){ S.smoke += 6 * RUN.smokeRate; }
+    apply:function(){ S.smoke += 6 * RUN.smokeRate; RUN.region = "car"; }
   }
 ];
 function pickEvent(){
@@ -245,66 +250,58 @@ function pickEvent(){
 }
 
 /* ---------------- 突发分支 ----------------
-   突发不是"加个提示"：它会插进一段独立场景，你的选择改状态、也改你在车里的位置，
-   结束后接回 resume —— 由当前状态重新决定主线往哪走。 */
+   突发不是"加个提示"：它会插进一段独立场景，你的选择改状态、也改你在车里的位置。
+   过去这里会把你丢回 resume 一组通用选项——那等于把已经答过的问题再问一遍、再卡一次时间。
+   现在事件结束后直接接回"你原本要去的那个节点"：状态已被事件改写，同一个节点会给出不同的分支，
+   主线照样被改写，但你不会再被重复提问。 */
 G.e0 = {ev:1, w:18, ch:[
-  {k:0, n:"resume", cost:7, sm:8,  do:function(){ if(R() < 0.45){ RUN.carried = true; RUN.hammer = "ok"; RUN.region = "car"; } else { RUN.carried = false; RUN.region = "car"; } }},
-  {k:1, n:"resume", cost:6,  sm:6,  do:function(){ RUN.carried = false; RUN.flags.tool = "ext"; RUN.region = "car"; }}
+  /* 锤子已经飞了：摸回去也只在地上摸到别人的鞋。事件后果不还原，只决定你改用哪条路。 */
+  {k:0, n:"resume", cost:0, sm:8,  do:function(){ RUN.carried = false; RUN.flags.tool = null; RUN.region = "car"; }},
+  {k:1, n:"resume", cost:0,  sm:6,  do:function(){ RUN.carried = false; RUN.flags.tool = "ext"; RUN.region = "car"; }}
 ]};
 G.e1 = {ev:1, w:18, ch:[
-  {k:0, n:"resume", cost:8, sm:16, do:function(){ RUN.region = "car"; }},
-  {k:1, n:"resume", cost:5,  sm:26, do:function(){ RUN.region = "car"; }},
-  {k:2, n:"resume", cost:7, sm:10, do:function(){ RUN.region = "car"; }}
+  {k:0, n:"resume", cost:0, sm:16, do:function(){ RUN.region = "car"; }},
+  {k:1, n:"resume", cost:0,  sm:26, do:function(){ RUN.region = "car"; }},
+  {k:2, n:"resume", cost:0, sm:10, do:function(){ RUN.region = "car"; }}
 ]};
 G.e2 = {ev:1, w:18, ch:[
-  {k:0, n:"resume", cost:7, sm:12, do:function(){ RUN.doorState = "jam"; RUN.region = "door"; }},
-  {k:1, n:"resume", cost:6,  sm:8,  do:function(){ RUN.region = "win"; }}
+  {k:0, n:"resume", cost:0, sm:12, do:function(){ RUN.doorState = "jam"; RUN.region = "door"; }},
+  {k:1, n:"resume", cost:0,  sm:8,  do:function(){ RUN.region = "win"; }}
 ]};
 G.e3 = {ev:1, w:18, ch:[
-  {k:0, n:"resume", cost:7, sm:12, do:function(){ if(R() < 0.40){ RUN.window = true; RUN.winOpen = 1; } RUN.region = "win"; }},
-  {k:1, n:"resume", cost:6,  sm:6,  do:function(){ RUN.region = "door"; }}
+  /* 逃生窗把手被拽变形：抢回窗口也开不了，事件后果不还原。 */
+  {k:0, n:"resume", cost:0, sm:12, do:function(){ RUN.region = "win"; }},
+  {k:1, n:"resume", cost:0,  sm:6,  do:function(){ RUN.region = "door"; }}
 ]};
 G.e4 = {ev:1, w:18, ch:[
-  {k:0, n:"resume", cost:8, sm:14, do:function(){ RUN.helper = true; RUN.region = "car"; }},
-  {k:1, n:"resume", cost:4,  sm:4,  do:function(){ RUN.helper = false; RUN.region = "car"; }}
+  /* 帮手已经被拖走：伸手去抓只会多耗几秒，救不回来。事件后果不还原。 */
+  {k:0, n:"resume", cost:0, sm:14, do:function(){ RUN.region = "car"; }},
+  {k:1, n:"resume", cost:0,  sm:4,  do:function(){ RUN.region = "car"; }}
 ]};
 G.e5 = {ev:1, w:18, ch:[
-  {k:0, n:"resume", cost:7, sm:8,  do:function(){ RUN.lit = false; }},
-  {k:1, n:"resume", cost:5,  sm:14, do:function(){ RUN.lit = false; }},
-  {k:2, n:"resume", cost:9, sm:4,  do:function(){ RUN.lit = false; }}
+  {k:0, n:"resume", cost:0, sm:8,  do:function(){ RUN.lit = false; }},
+  {k:1, n:"resume", cost:0,  sm:14, do:function(){ RUN.lit = false; }},
+  {k:2, n:"resume", cost:0, sm:4,  do:function(){ RUN.lit = false; }}
 ]};
 G.e6 = {ev:1, w:18, ch:[
-  {k:0, n:"resume", cost:6,  sm:10, do:function(){}},
-  {k:1, n:"resume", cost:8, sm:4,  do:function(){}},
-  {k:2, n:"resume", cost:10, sm:12, do:function(){}}
+  {k:0, n:"resume", cost:0,  sm:10, do:function(){}},
+  {k:1, n:"resume", cost:0, sm:4,  do:function(){}},
+  {k:2, n:"resume", cost:0, sm:12, do:function(){}}
 ]};
 
-/* 突发之后接回这里：文本和选项都由当前状态决定，主线在这里重新分叉 */
-G.resume = {w:20, v:function(){ return RUN.region; },
-  ch:function(){
-    if(RUN.region === "door") return [
-      {k:0, n:"valve", cost:6, sm:6},
-      {k:1, n:"hammer", cost:8, sm:8},
-      {k:2, n:"pull_retry", cost:9, sm:10}
-    ];
-    if(RUN.region === "win") return [
-      {k:0, n:"push_window", cost:6, sm:6},
-      {k:1, n:"out_window", cost:8, sm:8},
-      {k:2, n:"at_door", cost:8, sm:8}
-    ];
-    if(RUN.region === "tunnel") return [
-      {k:0, n: RUN.crossSide === "left"  ? "cross" : "d_dark",  cost: RUN.crossSide === "left"  ? 6 : 10, sm:8},
-      {k:1, n: RUN.crossSide === "right" ? "cross" : "d_dark",  cost: RUN.crossSide === "right" ? 6 : 10, sm:8},
-      {k:2, n: RUN.crossSide === "behind"? "cross" : "d_back",  cost: RUN.crossSide === "behind"? 7 : 16, sm:9},
-      {k:3, n:"d_fire", cost:8, sm:14}
-    ];
-    return [
-      {k:0, n:"hammer", cost:8, sm:8},
-      {k:1, n:"at_door", cost:7, sm:6},
-      {k:2, n:"alarm", cost:7, sm:4},
-      {k:3, n:"hatch", cost:10, sm:14}
-    ];
-  }};
+/* 突发之后接回"原本要去的节点"，不重新摆一组通用选项。
+   事件已经把状态改写了，同一个节点在这次会给出不同分支——主线照样被改写，
+   但玩家不会被重复问一遍"要不要去拿锤子/要不要去车门"。 */
+G.resume = {redirect:function(){
+  var n = RUN && RUN.pendingNode;
+  if(RUN){
+    /* 事件是零成本插叙：接回时把"原本那一步的动作成本"原样还给目标节点。
+       graph-dump 沙箱里没有 lastCost，typeof 保护住。 */
+    if(typeof lastCost !== "undefined") lastCost = RUN.pendingCost || 0;
+    RUN.pendingNode = null; RUN.pendingCost = 0;
+  }
+  return n || "alarm";
+}};
 
 /* ---------------- HUD ---------------- */
 function mind(){ return Math.max(0, Math.round(100 - S.smoke*1.05)); }
@@ -374,17 +371,24 @@ function hl(s){
 
 /* ---------------- 打字机 ---------------- */
 var typeId = null, pendingCb = null, fullText = "", revealIdx = 0, revealing = false;
+/* 突发事件必须有醒目的标识：样式 .event 一直存在，但过去从未挂到场景上，
+   事件看起来和普通场景一模一样，玩家根本不知道自己撞上了随机事件。 */
+var curIsEvent = false;
+function decorate(text){
+  var h = hl(text);
+  return curIsEvent ? '<div class="event"><b>' + (UI.eventTag || "突 发") + '</b>' + h + '</div>' : h;
+}
 function stopTyping(){ if(typeId){ clearInterval(typeId); typeId = null; } revealing = false; }
 function typeOut(text, cb){
   stopTyping();
   fullText = text; revealIdx = 0;
-  if(!DIFF || DIFF.type === 0){ sceneEl.innerHTML = hl(text); cb(); return; }
+  if(!DIFF || DIFF.type === 0){ sceneEl.innerHTML = decorate(text); cb(); return; }
   revealing = true; sceneEl.textContent = ""; pendingCb = cb;
   typeId = setInterval(function(){
     revealIdx += 1;
     sceneEl.textContent = text.slice(0, revealIdx);
     if(revealIdx >= text.length){
-      sceneEl.innerHTML = hl(text);   // 打完字再上色，避免把标签切碎
+      sceneEl.innerHTML = decorate(text);   // 打完字再上色/挂突发标识，避免把标签切碎
       stopTyping();
       var f = pendingCb; pendingCb = null; if(f) f();
     }
@@ -392,7 +396,7 @@ function typeOut(text, cb){
 }
 function skipTyping(){
   if(!revealing) return;
-  stopTyping(); sceneEl.innerHTML = hl(fullText);
+  stopTyping(); sceneEl.innerHTML = decorate(fullText);
   var f = pendingCb; pendingCb = null; if(f) f();
 }
 
@@ -525,10 +529,22 @@ function render(id){
   if(!g) return;
   cancelPendingArm();
   if(g.redirect){ var r = g.redirect(); if(r) return render(r); }
+  /* 突发是零成本插叙：在"目标节点刚要点亮、还没真正进入"之前插入。
+     记下原本要进入的节点和那一步的动作成本，事件处理完就接回它——
+     已答过的选项不会被重新摆出来，动作秒数也不会重复计。 */
+  if(S.step >= 1 && !g.end && !g.dead && !g.ev && !g.setup){
+    var evIdx = pickEvent();
+    if(evIdx !== null){
+      RUN.pendingNode = id;
+      RUN.pendingCost = lastCost;   // 原目标节点的动作成本，事件结束后原样接回
+      lastCost = 0;
+      return render("e" + evIdx);
+    }
+  }
   if(RUN){
     markFlags(id);
-    RUN.path.push(id + ":" + lastCost);   // 成绩单只认这条轨迹
-    lastCost = 0;
+    RUN.path.push(id + ":" + (g.ev ? 0 : lastCost));  // 事件进入恒为 0，不吞掉动作成本
+    if(!g.ev) lastCost = 0;
   }
 
   locked = false;
@@ -549,7 +565,7 @@ function render(id){
       P.seats[RUN.seat],
       RUN.fire === "front" ? UI.fireFront : UI.fireRear,
       RUN.doorState === "ok" ? UI.doorOk : (RUN.doorState === "jam" ? UI.doorJam : UI.doorDead),
-      fmt(UI.winCount, {n: RUN.winOpen}),
+      RUN.window ? UI.winYes : UI.winNo,
       RUN.smokeRate >= 1.15 ? P.ui.smokeFast : (RUN.smokeRate <= 0.9 ? P.ui.smokeSlow : P.ui.smokeNormal),
       RUN.helper ? P.ui.helperYes : P.ui.helperNo,
       sideWord + " " + RUN.crossDist + "m",
@@ -565,11 +581,7 @@ function render(id){
     }
   }
 
-  if(S.step >= 2 && !g.end && !g.dead && !g.ev){
-    var evIdx = pickEvent();
-    if(evIdx !== null) return render("e" + evIdx);
-  }
-
+  curIsEvent = !!g.ev;
   paint();
   sceneEl.style.display = "block";
   choicesEl.innerHTML = "";

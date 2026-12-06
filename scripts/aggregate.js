@@ -92,6 +92,22 @@ function verify(it) {
       if (!(from in GRAPH.ends)) return { ok: false, why: `轨迹起点不在图里：${from}` };
       continue;
     }
+    // 突发结束后的"接回"：事件零成本插在被中断节点之前，接回时把原动作成本记回去。
+    // 所以接回成本必须是"某条真实指向 to 的边"的成本——不可能是玩家凭空捏的数。
+    if (/^e\d$/.test(from) && !/^e\d$/.test(to.id)) {
+      // 若接回点是 redirect 落点（如 driver_helps），成本沿用其来源节点的入边成本
+      const sources = Object.keys(GRAPH.jumps || {}).filter(p => (GRAPH.jumps[p] || []).indexOf(to.id) >= 0);
+      const targets = [to.id].concat(sources);
+      const inbound = Object.keys(GRAPH.edges).some(p => targets.some(t => {
+        const b = GRAPH.edges[p] && GRAPH.edges[p][t];
+        return b && b.indexOf(to.cost) >= 0;
+      }));
+      if (!inbound) {
+        return { ok: false, why: `突发接回成本不对：${from} → ${to.id} (${to.cost}s)` };
+      }
+      sum += to.cost;
+      continue;
+    }
     // 意识归零/超时是状态判死，不是路线选择：可以从任何节点触发
     if (to.id === "d_smoke_generic" || to.id === "d_timeout") {
       if (!(from in GRAPH.ends) || !(to.id in GRAPH.ends)) {

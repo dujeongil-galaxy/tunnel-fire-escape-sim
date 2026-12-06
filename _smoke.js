@@ -239,6 +239,17 @@ async function run(lang, script, opts){
         if(!(from in GRAPH.ends)) return `起点不在图里 ${from}`;
         continue;
       }
+      // 突发零成本插叙，接回时记原动作成本：必须是某条真实指向 to 的边的成本
+      if(/^e\d$/.test(from) && !/^e\d$/.test(to.id)){
+        const sources = Object.keys(GRAPH.jumps || {}).filter(p => (GRAPH.jumps[p] || []).indexOf(to.id) >= 0);
+        const targets = [to.id].concat(sources);
+        const inbound = Object.keys(GRAPH.edges).some(p => targets.some(t => {
+          const b = GRAPH.edges[p] && GRAPH.edges[p][t];
+          return b && b.indexOf(to.cost) >= 0;
+        }));
+        if(!inbound) return `${from}→${to.id} 突发接回成本不对`;
+        continue;
+      }
       if(to.id === "d_smoke_generic" || to.id === "d_timeout"){
         if(!(from in GRAPH.ends) || !(to.id in GRAPH.ends)) return `状态判死节点不在图里 ${from}→${to.id}`;
         continue;

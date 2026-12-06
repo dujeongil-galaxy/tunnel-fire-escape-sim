@@ -28,6 +28,22 @@ ok(ENGN.includes('stopTimer(); stopTyping(); cancelPendingArm();'), '点击动�
 ok(ENGN.includes('function start(){\n  stopTimer(); stopTyping(); cancelPendingArm();'), '开局时撤销残留计时器');
 ok(ENGN.includes('pendingArm = setTimeout('), '缓冲计时器有可撤销的句柄');
 
+console.log('【突发事件 · 提示与接回】');
+ok(ENGN.includes('function decorate(text)') && ENGN.includes("curIsEvent ? '<div class=\"event\"><b>'"),
+  '突发事件真正渲染 .event 标识（过去只留样式不用）');
+ok(ENGN.includes('UI.eventTag || "突 发"'), '突发标识取四语文案 eventTag');
+ok(ENGN.includes('RUN.pendingNode = id;') && ENGN.includes('RUN.pendingCost = lastCost;'),
+  '插叙前记下原目标节点与动作成本');
+ok(ENGN.includes('G.resume = {redirect:function()') && ENGN.includes('RUN.pendingNode = null; RUN.pendingCost = 0;'),
+  '事件接回原目标而非 resume 通用选项');
+ok(ENGN.includes('RUN.path.push(id + ":" + (g.ev ? 0 : lastCost))'), '事件进入恒为 0，不吞动作成本');
+ok(!/G\.e\d[\s\S]{0,400}?RUN\.hammer = "ok"/.test(ENGN), '事件不再随机还原被撞掉的锤子');
+ok(!/G\.e\d[\s\S]{0,400}?RUN\.window = true/.test(ENGN), '事件不再随机还原被压死的逃生窗');
+ok(!/G\.e\d[\s\S]{0,400}?RUN\.helper = true/.test(ENGN), '事件不再随机还原被拖走的帮手');
+ok(ENGN.includes('if(RUN.winOpen > 0){ RUN.winOpen--; RUN.window = RUN.winOpen > 0; }'),
+  '二次爆燃实打实烧坏一扇逃生窗（影响主线）');
+ok(ENGN.includes('RUN.window ? UI.winYes : UI.winNo'), 'HUD 用「可开启/钢化玻璃」明确提示窗类型');
+
 /* graph.json 必须由当前引擎重建，不能停留在旧口径 */
 console.log('【图数据同步】');
 const graphPath = path.join(ROOT, 'graph.json');
@@ -56,6 +72,16 @@ function makeRun(baseDir, smokeSrc) {
 
 function badEdge(id, to, cost) {
   if (/^e\d$/.test(to.id) || to.id === 'd_smoke_generic' || to.id === 'd_timeout') return null;
+  // 突发零成本插叙：接回成本必须是某条真实指向 to 的边的成本
+  if (/^e\d$/.test(id) && !/^e\d$/.test(to.id)) {
+    const sources = Object.keys(G.jumps || {}).filter(p => (G.jumps[p] || []).indexOf(to.id) >= 0);
+    const targets = [to.id].concat(sources);
+    const inbound = Object.keys(G.edges).some(p => targets.some(t => {
+      const b = G.edges[p] && G.edges[p][t];
+      return b && b.indexOf(cost) >= 0;
+    }));
+    return inbound ? null : id + '→' + to.id + '(' + cost + 's) 突发接回成本不对';
+  }
   const allowed = G.edges[id] && G.edges[id][to.id];
   if (allowed && allowed.indexOf(cost) >= 0) return null;
   const outs = G.edges[id] || {};
@@ -73,6 +99,13 @@ async function checkRuns(baseDir, label, expectPass) {
     checked++;
     const t = +m[1], sm = +m[2], grade = m[3];
     const steps = m[4].split(',').map(s => ({ id: s.slice(0, s.lastIndexOf(':')), cost: +s.slice(s.lastIndexOf(':') + 1) }));
+    // 同一决策节点不得被问两遍（事件插叙 e0-e6 重复是允许的）
+    const seen = new Set();
+    for (const s of steps) {
+      if (/^e\d$/.test(s.id)) continue;
+      if (seen.has(s.id)) { issues.push('第' + i + '局重复提问 ' + s.id); break; }
+      seen.add(s.id);
+    }
     const sum = steps.slice(1).reduce((a, s) => a + s.cost, 0);
     if (sum !== t) issues.push('第' + i + '局用时 ' + t + ' ≠ 轨迹 ' + sum);
     if (t > G.timeCap) issues.push('第' + i + '局超过硬上限');
@@ -114,6 +147,19 @@ async function checkRuns(baseDir, label, expectPass) {
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
+
+  console.log('【故障注入：事件还原旧 bug 必须判红】');
+  const evtSrc = fs.readFileSync(path.join(ROOT, 'assets', 'engine.js'), 'utf8').replace(/\r\n/g, '\n');
+  // 断言函数：把"事件不再还原状态"的静态检查套用到任意源码
+  const noRestore = s => !/G\.e\d[\s\S]{0,400}?RUN\.hammer = "ok"/.test(s)
+                      && !/G\.e\d[\s\S]{0,400}?RUN\.window = true/.test(s)
+                      && !/G\.e\d[\s\S]{0,400}?RUN\.helper = true/.test(s);
+  ok(noRestore(evtSrc), '当前引擎：无事件还原逻辑');
+  const evtBroken = evtSrc.replace(
+    'RUN.carried = false; RUN.flags.tool = null; RUN.region = "car";',
+    'RUN.hammer = "ok"; RUN.carried = true; RUN.region = "car";');
+  ok(evtBroken !== evtSrc, '故障注入点命中（写入锤子还原）');
+  ok(noRestore(evtBroken) === false, '注入事件还原后静态断言判红');
 
   console.log(fails ? '\nFAIL ' + fails + ' 项' : '\nVERIFY-TIME OK');
   process.exit(fails ? 1 : 0);
