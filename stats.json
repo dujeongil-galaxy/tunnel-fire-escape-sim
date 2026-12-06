@@ -1,12 +1,12 @@
 {
-  "players": 0,
-  "reports": 0,
+  "players": 1,
+  "reports": 1,
   "ach": {
-    "first_step": 0,
-    "survive": 0,
+    "first_step": 1,
+    "survive": 1,
     "survive_easy": 0,
     "survive_hard": 0,
-    "fast60": 0,
+    "fast60": 1,
     "steady": 0,
     "no_event": 0,
     "cursed": 0,
