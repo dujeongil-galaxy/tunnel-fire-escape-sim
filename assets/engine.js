@@ -13,15 +13,8 @@ function detectLang(){
   var q = null;
   try{ q = new URLSearchParams(location.search).get("lang"); }catch(e){}
   if(q && I18N[q]) return q;
-  try{
-    var s = localStorage.getItem("tfe_lang");
-    if(s && I18N[s]) return s;
-  }catch(e){}
-  var n = (navigator.language || "en").toLowerCase();
-  if(n.indexOf("zh") === 0) return "zh";
-  if(n.indexOf("ko") === 0) return "ko";
-  if(n.indexOf("ja") === 0) return "ja";
-  return "en";
+  /* 只看 URL：不带参数就一律中文，不按浏览器语言猜，也不记忆上次的选择 */
+  return "zh";
 }
 var LANG = detectLang();
 var P = I18N[LANG];
@@ -830,17 +823,15 @@ function paintIntro(){
 
   var lw = $("langs");
   lw.innerHTML = "";
-  LANGS.forEach(function(k){
+  LANGS.forEach(function(k, i){
     if(!I18N[k]) return;
-    var b = document.createElement("button");
-    b.textContent = I18N[k].meta.label;
-    if(k === LANG) b.className = "on";
-    b.onclick = function(){
-      try{ localStorage.setItem("tfe_lang", k); }catch(e){}
-      var u = location.pathname + "?lang=" + k;
-      location.replace(u);
-    };
-    lw.appendChild(b);
+    if(i) lw.appendChild(document.createTextNode(" / "));
+    var a = document.createElement("a");
+    a.textContent = I18N[k].meta.label;
+    a.href = "?lang=" + k;
+    a.setAttribute("hreflang", k === "zh" ? "zh-Hans" : k);
+    if(k === LANG){ a.className = "on"; a.setAttribute("aria-current", "page"); }
+    lw.appendChild(a);
   });
 
   var box = $("diffs");

@@ -48,7 +48,7 @@ function makeGame(langPrefix, opts){
   const sandbox = {
     console, setTimeout, clearTimeout, setInterval, clearInterval, URLSearchParams, document,
     navigator: { language: langPrefix || "zh-CN" },
-    location: { search: "", pathname: "/index.html", replace(){} },
+    location: { search: opts.lang ? "?lang=" + opts.lang : "", pathname: "/index.html", replace(){} },
     localStorage: {
       getItem: k => (k in store ? store[k] : null),
       setItem: (k, v) => { store[k] = String(v); }
@@ -84,6 +84,7 @@ function clickIndex(host, i){
 }
 
 async function run(lang, script, opts){
+  opts = Object.assign({}, opts, { lang: String(lang || "zh").slice(0, 2) });
   const { registry, store, opened } = makeGame(lang, opts);
   registry["diffs"].children[2].onclick();   // 硬核：无打字机、无缓冲
   registry["begin"].onclick();
