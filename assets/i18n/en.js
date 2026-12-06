@@ -46,6 +46,8 @@ ui:{
   fireFront:"the front of the bus", fireRear:"the rear of the bus",
   doorOk:"opens", doorJam:"buckled, jammed", doorDead:"release valve destroyed",
   winCount:"{n}",
+  toolNone:"your hands are empty", toolHammer:"you have a safety hammer", toolExt:"you are carrying a fire extinguisher",
+  regionCar:"in the aisle", regionDoor:"at the door", regionWin:"at a window", regionTunnel:"outside the coach",
   foot:"A tunnel coach fire escape training simulation. The scenario is fictional and does not depict any real accident or person.<br>Escape points follow general coach and tunnel fire-safety practice."
 },
 seats:["lower berth, aisle side","lower berth, window side","upper berth, middle","upper berth, aisle side"],
@@ -287,6 +289,32 @@ d_timeout:{t:"The clock hits 90 seconds and you are still inside the bore.\n\nFr
 
 d_jam:{t:"The door hisses its pressure away, swings out ten centimeters, and stops.\n\nSomething hit the front of this coach: the frame is bent, and the door is riding outside its own track.\n\nYou shoulder it, you kick it. The gap does not grow. It would take someone pushing from the other side, and nobody can stand on that side now.",
   d:"The pressure went, but one person cannot shift it.",
-  l:["Releasing the air only solves the lock, not the frame. After an impact the door rides out of alignment, and one-sided force does nothing.","That is why real coach drills run breaking a window and opening the door in parallel — never bet your life on a single exit still working.","If the door will not move, go to glass. Do not keep testing the same door."]}
+  l:["Releasing the air only solves the lock, not the frame. After an impact the door rides out of alignment, and one-sided force does nothing.","That is why real coach drills run breaking a window and opening the door in parallel — never bet your life on a single exit still working.","If the door will not move, go to glass. Do not keep testing the same door."]},
+
+e0:{t:"Someone slams into you from the side. Whatever you were holding flies out of your hand, bounces twice in the dark and is gone.\n\nYou crouch and feel around; your fingers find other people's shoes and a wet floor. The smoke keeps coming down.\n\nYou have nothing in your hands now.",
+  c:["Forget it — drop down and feel your way back along the aisle","Get up and go for the extinguisher under the pillar"]},
+e1:{t:"Another thud behind you. Fire rolls over from the front and heat drags along the floor onto your legs.\n\nThe smoke is thick enough now that you can watch it churn.",
+  c:["Get low, almost crawling, and move","Hold one breath and sprint through","Fall back into the coach and pick another exit"]},
+e2:{t:"You reach for the knob and it goes soft under your fingers — the shaft snaps and the whole thing comes away in your hand.\n\nThat door will never release its pressure now.",
+  c:["Shoulder and heel, force this door anyway","Stop wasting time — turn and go for glass"]},
+e3:{t:"Someone shoves in front of you and pins the window with their whole back, shouting to go first.\n\nThe handle outside is jammed. You pull twice; nothing moves.",
+  c:["Drag them off and take the window back","Let go and go for the door"]},
+e4:{t:"The person helping you is grabbed by the arm and hauled away. One shout, then gone.\n\nYou are on your own.",
+  c:["Grab their wrist and pull them back","Let go and move while you still can"]},
+e5:{t:"Every ceiling light pops out at once, emergency lamps with them.\n\nAll that is left is coughing, and someone calling for their mother.",
+  c:["Move step by step, hands on wall and seats","Phone out, torch on, light the way","Crouch and let your eyes adjust"]},
+e6:{t:"The aisle ahead is blocked by a suitcase thrown clear of a rack, corner up, handle wedged under a seat leg.\n\nClimb it or go around.",
+  c:["Both hands on the case, vault over it","Squeeze past against the seat legs","Drag the case out of the way first"]},
+
+resume:{v:{
+  car:{t:"You are back in the aisle. {tool}. The smoke is at chest height, and someone is still hammering on the door up front.",
+    c:["Go to the pillar for the safety hammer","Push toward the door","Wake the people still lying down","Climb up and force the roof hatch"]},
+  door:{t:"The door is right here. {tool}. The red thing above the frame is still there.",
+    c:["Reach for the emergency release above the door","Turn and get the safety hammer","Keep beating on the door and shouting for the driver"]},
+  win:{t:"The window frame is right in front of you. {tool}. Beyond the glass is tunnel wall.",
+    c:["Look for the handle of an openable escape window","Hammer the four corners","Go back to the door"]},
+  tunnel:{t:"You are on the kerb outside. Smoke is rolling along the tunnel floor. {tool}.",
+    c:["Feel your way along the left tunnel wall","Feel your way along the right tunnel wall","Turn around and go back the way you came","Run toward the firelight — light means an exit"]}
+}},
 }
 };

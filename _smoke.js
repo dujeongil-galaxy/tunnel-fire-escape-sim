@@ -130,6 +130,7 @@ async function run(lang, script, opts){
     trail,
     scoreBtn: sbtn ? "有" : "无",
     scoreUrl: opened.length ? opened[opened.length - 1].slice(0, 88) : "（未触发）",
+    scoreFull: opened.length ? opened[opened.length - 1] : "",
     pctCount: pcts.length,
     pctSample: pcts.slice(0, 4).join(" "),
     tip: (registry["achTip"]._text || "").replace(/\s+/g, " ").slice(-42),
@@ -204,4 +205,79 @@ async function run(lang, script, opts){
   console.log("  结算:", t.verdict.slice(0, 70));
   const timeoutOk = /N/.test(t.verdict) && /(90 秒到了|90 секунд|90秒が来た|90 秒|still inside|아직 안에)/.test(t.verdict);
   console.log("  判定:", timeoutOk ? "超时判死 ✅" : "❌ 未按 90 秒判死");
+
+  /* ---------- 突发随机 + 轨迹自证 ----------
+     每局都被随机突发事件打断，主线在 resume 处重新分叉；
+     这里把每局成绩单里那行载荷按服务端同样的规则验一遍，确认没有一条是"走不通的边"。 */
+  const GRAPH = require("./graph.json");
+  const JUMP_TARGETS = new Set(Object.values(GRAPH.jumps || {}).flat());
+  function checkPath(raw){
+    const steps = raw.split(",").map(s => { const i = s.lastIndexOf(":"); return { id: s.slice(0, i), cost: Number(s.slice(i + 1)) }; });
+    if(!steps.length) return "空轨迹";
+    if(!(steps[0].id in GRAPH.ends)) return "起点不在图里";
+    for(let i = 1; i < steps.length; i++){
+      const from = steps[i - 1].id, to = steps[i];
+      if(/^e\d$/.test(to.id) && to.id in GRAPH.ends){
+        if(to.cost !== 0) return `${from}→${to.id} 事件进入成本应为 0`;
+        if(!(from in GRAPH.ends)) return `起点不在图里 ${from}`;
+        continue;
+      }
+      if(to.id === "d_smoke_generic" || to.id === "d_timeout"){
+        if(!(from in GRAPH.ends) || !(to.id in GRAPH.ends)) return `状态判死节点不在图里 ${from}→${to.id}`;
+        continue;
+      }
+      const allowed = GRAPH.edges[from] && GRAPH.edges[from][to.id];
+      if(!allowed || allowed.indexOf(to.cost) < 0){
+        const outs = GRAPH.edges[from] || {};
+        const jumpOk = JUMP_TARGETS.has(to.id) && Object.keys(outs).some(k => outs[k].indexOf(to.cost) >= 0);
+        if(!jumpOk) return `${from}→${to.id}(${to.cost}s) 非法边`;
+      }
+    }
+    const kind = GRAPH.ends[steps[steps.length - 1].id];
+    if(!kind) return "终点不在图里";
+    return null;
+  }
+
+  let alive = 0, dead = 0, badPath = null, sawEvent = 0, regions = new Set();
+  for(let i = 0; i < 30; i++){
+    const r = await run("zh-CN", smart);
+    const m = /<!-- TFE2 [^>]*path=([a-z0-9_:,\-]+) -->/.exec(decodeURIComponent(r.scoreFull));
+    if(r.verdict.indexOf("verdict good") >= 0) alive++; else dead++;
+    if(/,\s*e\d:/.test(m ? "," + m[1] : "")) sawEvent++;
+    if(m){
+      const err = checkPath(m[1]);
+      if(err && !badPath) badPath = err + " | " + m[1];
+      m[1].split(",").forEach(s => { const id = s.slice(0, s.lastIndexOf(":")); if(id === "resume") regions.add("resume"); if(/^e\d$/.test(id)) regions.add(id); });
+    }
+  }
+  console.log("【随机 30 局 · 突发即分支】");
+  console.log("  生还/死亡:", alive, "/", dead);
+  console.log("  出现突发的局数:", sawEvent, " 触及节点:", [...regions].sort().join(" ") || "（无）");
+  console.log("  轨迹自证:", badPath ? "❌ " + badPath : "30 局全部合法 ✅");
+
+  /* 纯随机乱按：用来量"这游戏是不是根本赢不了" */
+  let rAlive = 0, rBad = null, evCount = 0;
+  const RAND = (s, labels) => Math.floor(Math.random() * labels.length);
+  for(let i = 0; i < 60; i++){
+    const r = await run("zh-CN", RAND);
+    if(r.verdict.indexOf("verdict good") >= 0) rAlive++;
+    const m = /<!-- TFE2 [^>]*path=([a-z0-9_:,\-]+) -->/.exec(decodeURIComponent(r.scoreFull));
+    if(m){
+      if(/,e\d:/.test("," + m[1])) evCount++;
+      const err = checkPath(m[1]);
+      if(err && !rBad) rBad = err;
+    }
+  }
+  console.log("【纯随机乱按 60 局】生还:", rAlive, " 含突发:", evCount, " 非法边:", rBad || "无 ✅");
+
+  /* 读牌策略 60 局的死因分布：调平衡用，也确认突发没有把胜率吃到 0 */
+  const causes = {};
+  let sAlive = 0;
+  for(let i = 0; i < 60; i++){
+    const r = await run("zh-CN", smart);
+    if(r.verdict.indexOf("verdict good") >= 0){ sAlive++; continue; }
+    const cause = (r.verdict.match(/评级是 N。([^。]{0,12})/) || [,"其它"])[1];
+    causes[cause] = (causes[cause] || 0) + 1;
+  }
+  console.log("【读牌 60 局】生还:", sAlive, " 死因:", Object.entries(causes).map(([k,v]) => k + "×" + v).join(" / "));
 })().catch(err => { console.error("RUNTIME ERROR:", err); process.exit(1); });

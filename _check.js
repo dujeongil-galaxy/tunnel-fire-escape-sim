@@ -69,6 +69,13 @@ function gKeysOf(src){
       if(m){ keys.push(m[1]); i += m[1].length - 1; }
     }
   }
+  // 图字面量结束后追加的节点：G.e0 = {...} / G.resume = {...}
+  const re = /^G\.([A-Za-z_][A-Za-z0-9_]*)\s*=\s*\{/gm;
+  let mm;
+  while((mm = re.exec(src))){
+    const k = mm[1];
+    if(!keys.includes(k)) keys.push(k);
+  }
   return [...new Set(keys)];
 }
 const gKeys = gKeysOf(eng).filter(k=>zh[k]);

@@ -45,7 +45,15 @@
     "d_frozen": "dead",
     "d_timeout": "dead",
     "d_jam": "dead",
-    "driver_helps": "walk"
+    "driver_helps": "walk",
+    "e0": "walk",
+    "e1": "walk",
+    "e2": "walk",
+    "e3": "walk",
+    "e4": "walk",
+    "e5": "walk",
+    "e6": "walk",
+    "resume": "walk"
   },
   "edges": {
     "start": {
@@ -264,6 +272,9 @@
       "out_cut": [
         8,
         6
+      ],
+      "d_weak": [
+        0
       ]
     },
     "out_cut": {
@@ -328,7 +339,11 @@
     "d_back": {},
     "d_phone": {},
     "d_wait_crowd": {},
-    "d_wait_driver": {},
+    "d_wait_driver": {
+      "driver_helps": [
+        0
+      ]
+    },
     "d_bag": {},
     "d_pull": {},
     "d_weak": {},
@@ -347,7 +362,103 @@
         12,
         6
       ]
+    },
+    "e0": {
+      "resume": [
+        10,
+        9
+      ]
+    },
+    "e1": {
+      "resume": [
+        12,
+        6,
+        10
+      ]
+    },
+    "e2": {
+      "resume": [
+        11,
+        8
+      ]
+    },
+    "e3": {
+      "resume": [
+        10,
+        8
+      ]
+    },
+    "e4": {
+      "resume": [
+        12,
+        4
+      ]
+    },
+    "e5": {
+      "resume": [
+        10,
+        6,
+        14
+      ]
+    },
+    "e6": {
+      "resume": [
+        8,
+        12,
+        16
+      ]
+    },
+    "resume": {
+      "hammer": [
+        10
+      ],
+      "at_door": [
+        8,
+        10
+      ],
+      "alarm": [
+        8
+      ],
+      "hatch": [
+        14
+      ],
+      "valve": [
+        8
+      ],
+      "pull_retry": [
+        12
+      ],
+      "push_window": [
+        8
+      ],
+      "out_window": [
+        10
+      ],
+      "cross": [
+        8,
+        9
+      ],
+      "d_dark": [
+        12
+      ],
+      "d_back": [
+        20
+      ],
+      "d_fire": [
+        10
+      ]
     }
+  },
+  "jumps": {
+    "out_window": [
+      "d_weak"
+    ],
+    "d_wait_driver": [
+      "driver_helps"
+    ],
+    "door_open": [
+      "d_jam"
+    ]
   },
   "endAch": {
     "d_wait_crowd": "die_wait",

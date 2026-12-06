@@ -11,7 +11,7 @@ const vm = require("vm");
 
 const SRC = fs.readFileSync(path.join(__dirname, "..", "assets", "engine.js"), "utf8");
 const start = SRC.indexOf("var G = {");
-const endMark = 'G.door_open.redirect = function(){ return (RUN.doorState === "jam" && !RUN.helper) ? "d_jam" : null; };';
+const endMark = '/* ---------------- HUD ---------------- */';
 const end = SRC.indexOf(endMark);
 if (start < 0 || end < 0) throw new Error("找不到剧本图 G 的起止位置，engine.js 结构变了？");
 const slice = SRC.slice(start, end + endMark.length);
@@ -20,6 +20,7 @@ const sandbox = {
   RUN: null,
   R: () => 0.5,
   pick: a => a[0],
+  P: { ach: Array.from({ length: 23 }, () => ["", ""]) },
   console
 };
 vm.createContext(sandbox);
@@ -38,8 +39,9 @@ function combos() {
               for (const driver of ["fled", "calling", "helping"])
                 for (const lit of [true, false])
                   for (const carried of [true, false])
+                    for (const region of ["car", "door", "win", "tunnel"])
                     out.push({
-                      helper, hammer, winOpen, doorState, valveOk, crossSide, driver, lit, carried,
+                      helper, hammer, winOpen, doorState, valveOk, crossSide, driver, lit, carried, region,
                       window: winOpen > 0,
                       seat: 0, smokeRate: 1, glow: true, path: [], eventsFired: 0, eventCap: 2,
                       flags: {}
@@ -49,6 +51,7 @@ function combos() {
 
 const edges = {};
 const ends = {};
+const jumps = {};   // 状态跳转：render 时 redirect 直接换节点，成本沿用刚才点的那一项
 const nodes = Object.keys(G).filter(k => !k.startsWith("d_wait_driver.v"));
 
 for (const id of nodes) {
@@ -62,23 +65,27 @@ for (const RUN of combos()) {
   for (const id of nodes) {
     const g = G[id];
     const list = typeof g.ch === "function" ? g.ch() : g.ch;
-    if (!Array.isArray(list)) continue;
-    for (const c of list) {
-      if (!c || !c.n || !(c.n in G)) continue;
-      const bucket = edges[id][c.n] = edges[id][c.n] || [];
-      if (bucket.indexOf(c.cost) < 0) bucket.push(c.cost);
+    if (Array.isArray(list)) {
+      for (const c of list) {
+        if (!c || !c.n || !(c.n in G)) continue;
+        const bucket = edges[id][c.n] = edges[id][c.n] || [];
+        if (bucket.indexOf(c.cost) < 0) bucket.push(c.cost);
+      }
     }
+    // 死节点也可能有 redirect（例如"等司机"在司机帮忙时会转成 driver_helps），必须放在 continue 之外
     if (typeof g.redirect === "function") {
       const r = g.redirect();
       if (r && r in G) {
         const bucket = edges[id][r] = edges[id][r] || [];
         if (bucket.indexOf(0) < 0) bucket.push(0);
+        const jb = jumps[id] = jumps[id] || [];
+        if (jb.indexOf(r) < 0) jb.push(r);
       }
     }
   }
 }
 
-const out = { timeCap: 90, ends, edges };
+const out = { timeCap: 90, ends, edges, jumps };
 
 // 顺带把结局 → 成就 的映射也导出去，服务端重算成就要用
 const emStart = SRC.indexOf("var END_MAP = {");

@@ -128,6 +128,8 @@ G.d_wait_driver.v = function(){ return RUN.driver; };
 G.d_wait_driver.redirect = function(){ return RUN.driver === "helping" ? "driver_helps" : null; };
 /* 门被撞变形：泄了压也得有人一起顶，一个人推不开 */
 G.door_open.redirect = function(){ return (RUN.doorState === "jam" && !RUN.helper) ? "d_jam" : null; };
+/* 没有锤子（或灭火器罐底）就别谈砸窗：手肘和手机都砸不开钢化玻璃 */
+G.out_window.redirect = function(){ return RUN.carried ? null : "d_weak"; };
 
 /* ---------------- 难度 ---------------- */
 var DIFFS = {
@@ -191,7 +193,7 @@ function rollRun(){
     driver: (function(){ var q = R(); return q < 0.30 ? "fled" : (q < 0.78 ? "calling" : "helping"); })(),
     helper: R() < 0.60,
     smokeRate: pick([0.82,0.90,1.0,1.08,1.25]),
-    valveOk: true, lit: true, carried:false, path:[],
+    valveOk: true, lit: true, carried:false, path:[], region:"car",
     glow: R() < 0.55,
     eventsFired: 0, eventCap: 2,
     flags:{valve:false, ext:false, window:false, hatch:false, aid:false,
@@ -231,17 +233,77 @@ var EVENTS = [
     apply:function(){ S.t += 11; }
   }
 ];
-function maybeEvent(){
-  if(!DIFF || RUN.eventsFired >= RUN.eventCap) return null;
+function pickEvent(){
+  if(!DIFF || !RUN || RUN.eventsFired >= RUN.eventCap) return null;
   if(R() > DIFF.event) return null;
   var pool = [];
   for(var i=0;i<EVENTS.length;i++){ if(EVENTS[i].ok()) pool.push(i); }
   if(!pool.length) return null;
-  var idx = pick(pool);
   RUN.eventsFired++;
-  EVENTS[idx].apply();
-  return {idx:idx, text:P.ev[idx]};
+  return pick(pool);
 }
+
+/* ---------------- 突发分支 ----------------
+   突发不是"加个提示"：它会插进一段独立场景，你的选择改状态、也改你在车里的位置，
+   结束后接回 resume —— 由当前状态重新决定主线往哪走。 */
+G.e0 = {ev:1, w:18, ch:[
+  {k:0, n:"resume", cost:10, sm:8,  do:function(){ if(R() < 0.45){ RUN.carried = true; RUN.hammer = "ok"; RUN.region = "car"; } else { RUN.carried = false; RUN.region = "car"; } }},
+  {k:1, n:"resume", cost:9,  sm:6,  do:function(){ RUN.carried = false; RUN.flags.tool = "ext"; RUN.region = "car"; }}
+]};
+G.e1 = {ev:1, w:18, ch:[
+  {k:0, n:"resume", cost:12, sm:16, do:function(){ RUN.region = "car"; }},
+  {k:1, n:"resume", cost:6,  sm:26, do:function(){ RUN.region = "car"; }},
+  {k:2, n:"resume", cost:10, sm:10, do:function(){ RUN.region = "car"; }}
+]};
+G.e2 = {ev:1, w:18, ch:[
+  {k:0, n:"resume", cost:11, sm:12, do:function(){ RUN.doorState = "jam"; RUN.region = "door"; }},
+  {k:1, n:"resume", cost:8,  sm:8,  do:function(){ RUN.region = "win"; }}
+]};
+G.e3 = {ev:1, w:18, ch:[
+  {k:0, n:"resume", cost:10, sm:12, do:function(){ if(R() < 0.40){ RUN.window = true; RUN.winOpen = 1; } RUN.region = "win"; }},
+  {k:1, n:"resume", cost:8,  sm:6,  do:function(){ RUN.region = "door"; }}
+]};
+G.e4 = {ev:1, w:18, ch:[
+  {k:0, n:"resume", cost:12, sm:14, do:function(){ RUN.helper = true; RUN.region = "car"; }},
+  {k:1, n:"resume", cost:4,  sm:4,  do:function(){ RUN.helper = false; RUN.region = "car"; }}
+]};
+G.e5 = {ev:1, w:18, ch:[
+  {k:0, n:"resume", cost:10, sm:8,  do:function(){ RUN.lit = false; }},
+  {k:1, n:"resume", cost:6,  sm:14, do:function(){ RUN.lit = false; }},
+  {k:2, n:"resume", cost:14, sm:4,  do:function(){ RUN.lit = false; }}
+]};
+G.e6 = {ev:1, w:18, ch:[
+  {k:0, n:"resume", cost:8,  sm:10, do:function(){}},
+  {k:1, n:"resume", cost:12, sm:4,  do:function(){}},
+  {k:2, n:"resume", cost:16, sm:12, do:function(){}}
+]};
+
+/* 突发之后接回这里：文本和选项都由当前状态决定，主线在这里重新分叉 */
+G.resume = {w:20, v:function(){ return RUN.region; },
+  ch:function(){
+    if(RUN.region === "door") return [
+      {k:0, n:"valve", cost:8, sm:6},
+      {k:1, n:"hammer", cost:10, sm:8},
+      {k:2, n:"pull_retry", cost:12, sm:10}
+    ];
+    if(RUN.region === "win") return [
+      {k:0, n:"push_window", cost:8, sm:6},
+      {k:1, n:"out_window", cost:10, sm:8},
+      {k:2, n:"at_door", cost:10, sm:8}
+    ];
+    if(RUN.region === "tunnel") return [
+      {k:0, n: RUN.crossSide === "left"  ? "cross" : "d_dark",  cost: RUN.crossSide === "left"  ? 8 : 12, sm:8},
+      {k:1, n: RUN.crossSide === "right" ? "cross" : "d_dark",  cost: RUN.crossSide === "right" ? 8 : 12, sm:8},
+      {k:2, n: RUN.crossSide === "behind"? "cross" : "d_back",  cost: RUN.crossSide === "behind"? 9 : 20, sm:9},
+      {k:3, n:"d_fire", cost:10, sm:14}
+    ];
+    return [
+      {k:0, n:"hammer", cost:10, sm:8},
+      {k:1, n:"at_door", cost:8, sm:6},
+      {k:2, n:"alarm", cost:8, sm:4},
+      {k:3, n:"hatch", cost:14, sm:14}
+    ];
+  }};
 
 /* ---------------- HUD ---------------- */
 function mind(){ return Math.max(0, Math.round(100 - S.smoke*1.05)); }
@@ -314,12 +376,19 @@ function tok(s){
   var sideWord = RUN.crossSide === "left" ? UI.sideLeft
                : RUN.crossSide === "right" ? UI.sideRight : UI.sideBehind;
   var fireWord = RUN.fire === "front" ? UI.fireFront : UI.fireRear;
+  var toolWord = !RUN.carried ? (RUN.flags.tool === "ext" ? UI.toolExt : UI.toolNone)
+               : (RUN.flags.tool === "ext" ? UI.toolExt : UI.toolHammer);
+  var regionWord = RUN.region === "door" ? UI.regionDoor
+                 : RUN.region === "win" ? UI.regionWin
+                 : RUN.region === "tunnel" ? UI.regionTunnel : UI.regionCar;
   return String(s || "")
     .replace(/\{seat\}/g, P.seats[RUN.seat])
     .replace(/\{side\}/g, sideWord)
     .replace(/\{dist\}/g, String(RUN.crossDist))
     .replace(/\{fire\}/g, fireWord)
-    .replace(/\{wins\}/g, String(RUN.winOpen));
+    .replace(/\{wins\}/g, String(RUN.winOpen))
+    .replace(/\{tool\}/g, toolWord)
+    .replace(/\{region\}/g, regionWord);
 }
 
 function nodeText(id){
@@ -347,14 +416,23 @@ function nodeChoices(id){
     labels = pk.c || [];
   }
   return logic.map(function(x,i){
-    return {t: tok(labels[i] || ""), n:x.n, cost:x.cost||0, smoke:x.smoke||0};
+    return {t: tok(labels[i] || ""), n:x.n, cost:x.cost||0, smoke:x.smoke||0, do:x.do};
   });
 }
 
 /* ---------------- 标记 ---------------- */
+/* 现在你在车厢的哪一块——突发会把你推回/推到另一块，主线随之改道 */
+var REGION_OF = {
+  start:"car", sleep:"car", shout:"car", look:"car", bag:"car", alarm:"car",
+  door_help:"car", hammer:"car", no_hammer:"car", hammer_help:"car", got_hammer:"car",
+  push_fail:"car", push_window:"car", let_others:"car", hatch:"car", look_back:"car",
+  at_door:"door", valve:"door", pull_retry:"door", door_open:"door", wait_aid:"door", driver_helps:"door",
+  out_window:"win", out_cut:"tunnel", out_clean:"tunnel", tunnel:"tunnel", cross:"tunnel"
+};
 function markFlags(id){
   if(!RUN) return;
   var f = RUN.flags;
+  if(REGION_OF[id]) RUN.region = REGION_OF[id];
   if(id === "valve") f.valve = true;
   if(id === "got_hammer"){ f.tool = f.tool || "hammer"; RUN.carried = true; }
   if(id === "no_hammer"){ f.ext = true; f.tool = f.tool || "ext"; }
@@ -410,16 +488,9 @@ function render(id){
     }
   }
 
-  if(S.step >= 2 && !g.end && !g.dead){
-    var ev = maybeEvent();
-    if(ev){
-      var e = document.createElement("div");
-      e.className = "event";
-      var eb = document.createElement("b"); eb.textContent = P.ui.eventTag;
-      e.appendChild(eb); e.appendChild(document.createTextNode(ev.text));
-      cardsEl.appendChild(e);
-      if(S.t > TIME_CAP){ S.t = TIME_CAP; paint(); stopTyping(); stopTimer(); return render("d_timeout"); }
-    }
+  if(S.step >= 2 && !g.end && !g.dead && !g.ev){
+    var evIdx = pickEvent();
+    if(evIdx !== null) return render("e" + evIdx);
   }
 
   paint();
@@ -475,6 +546,7 @@ function buildChoices(id){
       if(S.step === 1) unlock("first_step");
       stopTimer(); stopTyping();
       lastCost = c.cost;
+      if(c.do) c.do();
       var nt = S.t + c.cost;
       if(nt > TIME_CAP){ S.t = TIME_CAP; paint(); return render("d_timeout"); }
       S.t = nt;

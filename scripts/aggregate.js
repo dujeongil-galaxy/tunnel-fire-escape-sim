@@ -20,6 +20,8 @@ const REPO = process.env.GITHUB_REPOSITORY || "dujeongil-galaxy/tunnel-fire-esca
 const TOKEN = process.env.GH_TOKEN || process.env.GITHUB_TOKEN;
 
 const GRAPH = JSON.parse(fs.readFileSync("graph.json", "utf8"));
+// redirect 会把这些节点当成"落点"，成本沿用触发它的那个选项
+const JUMP_TARGETS = new Set(Object.values(GRAPH.jumps || {}).flat());
 const VALID = new Set(JSON.parse(fs.readFileSync("achievements.json", "utf8")));
 const CAP = GRAPH.timeCap || 90;
 
@@ -80,8 +82,29 @@ function verify(it) {
   let sum = 0;
   for (let i = 1; i < steps.length; i++) {
     const from = steps[i - 1].id, to = steps[i];
+    // 突发事件是插叙节点：任意存活节点都可能被随机插入，进入本身不计时（成本 0）
+    if (/^e\d$/.test(to.id) && to.id in GRAPH.ends) {
+      if (to.cost !== 0) return { ok: false, why: `突发事件进入成本应为 0：${from} → ${to.id} (${to.cost}s)` };
+      if (!(from in GRAPH.ends)) return { ok: false, why: `轨迹起点不在图里：${from}` };
+      continue;
+    }
+    // 意识归零/超时是状态判死，不是路线选择：可以从任何节点触发
+    if (to.id === "d_smoke_generic" || to.id === "d_timeout") {
+      if (!(from in GRAPH.ends) || !(to.id in GRAPH.ends)) {
+        return { ok: false, why: `状态判死节点不在图里：${from} → ${to.id}` };
+      }
+      sum += to.cost;
+      continue;
+    }
     const allowed = GRAPH.edges[from] && GRAPH.edges[from][to.id];
     if (!allowed || allowed.indexOf(to.cost) < 0) {
+      // redirect 造成的状态跳转：成本沿用刚点的那一项。玩家在 from 点了某个成本为 cost 的选项，
+      // 那条边通向的节点 render 时被 redirect 换成了 to，所以只要 from 有同成本的出边就成立。
+      if (JUMP_TARGETS.has(to.id)) {
+        const outs = GRAPH.edges[from] || {};
+        const same = Object.keys(outs).some(k => outs[k].indexOf(to.cost) >= 0);
+        if (same) { sum += to.cost; continue; }
+      }
       return { ok: false, why: `不存在的路线：${from} → ${to.id} (${to.cost}s)` };
     }
     sum += to.cost;
