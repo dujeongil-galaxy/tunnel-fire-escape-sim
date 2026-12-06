@@ -178,4 +178,12 @@ async function run(lang, script, opts){
   console.log("  本地是否被写入伪造星标:", g.keys.indexOf("tfe_star_v1") >= 0 ? "是 ❌" : "否 ✅");
   console.log("  友链卡片数:", (g.links.match(/class="lcard"/g) || []).length);
   console.log("  友链首条:", (g.links.match(/<b>(.*?)<\/b>/) || [,""])[1]);
+
+  // 90 秒死线：sleep(70) → at_door(20) = 90，再走一步就超
+  const t = await run("zh-CN", [0, 0, 0]);
+  console.log("【90 秒死线】");
+  console.log("  轨迹:", t.trail.slice(0, 5).join(" → "));
+  console.log("  结算:", t.verdict.slice(0, 70));
+  const timeoutOk = /N/.test(t.verdict) && /(90 秒到了|90 секунд|90秒が来た|90 秒|still inside|아직 안에)/.test(t.verdict);
+  console.log("  判定:", timeoutOk ? "超时判死 ✅" : "❌ 未按 90 秒判死");
 })().catch(err => { console.error("RUNTIME ERROR:", err); process.exit(1); });

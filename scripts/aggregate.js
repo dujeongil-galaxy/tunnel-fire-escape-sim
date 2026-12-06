@@ -1,15 +1,30 @@
 /**
- * 从 issues 汇总全球达成率 → stats.json
- * 规则：每条带 TFE 标记的 issue 视为一次提交，按 issue 作者去重取并集（一个账号只算一位玩家）。
- * 不需要数据库、不需要服务器，只用仓库自带的 GITHUB_TOKEN。
+ * 从 issues 汇总全球成绩 → stats.json
+ *
+ * 设计原则（重要）：成绩不是玩家"填"的，是这一局"跑"出来的。
+ * 客户端只提交这条轨迹：<!-- TFE2 d=hard s=123 t=64 sm=41 r=SR path=start:0,look:6,... -->
+ * 服务端据此逐条核验，任何一条不过就整条作废：
+ *
+ *   1. issue 创建后没被编辑过（GitHub 服务端时间戳，客户端伪造不了）
+ *   2. 正文严格等于这一行载荷，多一个字都不收
+ *   3. path 每一步都必须是 graph.json 里真实存在的边，成本也必须对得上
+ *   4. 用时 = 轨迹上各步成本之和，且 ≤ 90 秒
+ *   5. 评级按用时和烟气反算，和提交的对不上就作废
+ *   6. 成就由服务端从轨迹重算，不采信客户端传来的成就列表
+ *
+ * 另外仍按 issue 作者去重，且只有 Star 过仓库的账号才计入。
  */
 const fs = require("fs");
 
 const REPO = process.env.GITHUB_REPOSITORY || "dujeongil-galaxy/tunnel-fire-escape-sim";
 const TOKEN = process.env.GH_TOKEN || process.env.GITHUB_TOKEN;
-const MARK = /<!--\s*TFE:ach=([a-z0-9_,\s]*)\s*-->/i;
 
+const GRAPH = JSON.parse(fs.readFileSync("graph.json", "utf8"));
 const VALID = new Set(JSON.parse(fs.readFileSync("achievements.json", "utf8")));
+const CAP = GRAPH.timeCap || 90;
+
+/* 严格载荷：整条正文必须就是这一个注释，前后不能有别的字符 */
+const PAYLOAD = /^<!-- TFE2 d=(easy|normal|hard) s=(\d{1,10}) t=(\d{1,3}) sm=(\d{1,3}) r=(N|R|SR|SSR) path=([a-z0-9_:,\-]+) -->$/;
 
 async function api(path) {
   const r = await fetch("https://api.github.com" + path, {
@@ -35,25 +50,111 @@ async function stargazers() {
   return set;
 }
 
+/** 校验一条提交，返回 {ok, ach:Set, t, sm, grade} */
+function verify(it) {
+  const body = (it.body || "").trim();
+  const m = PAYLOAD.exec(body);
+  if (!m) return { ok: false, why: "正文不是标准载荷（被手改过或不是本游戏生成）" };
+
+  const [, diff, , tRaw, smRaw, grade, pathRaw] = m;
+  const t = Number(tRaw), sm = Number(smRaw);
+
+  // 1. 被编辑过就作废：GitHub 的时间戳拿不到假
+  if (it.updated_at && it.created_at && it.updated_at !== it.created_at) {
+    return { ok: false, why: "issue 被编辑过" };
+  }
+
+  if (t > CAP) return { ok: false, why: `用时 ${t}s 超过 ${CAP}s 硬上限` };
+  if (sm > 100) return { ok: false, why: "烟气浓度越界" };
+
+  // 2. 轨迹合法性
+  const steps = pathRaw.split(",").map(s => {
+    const i = s.lastIndexOf(":");
+    return { id: s.slice(0, i), cost: Number(s.slice(i + 1)) };
+  });
+  if (!steps.length || steps.some(s => !s.id || !Number.isFinite(s.cost))) {
+    return { ok: false, why: "轨迹格式错误" };
+  }
+  if (!(steps[0].id in GRAPH.ends)) return { ok: false, why: "轨迹起点不在图里" };
+
+  let sum = 0;
+  for (let i = 1; i < steps.length; i++) {
+    const from = steps[i - 1].id, to = steps[i];
+    const allowed = GRAPH.edges[from] && GRAPH.edges[from][to.id];
+    if (!allowed || allowed.indexOf(to.cost) < 0) {
+      return { ok: false, why: `不存在的路线：${from} → ${to.id} (${to.cost}s)` };
+    }
+    sum += to.cost;
+  }
+  if (sum !== t) return { ok: false, why: `用时对不上：轨迹 ${sum}s，声称 ${t}s` };
+
+  const last = steps[steps.length - 1].id;
+  const kind = GRAPH.ends[last];
+  if (!kind) return { ok: false, why: "终点不在图里" };
+
+  // 3. 评级反算
+  const alive = kind === "good";
+  let expect;
+  if (!alive) expect = "N";
+  else if (t <= 60 && sm < 25) expect = "SSR";
+  else if (t <= 75 && sm < 50) expect = "SR";
+  else expect = "R";
+  if (expect !== grade) return { ok: false, why: `评级不符：应为 ${expect}，声称 ${grade}` };
+
+  // 4. 成就由服务端从轨迹重算（不采信客户端）
+  const seen = new Set(steps.map(s => s.id));
+  const gain = new Set();
+  if (steps.length > 1) gain.add("first_step");
+  if (alive) gain.add("survive");
+  if (alive && diff === "easy") gain.add("survive_easy");
+  if (alive && diff === "hard") gain.add("survive_hard");
+  if (alive && t <= 60) gain.add("fast60");
+  if (seen.has("door_open")) gain.add("valve_master");
+  if (seen.has("push_window")) gain.add("window_master");
+  if (seen.has("out_window")) gain.add("ext_master");
+  if (seen.has("let_others")) gain.add("last_out");
+  if (seen.has("driver_helps")) gain.add("good_driver");
+  if (seen.has("no_hammer")) gain.add("no_hammer");
+  if (sm >= 85) gain.add("high_smoke");
+  if (seen.has("look_back")) gain.add("die_look_back");
+  const mapped = GRAPH.endAch && GRAPH.endAch[last];
+  if (!alive && mapped) gain.add(mapped);
+
+  [...gain].forEach(id => { if (!VALID.has(id)) gain.delete(id); });
+  return { ok: true, ach: gain, t, sm, grade };
+}
+
 (async () => {
   const stars = await stargazers();
-  const players = new Map(); // login -> Set(achId)
-  let page = 1, scanned = 0, skipped = 0;
+  const players = new Map(); // login -> {ach:Set, best:[t,sm,grade]}
+  let page = 1, scanned = 0, accepted = 0, skippedNoStar = 0, rejected = 0;
 
   for (;;) {
     const batch = await api(`/repos/${REPO}/issues?state=all&per_page=100&page=${page}`);
     if (!batch.length) break;
     for (const it of batch) {
       if (it.pull_request) continue;
-      const m = MARK.exec(it.body || "");
-      if (!m) continue;
+      if (!/TFE2/.test(it.body || "")) continue;
       scanned++;
       const login = (it.user && it.user.login || "").toLowerCase();
       if (!login) continue;
-      if (!stars.has(login)) { skipped++; continue; }   // 没 Star → 不计入
-      const set = players.get(login) || new Set();
-      m[1].split(",").map(s => s.trim()).filter(s => VALID.has(s)).forEach(s => set.add(s));
-      players.set(login, set);
+      if (!stars.has(login)) { skippedNoStar++; continue; }
+
+      const v = verify(it);
+      if (!v.ok) {
+        rejected++;
+        console.log(`✗ #${it.number} ${login}: ${v.why}`);
+        continue;
+      }
+      accepted++;
+      const rec = players.get(login) || { ach: new Set(), best: null };
+      v.ach.forEach(id => rec.ach.add(id));
+      const score = [v.t, v.sm];
+      if (!rec.best || score[0] < rec.best[0] ||
+          (score[0] === rec.best[0] && score[1] < rec.best[1])) {
+        rec.best = [v.t, v.sm, v.grade];
+      }
+      players.set(login, rec);
     }
     if (batch.length < 100) break;
     page++;
@@ -62,16 +163,26 @@ async function stargazers() {
 
   const ach = {};
   VALID.forEach(id => { ach[id] = 0; });
-  players.forEach(set => set.forEach(id => { ach[id] = (ach[id] || 0) + 1; }));
+  players.forEach(rec => rec.ach.forEach(id => { ach[id] = (ach[id] || 0) + 1; }));
+
+  // 排行榜：先按用时，再按烟气
+  const board = [...players.entries()]
+    .filter(([, r]) => r.best)
+    .map(([login, r]) => ({ u: login, t: r.best[0], sm: r.best[1], r: r.best[2] }))
+    .sort((a, b) => a.t - b.t || a.sm - b.sm)
+    .slice(0, 50);
 
   const out = {
     players: players.size,
-    reports: scanned,
+    reports: accepted,
+    rejected: rejected,
+    scanned: scanned,
     stars: stars.size,
-    skippedNoStar: skipped,
+    skippedNoStar: skippedNoStar,
     ach: ach,
+    board: board,
     updated: new Date().toISOString().slice(0, 10)
   };
   fs.writeFileSync("stats.json", JSON.stringify(out, null, 2) + "\n");
-  console.log(`汇总完成：${scanned} 条提交 / ${stars.size} 个 Star / 计入 ${players.size} 位玩家 / 未 Star 忽略 ${skipped} 条`);
+  console.log(`汇总完成：扫描 ${scanned} / 计入 ${accepted} / 作废 ${rejected} / ${stars.size} 个 Star / 未 Star 忽略 ${skippedNoStar} / 玩家 ${players.size}`);
 })();

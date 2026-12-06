@@ -1,0 +1,91 @@
+/**
+ * 从 assets/engine.js 里抽出剧本图 G，导出 graph.json。
+ * graph.json 是服务端的“路线合法性”依据：只认这张图里真实存在的边和成本，
+ * 玩家提交的 path 走不通就直接作废。
+ *
+ * 用法：node scripts/graph-dump.js    （改了 G 就要重跑并提交 graph.json）
+ */
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+
+const SRC = fs.readFileSync(path.join(__dirname, "..", "assets", "engine.js"), "utf8");
+const start = SRC.indexOf("var G = {");
+const endMark = "G.d_wait_driver.redirect = function(){ return RUN.driver === \"helping\" ? \"driver_helps\" : null; };";
+const end = SRC.indexOf(endMark);
+if (start < 0 || end < 0) throw new Error("找不到剧本图 G 的起止位置，engine.js 结构变了？");
+const slice = SRC.slice(start, end + endMark.length);
+
+const sandbox = {
+  RUN: null,
+  R: () => 0.5,
+  pick: a => a[0],
+  console
+};
+vm.createContext(sandbox);
+vm.runInContext("var RUN = null;\n" + slice + "\nthis.G = G;", sandbox);
+const G = sandbox.G || vm.runInContext("G", sandbox);
+
+/** 枚举所有可能影响选项函数的车况组合 */
+function combos() {
+  const out = [];
+  for (const helper of [true, false])
+    for (const hammer of ["ok", "tied", "gone"])
+      for (const windowOn of [true, false])
+        for (const valveOk of [true, false])
+          for (const driver of ["fled", "calling", "helping"])
+            for (const lit of [true, false])
+              for (const carried of [true, false])
+                out.push({
+                  helper, hammer, window: windowOn, valveOk, driver, lit, carried,
+                  seat: 0, smokeRate: 1, glow: true, path: [], eventsFired: 0, eventCap: 2,
+                  flags: {}
+                });
+  return out;
+}
+
+const edges = {};
+const ends = {};
+const nodes = Object.keys(G).filter(k => !k.startsWith("d_wait_driver.v"));
+
+for (const id of nodes) {
+  const g = G[id];
+  ends[id] = g.end ? "good" : (g.dead ? "dead" : "walk");
+  edges[id] = {};
+}
+
+for (const RUN of combos()) {
+  sandbox.RUN = RUN;
+  for (const id of nodes) {
+    const g = G[id];
+    const list = typeof g.ch === "function" ? g.ch() : g.ch;
+    if (!Array.isArray(list)) continue;
+    for (const c of list) {
+      if (!c || !c.n || !(c.n in G)) continue;
+      const bucket = edges[id][c.n] = edges[id][c.n] || [];
+      if (bucket.indexOf(c.cost) < 0) bucket.push(c.cost);
+    }
+    if (typeof g.redirect === "function") {
+      const r = g.redirect();
+      if (r && r in G) {
+        const bucket = edges[id][r] = edges[id][r] || [];
+        if (bucket.indexOf(0) < 0) bucket.push(0);
+      }
+    }
+  }
+}
+
+const out = { timeCap: 90, ends, edges };
+
+// 顺带把结局 → 成就 的映射也导出去，服务端重算成就要用
+const emStart = SRC.indexOf("var END_MAP = {");
+const emEnd = SRC.indexOf("};", emStart);
+if (emStart > 0 && emEnd > 0) {
+  const em = SRC.slice(emStart, emEnd + 2);
+  vm.runInContext(em + "\nthis.END_MAP = END_MAP;", sandbox);
+  out.endAch = sandbox.END_MAP || vm.runInContext("END_MAP", sandbox);
+}
+
+fs.writeFileSync(path.join(__dirname, "..", "graph.json"), JSON.stringify(out, null, 2) + "\n");
+const n = Object.keys(edges).reduce((a, k) => a + Object.keys(edges[k]).length, 0);
+console.log(`graph.json 已生成：${Object.keys(edges).length} 个节点 / ${n} 条边`);

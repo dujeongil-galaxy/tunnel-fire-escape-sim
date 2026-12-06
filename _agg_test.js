@@ -1,48 +1,70 @@
-/* 用假数据验证 aggregate.js：Star 校验 + 按人去重 + 非法 id 过滤（不联网） */
+/* 用假数据验证 aggregate.js 的服务端校验（不联网）
+   重点验证：手改作废 / 编辑作废 / 假路线作废 / 用时对不上作废 / 评级反算 / 成就服务端重算 */
 const fs = require("fs");
 const path = require("path");
 
+const G = JSON.parse(fs.readFileSync(path.join(__dirname, "graph.json"), "utf8"));
+
+/* 从图里搜出一条真路线：start → look → alarm → at_door … → safe */
+const route = ["start", "look", "alarm", "valve", "door_open", "tunnel", "cross", "safe"];
+const steps = [{ id: "start", cost: 0 }];
+for (let i = 1; i < route.length; i++) {
+  const costs = G.edges[route[i - 1]][route[i]];
+  if (!costs) throw new Error(`测试路线断在 ${route[i - 1]} → ${route[i]}`);
+  steps.push({ id: route[i], cost: costs[0] });
+}
+const total = steps.slice(1).reduce((a, s) => a + s.cost, 0);
+const pathStr = steps.map(s => `${s.id}:${s.cost}`).join(",");
+
+function payload(over) {
+  const o = Object.assign({ d: "normal", s: "12345", t: total, sm: 44, r: "SR", path: pathStr }, over);
+  return `<!-- TFE2 d=${o.d} s=${o.s} t=${o.t} sm=${o.sm} r=${o.r} path=${o.path} -->`;
+}
+const now = "2026-12-06T00:00:00Z";
+function issue(login, body, extra) {
+  return Object.assign({ number: 1, user: { login }, body, created_at: now, updated_at: now }, extra || {});
+}
+
 const issues = [
-  { user: { login: "Alice" }, body: "<!-- TFE:ach=first_step,survive -->\n..." },
-  { user: { login: "alice" }, body: "<!-- TFE:ach=survive,fast60 -->\n..." },      // 同人，取并集
-  { user: { login: "Bob" },   body: "<!-- TFE:ach=first_step,die_smoke -->\n..." },
-  { user: { login: "Mallory" }, body: "<!-- TFE:ach=first_step,completionist -->\n..." }, // 没 Star → 不计入
-  { user: { login: "Eve" },   body: "顺便聊聊。" },                                  // 无标记
-  { pull_request: {}, user: { login: "PR" }, body: "<!-- TFE:ach=survive -->" }     // PR
+  issue("Alice", payload()),                                      // 合法
+  issue("alice", payload({ t: total, r: "R" })),                  // 同人 + 评级不符 → 作废
+  issue("Bob", payload({ path: "start:0,sleep:70,teleport:1,safe:1" })), // 假路线 → 作废
+  issue("Carol", payload({ t: total + 5 })),                      // 用时对不上 → 作废
+  issue("Dave", payload(), { updated_at: "2026-12-06T00:10:00Z" }), // 编辑过 → 作废
+  issue("Erin", "我自己跑的，成绩 60 秒！"),                        // 手写 → 作废
+  issue("Mallory", payload()),                                    // 没 Star → 不计入
+  { pull_request: {}, user: { login: "PR" }, body: payload() }    // PR → 忽略
 ];
 
-const stars = [{ login: "Alice" }, { login: "Bob" }];   // 只有这两位 Star 过
+const stars = ["Alice", "Bob", "Carol", "Dave", "Erin"].map(login => ({ login }));
 
-const calls = [];
 globalThis.fetch = async (url) => {
-  calls.push(url);
   const u = new URL(url);
   if (u.pathname.endsWith("/stargazers")) {
-    const page = Number(u.searchParams.get("page") || 1);
-    return { ok: true, json: async () => (page === 1 ? stars : []) };
+    return { ok: true, json: async () => (Number(u.searchParams.get("page") || 1) === 1 ? stars : []) };
   }
-  const page = Number(u.searchParams.get("page") || 1);
-  return { ok: true, json: async () => (page === 1 ? issues : []) };
+  return { ok: true, json: async () => (Number(u.searchParams.get("page") || 1) === 1 ? issues : []) };
 };
 
 const tmp = path.join(__dirname, "_tmp_agg");
 fs.mkdirSync(tmp, { recursive: true });
 process.chdir(tmp);
-fs.copyFileSync("../achievements.json", "achievements.json");
+fs.copyFileSync(path.join(__dirname, "achievements.json"), "achievements.json");
+fs.copyFileSync(path.join(__dirname, "graph.json"), "graph.json");
 
 (async () => {
   await import("file://" + path.join(__dirname, "scripts/aggregate.js").replace(/\\/g, "/"));
-  await new Promise(r => setTimeout(r, 200));
+  await new Promise(r => setTimeout(r, 300));
   const out = JSON.parse(fs.readFileSync(path.join(tmp, "stats.json"), "utf8"));
   const checks = [
-    ["玩家数 2（Mallory 没 Star 被剔除）", out.players === 2],
-    ["first_step 2", out.ach.first_step === 2],
-    ["survive 1（Alice/alice 同一人）", out.ach.survive === 1],
-    ["fast60 1", out.ach.fast60 === 1],
-    ["die_smoke 1", out.ach.die_smoke === 1],
-    ["completionist 0（来自未 Star 账号）", out.ach.completionist === 0],
-    ["记录了被忽略条数", out.skippedNoStar === 1],
-    ["非法 id 无残留", out.ach.HACKED_ID === undefined]
+    ["只有 Alice 计入（1 位玩家）", out.players === 1],
+    ["4 条作废（评级/假路线/用时/编辑）", out.rejected === 4],
+    ["手写正文根本没被当成提交（扫描 6 条，不含手写）", out.scanned === 6],
+    ["Mallory 未 Star 被单列", out.skippedNoStar === 1],
+    ["survive 只算 1（同人 a/A 去重）", out.ach.survive === 1],
+    ["valve_master 由服务端从轨迹推出", out.ach.valve_master === 1],
+    ["best 记录出现在排行榜", Array.isArray(out.board) && out.board[0] && out.board[0].u === "alice"],
+    ["非法成就无法注入", out.ach.completionist === 0]
   ];
   checks.forEach(([n, ok]) => console.log((ok ? "✅ " : "❌ ") + n));
   console.log(checks.every(c => c[1]) ? "全部通过" : "❌ 有失败项");

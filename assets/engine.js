@@ -33,6 +33,7 @@ var $ = function(id){ return document.getElementById(id); };
 var sceneEl, choicesEl, cardsEl;
 
 /* ---------------- 状态 ---------------- */
+var TIME_CAP = 90;                 // 硬上限：超过 90 秒就是没出去
 var S = { smoke:0, t:0, step:0 };
 var RUN = null, DIFF = null;
 var seed = (Math.random()*1e9) >>> 0;
@@ -65,7 +66,11 @@ var G = {
     }},
   door_help:{w:18, ch:[{k:0,n:"valve",cost:9,sm:6},{k:1,n:"hammer",cost:11,sm:8}]},
   at_door:{w:22, sm:10, ch:[{k:0,n:"valve",cost:8},{k:1,n:"d_wait_driver",cost:14,sm:12},{k:2,n:"hammer",cost:10,sm:8}]},
-  valve:{w:22, ch:[{k:0,n:"door_open",cost:10},{k:1,n:"pull_retry",cost:12,sm:10},{k:2,n:"hammer",cost:12,sm:8}]},
+  valve:{w:22, v:function(){ return RUN.valveOk ? "ok" : "broken"; },
+    ch:function(){
+      if(!RUN.valveOk) return [{k:0,n:"hammer",cost:14,sm:10},{k:1,n:"d_pull",cost:12,sm:12}];
+      return [{k:0,n:"door_open",cost:10},{k:1,n:"pull_retry",cost:12,sm:10},{k:2,n:"hammer",cost:12,sm:8}];
+    }},
   pull_retry:{w:18, sm:14, ch:[{k:0,n:"door_open",cost:8,sm:6},{k:1,n:"d_pull",cost:12,sm:14}]},
   door_open:{w:20, ch:[{k:0,n:"tunnel",cost:10},{k:1,n:"wait_aid",cost:18,sm:12}]},
   wait_aid:{w:16, sm:14, ch:[{k:0,n:"cross",cost:14,sm:12},{k:1,n:"tunnel",cost:16,sm:14}]},
@@ -83,14 +88,15 @@ var G = {
     }},
   got_hammer:{w:20, sm:8,
     ch:function(){
+      if(!RUN.carried) return [{k:0,n:"d_center",cost:15},{k:1,n:"d_weak",cost:10,sm:8}];
       var a = [{k:0,n:"d_center",cost:15},{k:1,n:"out_window",cost:10}];
       a.push(RUN.window ? {k:2,n:"push_window",cost:12} : {k:2,n:"push_fail",cost:10});
       return a;
     }},
   push_fail:{w:16, sm:10, ch:[{k:0,n:"out_window",cost:10},{k:1,n:"d_center",cost:14}]},
-  push_window:{w:18, sm:10, v:function(){ return RUN.window ? "win" : "nowin"; },
+  push_window:{w:18, sm:10, v:function(){ return (RUN.window && RUN.carried) ? "win" : "nowin"; },
     ch:function(){
-      if(!RUN.window) return [{k:0,n:"no_hammer",cost:14,sm:10},{k:1,n:"d_weak",cost:12,sm:12}];
+      if(!RUN.window || !RUN.carried) return [{k:0,n:"no_hammer",cost:14,sm:10},{k:1,n:"d_weak",cost:12,sm:12}];
       return [{k:0,n:"out_clean",cost:8},{k:1,n:"let_others",cost:16,sm:12}];
     }},
   let_others:{w:14, sm:14, ch:[{k:0,n:"out_clean",cost:12,sm:10},{k:1,n:"d_back",cost:25,sm:20}]},
@@ -99,14 +105,14 @@ var G = {
   out_clean:{w:16, ch:[{k:0,n:"tunnel",cost:6},{k:1,n:"d_back",cost:22,sm:14}]},
   look_back:{w:14, sm:12, ch:[{k:0,n:"d_back",cost:24,sm:18},{k:1,n:"tunnel",cost:10,sm:12}]},
   hatch:{w:20, sm:12, ch:[{k:0,n:"d_hatch",cost:12,sm:14},{k:1,n:"hammer",cost:14,sm:12}]},
-  tunnel:{w:26, sm:10, v:function(){ return R() < 0.5 ? "dark" : "glow"; },
+  tunnel:{w:26, sm:10, v:function(){ return (RUN.lit && RUN.glow) ? "glow" : "dark"; },
     ch:[{k:0,n:"cross",cost:8,sm:8},{k:1,n:"d_fire",cost:10,sm:14},{k:2,n:"d_dark",cost:12,sm:14},{k:3,n:"d_breath",cost:2}]},
   cross:{w:20, sm:8, ch:[{k:0,n:"safe",cost:6},{k:1,n:"d_knock",cost:10,sm:12},{k:2,n:"d_back",cost:20,sm:14}]},
   safe:{end:1},
   d_back:{dead:1}, d_phone:{dead:1}, d_wait_crowd:{dead:1}, d_wait_driver:{dead:1},
   d_bag:{dead:1}, d_pull:{dead:1}, d_weak:{dead:1}, d_center:{dead:1}, d_hatch:{dead:1},
   d_fire:{dead:1}, d_dark:{dead:1}, d_breath:{dead:1}, d_knock:{dead:1},
-  d_smoke_generic:{dead:1}, d_frozen:{dead:1},
+  d_smoke_generic:{dead:1}, d_frozen:{dead:1}, d_timeout:{dead:1, timeout:1},
   driver_helps:{w:18, sm:6, ch:[{k:0,n:"door_open",cost:12,sm:6},{k:1,n:"door_open",cost:6,sm:4}]}
 };
 G.d_wait_driver.v = function(){ return RUN.driver; };
@@ -136,7 +142,7 @@ var END_MAP = {
   d_pull:"die_door", d_knock:"die_door",
   d_weak:"die_glass", d_center:"die_glass",
   d_smoke_generic:"die_smoke", d_breath:"die_smoke", d_phone:"die_smoke",
-  d_bag:"die_smoke", d_hatch:"die_smoke",
+  d_bag:"die_smoke", d_hatch:"die_smoke", d_timeout:"die_wait",
   d_fire:"die_wrong_way", d_dark:"die_wrong_way",
   d_back:"die_look_back"
 };
@@ -159,33 +165,54 @@ function rollRun(){
     driver: (function(){ var p = R(); return p < 0.30 ? "fled" : (p < 0.78 ? "calling" : "helping"); })(),
     helper: R() < 0.60,
     smokeRate: pick([0.82,0.90,1.0,1.08,1.25]),
+    valveOk: true, lit: true, carried:false, path:[],
+    glow: R() < 0.55,
     eventsFired: 0, eventCap: 2,
     flags:{valve:false, ext:false, window:false, hatch:false, aid:false,
-           driverHelped:false, nervous:false, sawEmptyRack:false, tool:null}
+           driverHelped:false, nervous:false, sawEmptyRack:false, tool:null, stolen:false}
   };
 }
 
-/* ---------------- 突发 ---------------- */
-var EVENT_FX = [
-  {smoke:7},   {smoke:12},  {smoke:8, time:9}, {smoke:-9},
-  {smoke:5, time:5}, {smoke:-11}, {smoke:6}
+/* ---------------- 突发：每一次都改状态，能直接废掉你原来的路线 ---------------- */
+var EVENTS = [
+  { /* 0 锤子被撞掉 */
+    ok:function(){ return RUN.carried && RUN.hammer !== "gone"; },
+    apply:function(){ RUN.hammer = "gone"; RUN.flags.stolen = true; RUN.flags.tool = null; }
+  },
+  { /* 1 二次爆燃 */
+    ok:function(){ return true; },
+    apply:function(){ RUN.smokeRate = Math.min(2.4, RUN.smokeRate * 1.6); S.smoke += 6 * RUN.smokeRate; }
+  },
+  { /* 2 应急阀旋钮被拧断 */
+    ok:function(){ return RUN.valveOk && !RUN.flags.valve; },
+    apply:function(){ RUN.valveOk = false; }
+  },
+  { /* 3 逃生窗被压死 */
+    ok:function(){ return RUN.window; },
+    apply:function(){ RUN.window = false; }
+  },
+  { /* 4 帮手被拽走 */
+    ok:function(){ return RUN.helper; },
+    apply:function(){ RUN.helper = false; }
+  },
+  { /* 5 顶灯全灭 */
+    ok:function(){ return RUN.lit; },
+    apply:function(){ RUN.lit = false; }
+  },
+  { /* 6 过道被行李堵死 */
+    ok:function(){ return true; },
+    apply:function(){ S.t += 11; }
+  }
 ];
 function maybeEvent(){
   if(!DIFF || RUN.eventsFired >= RUN.eventCap) return null;
   if(R() > DIFF.event) return null;
   var pool = [];
-  for(var i=0;i<P.ev.length;i++){
-    if(i === 1 && S.step < 4) continue;
-    if(i === 3 && !RUN.helper) continue;
-    if(i === 6 && S.step < 3) continue;
-    pool.push(i);
-  }
+  for(var i=0;i<EVENTS.length;i++){ if(EVENTS[i].ok()) pool.push(i); }
   if(!pool.length) return null;
   var idx = pick(pool);
   RUN.eventsFired++;
-  var fx = EVENT_FX[idx] || {};
-  if(fx.time) S.t += fx.time;
-  if(fx.smoke) S.smoke += fx.smoke * RUN.smokeRate;
+  EVENTS[idx].apply();
   return {idx:idx, text:P.ev[idx]};
 }
 
@@ -288,7 +315,7 @@ function markFlags(id){
   if(!RUN) return;
   var f = RUN.flags;
   if(id === "valve") f.valve = true;
-  if(id === "got_hammer") f.tool = f.tool || "hammer";
+  if(id === "got_hammer"){ f.tool = f.tool || "hammer"; RUN.carried = true; }
   if(id === "no_hammer"){ f.ext = true; f.tool = f.tool || "ext"; }
   if(id === "push_window" && RUN.window) f.window = true;
   if(id === "out_clean" && RUN.window) f.window = true;
@@ -299,12 +326,16 @@ function markFlags(id){
 }
 
 /* ---------------- 渲染 ---------------- */
-var locked = true, newlyThisRun = [];
+var locked = true, newlyThisRun = [], lastCost = 0;
 function render(id){
   var g = G[id];
   if(!g) return;
   if(g.redirect){ var r = g.redirect(); if(r) return render(r); }
-  if(RUN) markFlags(id);
+  if(RUN){
+    markFlags(id);
+    RUN.path.push(id + ":" + lastCost);   // 成绩单只认这条轨迹
+    lastCost = 0;
+  }
 
   locked = false;
   S.step++;
@@ -339,6 +370,7 @@ function render(id){
       var eb = document.createElement("b"); eb.textContent = P.ui.eventTag;
       e.appendChild(eb); e.appendChild(document.createTextNode(ev.text));
       cardsEl.appendChild(e);
+      if(S.t > TIME_CAP){ paint(); stopTyping(); stopTimer(); return render("d_timeout"); }
     }
   }
 
@@ -357,7 +389,10 @@ function render(id){
 
   typeOut(body, function(){
     buildChoices(id);
+    var left = TIME_CAP - S.t;
+    if(left <= 0){ locked = true; stopTyping(); return render("d_timeout"); }
     var wait = Math.max(3, (g.w || 20) * DIFF.mult);
+    wait = Math.min(wait, left);
     setTimeout(function(){
       if(locked) return;
       startTimer(wait, function(){
@@ -383,7 +418,10 @@ function buildChoices(id){
       locked = true;
       if(S.step === 1) unlock("first_step");
       stopTimer(); stopTyping();
-      S.t += c.cost;
+      lastCost = c.cost;
+      var nt = S.t + c.cost;
+      if(nt > TIME_CAP){ S.t = nt; paint(); return render("d_timeout"); }
+      S.t = nt;
       if(c.smoke) S.smoke += c.smoke * RUN.smokeRate;
       paint();
       render(c.n);
@@ -394,6 +432,18 @@ function buildChoices(id){
 }
 
 /* ---------------- 结算 ---------------- */
+/* 评级只看两件事：活着出来的用时，和吸了多少烟 */
+function gradeOf(isGood){
+  if(!isGood) return "N";
+  var sm = Math.min(100, S.smoke);
+  if(S.t <= 60 && sm < 25) return "SSR";
+  if(S.t <= 75 && sm < 50) return "SR";
+  return "R";
+}
+function gradeDesc(g){
+  return g === "SSR" ? UI.gradeSSR : g === "SR" ? UI.gradeSR : g === "R" ? UI.gradeR : UI.gradeN;
+}
+
 function renderEnd(g, id){
   var isGood = !!g.end;
   if(endData().indexOf(id) < 0){ var e2 = endData(); e2.push(id); lsSet(K_END, e2); }
@@ -403,12 +453,18 @@ function renderEnd(g, id){
   var box = document.createElement("div");
   box.className = "verdict " + (isGood ? "good" : "bad");
   var html = "";
+  var gd = gradeOf(isGood);
+  S.grade = gd;
   if(isGood){
     html += "<h2>" + UI.verdictTitle + "</h2>";
+    html += '<div class="grade g-' + gd + '">' + gd + "</div>";
+    html += '<div class="gdesc">' + gradeDesc(gd) + "</div>";
     html += '<div class="tag">' + UI.survived + "</div>";
     html += '<div class="tag">' + fmt(UI.statLine, {t:S.t, s:Math.min(100, Math.round(S.smoke))}) + "</div>";
   }else{
     html += "<h2>" + UI.verdictTitle + "</h2>";
+    html += '<div class="grade g-N">N</div>';
+    html += '<div class="gdesc">' + gradeDesc("N") + "</div>";
     html += '<div class="tag">' + (P.nodes[id].d || UI.died) + "</div>";
   }
   var l = P.nodes[id].l;
@@ -566,17 +622,19 @@ function loadGlobal(cb){
   }).catch(function(){ GLOBAL = null; if(cb) cb(null); });
 }
 function scoreIssueUrl(){
-  var ids = Object.keys(achData());
-  var names = ids.map(function(id){ return ACH[ACH_IDX[id]].name; }).join("、");
-  var body =
-    "<!-- TFE:ach=" + ids.join(",") + " -->\n" +
-    "已解锁成就：" + (names || "（无）") + "\n\n" +
-    "难度：" + P.diff[DIFF.key].name + "　用时：" + S.t + " 秒　种子 #" + seed + "\n\n" +
-    "> 系统按 issue 作者去重合并，多局只算一次。想更新成绩请**编辑这条 issue**，不要新建。";
-  var title = "[成绩] " + ids.length + "/" + ACH.length + " · " + new Date().toISOString().slice(0, 10);
+  /* 成绩单只有一个来源：这局的轨迹。整条 issue 正文就是一行受校验的载荷，
+     多一个字、事后编辑过，服务端都会判作废。 */
+  var payload = "<!-- TFE2 d=" + DIFF.key
+    + " s=" + seed
+    + " t=" + S.t
+    + " sm=" + Math.min(100, Math.round(S.smoke))
+    + " r=" + (S.grade || "R")
+    + " path=" + RUN.path.join(",") + " -->";
+  var title = "[成绩] " + (S.grade || "R") + " · " + S.t + "s · "
+    + new Date().toISOString().slice(0, 10);
   return "https://github.com/" + CONFIG.repo + "/issues/new?labels=score"
     + "&title=" + encodeURIComponent(title)
-    + "&body=" + encodeURIComponent(body);
+    + "&body=" + encodeURIComponent(payload);
 }
 function loadStars(){
   fetch("https://api.github.com/repos/" + CONFIG.repo)
@@ -682,6 +740,7 @@ function start(){
   seed = (Math.random()*1e9) >>> 0;
   R = mulberry32(seed);
   S = {smoke:0, t:0, step:0};
+  lastCost = 0;
   newlyThisRun = [];
   rollRun();
   $("intro").style.display = "none";

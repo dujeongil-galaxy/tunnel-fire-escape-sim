@@ -73,6 +73,13 @@ button.opt .idx{color:var(--dim);font-size:12px;margin-right:8px;font-variant-nu
 .verdict p{margin:0 0 10px;font-size:14.5px;color:#b9bec9}
 .verdict p:last-child{margin-bottom:0}
 .verdict .meta{font-size:12px;color:#6d7380;margin-top:14px;letter-spacing:.06em}
+/* 评级大字 */
+.verdict .grade{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:64px;line-height:1;font-weight:700;letter-spacing:.04em;margin:2px 0 4px}
+.verdict .gdesc{font-size:13px;color:#8b919d;margin:0 0 12px;max-width:34em}
+.verdict .g-SSR{color:#f5c451;text-shadow:0 0 22px rgba(245,196,81,.35)}
+.verdict .g-SR{color:#a78bfa;text-shadow:0 0 18px rgba(167,139,250,.28)}
+.verdict .g-R{color:#3fbf8f}
+.verdict .g-N{color:#e5484d;text-shadow:0 0 18px rgba(229,72,77,.3)}
 .steam{margin:14px 0 0;padding:12px 14px;border:1px solid rgba(255,106,51,.35);border-radius:10px;
   background:rgba(255,106,51,.06);font-size:13.5px;color:#d7bda9;animation:fade .5s ease both}
 .steam b{display:block;font-size:10.5px;letter-spacing:.2em;color:var(--ember);margin-bottom:6px;font-weight:500}

@@ -17,10 +17,12 @@ A browser-only, zero-dependency text simulation about escaping a coach fire insi
 
 It is **not** a reconstruction of any real accident and does not depict real victims. The scenario is fictional; the escape facts are general coach and tunnel fire-safety practice.
 
-- **43 decision nodes**, 16 endings — **1** of them is survival.
+- **44 decision nodes**, 16 endings — **1** of them is survival.
 - **Three difficulty tiers** with different timer rules.
 - **Randomized bus state every run**: is the hammer in its bracket, can the window open, what will the driver do, is there anyone who can help, how fast the smoke spreads.
-- **Random mid-run events**: emergency lights dying, a second flashover, someone tripping in the aisle, a draught opening a gap, vehicles still pushing into the tunnel.
+- **90 seconds, hard.** Past 90 s you are dead — no 95, no 100. Real smoke does not grant a grace period.
+- **Mid-run events that take something away**: the hammer is knocked out of your hand, the valve knob snaps off, the escape window is pinned shut, your helper is dragged away, the lights die. Lose a tool and the route that depended on it is simply gone.
+- **Grades N / R / SR / SSR**, from exit time and how much smoke you took — and grades are computed, never typed.
 - **23 achievements**, Steam-style: unlocked / locked / hidden (conditions stay `???` until earned).
 - **Global completion rates** — star the repo to join the statistics (see [Global stats](#global-stats)).
 - **Four languages**, dark UI, mobile friendly, no ads, no tracking.
@@ -66,11 +68,12 @@ Language is auto-detected from the browser, remembered in `localStorage`, and ov
 Percentages are aggregated from GitHub issues by a workflow — **no server, no database, no Cloudflare**, so it works from mainland China.
 
 - Finish a run → click **SUBMIT TO GLOBAL BOARD** → a pre-filled issue opens → hit Submit. That is the whole flow.
-- `.github/workflows/global-stats.yml` scans every issue containing `<!-- TFE:ach=... -->`, merges achievements **per issue author** (one player per account, union across runs), and writes `stats.json`.
-- The page reads `stats.json` from the same origin and renders `count / players`. Percentages are public; **what a star buys is being counted** — `scripts/aggregate.js` only counts submissions whose author appears in the repo's stargazers list, so there is no local "I starred" flag to fake.
+- The submission body is **one generated line**: `<!-- TFE2 d=… t=… sm=… r=… path=start:0,look:6,… -->`. Your run's route is the score.
+- `.github/workflows/global-stats.yml` rebuilds `graph.json` from the engine, runs the rule self-test, then verifies every issue in `scripts/aggregate.js` and writes `stats.json`. An entry is thrown out if: the issue was **edited after creation** (GitHub timestamps, not a client claim), the body is not byte-exact, any step of `path` is not a real edge in `graph.json`, the time is not the sum of that path's costs, the time exceeds 90 s, or the grade does not match the recomputed one. Achievements are recomputed server-side from the route — the client's achievement list is never trusted.
+- The page reads `stats.json` from the same origin and renders `count / players`. Percentages are public; **what a star buys is being counted** — only authors in the repo's stargazers list are tallied, so there is no local "I starred" flag to fake.
 - Nothing is sent silently: no cookie, no IP, no analytics, and no network call at all until you press Submit.
 
-Editing your own issue updates your row; opening a second one does not create a duplicate player.
+There is nothing to type and nothing to update by hand: re-run and submit a fresh run.
 
 ## SEO / discovery
 
@@ -98,10 +101,12 @@ MIT License.
 
 它不是任何真实事故的还原，也不指涉真实遇难者。场景虚构，逃生知识点取自通用的客运与隧道消防安全常识。
 
-- **43 个决策节点、16 种结局**，只有 **1 种**能活着走出去。
+- **44 个决策节点、16 种结局**，只有 **1 种**能活着走出去。
 - **三档难度**，计时规则不同。
 - **每局车况随机**：安全锤在不在、窗能不能开、司机什么反应、同车有没有能用的人、烟气扩散快慢。
-- **中途突发随机**：应急灯熄灭、二次爆燃、有人绊倒堵道、风向突变让出通道、后车还在往隧道里挤。
+- **90 秒是硬死线**：超过 90 秒就是死了，没有 95 秒、100 秒这种缓冲。真实的烟不会因为你「快到了」多给你五秒。
+- **突发会真的拿走你的东西**：锤子被撞掉、应急阀旋钮被拧断、逃生窗被人压死、帮手被拽走、顶灯全灭。丢了工具，靠它吃饭的那条路线就直接断了。
+- **评级 N / R / SR / SSR**，只看出来的用时和吸进去的烟——评级是算出来的，不是你填的。
 - **23 个成就**，Steam 式：已解锁 / 未解锁 / 隐藏（未达成只显示 `???`）。
 - **全球达成率**：Star 仓库后参与统计。
 - **四国语言**，深色界面，手机可用，无广告、无追踪。
@@ -126,11 +131,12 @@ cd tunnel-fire-escape-sim
 达成率由 GitHub Actions 从 issue 汇总，**不需要服务器、不需要数据库、也不用 Cloudflare**，大陆可直连。
 
 - 一局结束后点「提交成绩到全球榜」→ 打开一条预填好的 issue → 点 Submit，就完成了。
-- `.github/workflows/global-stats.yml` 扫描所有含 `<!-- TFE:ach=... -->` 的 issue，按 **issue 作者** 去重合并（一个账号算一位玩家，多局取并集），生成 `stats.json`。
-- 页面同源读取 `stats.json`，在成就墙上显示 `达成人数 / 玩家数`。百分比对所有人可见，**Star 决定的是「你能不能进榜」**：`scripts/aggregate.js` 只统计作者出现在本仓库 stargazers 名单里的 issue，本地没有任何「我已 Star」的假标记可绕。
+- 提交正文是**一行由本局生成的载荷**：`<!-- TFE2 d=… t=… sm=… r=… path=start:0,look:6,… -->`。你的路线就是成绩。
+- `.github/workflows/global-stats.yml` 会先从引擎重建 `graph.json`、跑一遍规则自测，再由 `scripts/aggregate.js` 逐条核验后生成 `stats.json`。以下任一情况整条作废：issue 创建后**被编辑过**（用 GitHub 时间戳，不是客户端自称）、正文与模板不是逐字相同、`path` 里有 `graph.json` 里不存在的边、用时 ≠ 该路径成本之和、用时超过 90 秒、评级与反算结果不符。成就也由服务端从路线重算，**不采信客户端传来的成就列表**。
+- 页面同源读取 `stats.json`，在成就墙上显示 `达成人数 / 玩家数`。百分比对所有人可见，**Star 决定的是「你能不能进榜」**：只有作者在本仓库 stargazers 名单里的提交才计入，本地没有任何「我已 Star」的假标记可绕。
 - 全程不偷传数据：不写 Cookie、不存 IP、不接统计服务，你不点提交，就没有任何网络请求。
 
-重复提交请编辑自己那条 issue，不会重复计入玩家数。
+没有可以手输的地方，也不需要手动更新成绩：重新跑一局，提交新的一局。
 
 ## 免责
 
@@ -152,10 +158,12 @@ MIT 协议。
 
 실제 사고의 재현이 아니고 실존 인물을 지칭하지 않습니다. 시나리오는 허구이며, 탈출 지식은 일반적인 여객·터널 소방 안전 상식을 따릅니다.
 
-- **43개 판단 노드, 16개 엔딩** — 그중 살아 나오는 것은 **1개**.
+- **44개 판단 노드, 16개 엔딩** — 그중 살아 나오는 것은 **1개**.
 - **3단계 난이도**, 타이머 규칙이 다릅니다.
 - **매 판 차량 상태가 무작위**: 안전망치 유무, 창문 개폐 여부, 기사의 반응, 도와줄 사람 유무, 연기 확산 속도.
-- **중간 돌발 상황**: 비상등 소등, 2차 폭발, 통로에서 걸려 넘어짐, 바람 방향 변화, 뒤에서 계속 들어오는 차량.
+- **90초는 절대선**: 90초를 넘기면 죽습니다. 95초, 100초 같은 유예는 없습니다. 진짜 연기는 "거의 다 왔다"고 5초를 더 주지 않습니다.
+- **돌발 상황은 실제로 무언가를 빼앗습니다**: 망치가 손에서 튕겨 나가고, 비상 밸브 손잡이가 부러지고, 탈출창이 막히고, 도와주던 사람이 끌려가고, 조명이 꺼집니다. 도구를 잃으면 그 도구에 기댄 경로는 그대로 사라집니다.
+- **등급 N / R / SR / SSR** — 나온 시간과 들이마신 연기로만 계산되며, 입력하는 값이 아닙니다.
 - **업적 23개**, Steam 방식: 해금 / 미해금 / 숨김(미달성 시 `???`).
 - **글로벌 달성률**: 저장소에 Star하면 통계에 참여합니다.
 - **4개 언어**, 다크 UI, 모바일 지원, 광고·추적 없음.
@@ -180,11 +188,12 @@ cd tunnel-fire-escape-sim
 달성률은 GitHub Actions가 issue에서 집계합니다. **서버도, 데이터베이스도, Cloudflare도 필요 없습니다.** 중국 본토에서 바로 접속됩니다.
 
 - 한 판을 마친 뒤 「세계 순위에 기록 제출」을 누르면 미리 채워진 issue가 열리고, Submit만 누르면 끝입니다.
-- `.github/workflows/global-stats.yml`이 `<!-- TFE:ach=... -->`가 들어 있는 모든 issue를 읽어 **issue 작성자별로 중복 제거**(계정당 1명, 여러 판은 합집합)하고 `stats.json`을 만듭니다.
-- 페이지는 같은 출처의 `stats.json`을 읽어 업적 벽에 `달성 인원 / 플레이어 수`를 표시합니다. 비율은 누구나 볼 수 있고, **Star가 결정하는 것은 "집계 대상인지"** 입니다. `scripts/aggregate.js`는 작성자가 이 저장소의 stargazers 목록에 있는 issue만 집계하므로, 로컬에서 "Star했다"고 위조할 여지가 없습니다.
+- 제출 본문은 **이번 판이 생성한 한 줄**입니다: `<!-- TFE2 d=… t=… sm=… r=… path=start:0,look:6,… -->`. 경로가 곧 기록입니다.
+- `.github/workflows/global-stats.yml`이 엔진에서 `graph.json`을 다시 만들고 규칙 자체 테스트를 돌린 뒤, `scripts/aggregate.js`가 issue를 검증해 `stats.json`을 만듭니다. 다음 경우는 전부 폐기됩니다: issue가 **작성 후 수정됨**(GitHub 타임스탬프 기준), 본문이 템플릿과 한 글자라도 다름, `path`에 `graph.json`에 없는 간선이 있음, 시간이 경로 비용 합과 다름, 90초 초과, 등급이 재계산 결과와 다름. 업적도 서버가 경로에서 다시 계산하며 클라이언트가 보낸 업적 목록은 신뢰하지 않습니다.
+- 페이지는 같은 출처의 `stats.json`을 읽어 업적 벽에 `달성 인원 / 플레이어 수`를 표시합니다. 비율은 누구나 볼 수 있고, **Star가 결정하는 것은 "집계 대상인지"** 입니다. 작성자가 stargazers 목록에 있는 issue만 집계되므로 로컬에서 "Star했다"고 위조할 여지가 없습니다.
 - 몰래 보내는 데이터는 없습니다. 쿠키도, IP도, 분석 도구도 없으며 Submit을 누르기 전에는 네트워크 요청 자체가 없습니다.
 
-기록을 갱신하려면 자신의 issue를 수정하세요. 새로 만들면 같은 계정이 중복 집계되지 않습니다.
+직접 입력할 곳도, 손으로 갱신할 기록도 없습니다. 다시 플레이하고 새 판을 제출하세요.
 
 ## 면책
 
@@ -209,7 +218,9 @@ MIT 라이선스.
 - **43の判断ノード、16のエンディング** — 生きて出られるのは **1つ** だけ。
 - **3段階の難易度**、タイマーの規則が異なります。
 - **毎回バスの状態がランダム**：安全ハンマーの有無、窓が開くか、運転手の反応、助けてくれる人の有無、煙の拡散速度。
-- **途中の突発イベント**：非常灯の消灯、二次爆燃、通路でのつまずき、風向きの変化、後続車の流入。
+- **90秒は絶対の線**：90秒を超えたら死です。95秒も100秒もありません。本物の煙は「もうすぐ着く」からといって5秒をくれません。
+- **突発イベントは本当に何かを奪います**：ハンマーが手から弾き飛ばされ、非常バルブのノブが折れ、脱出窓が塞がれ、助けてくれた人が引き離され、照明が落ちる。道具を失えば、それに頼った経路はそのまま消えます。
+- **評価は N / R / SR / SSR** — 出た時間と吸った煙だけで決まり、入力する値ではありません。
 - **実績23個**、Steam方式：解除済み／未解除／隠し（未達成は `???`）。
 - **世界の達成率**：リポジトリにStarすると統計に参加できます。
 - **4言語**、ダークUI、モバイル対応、広告・トラッキングなし。
@@ -234,11 +245,12 @@ cd tunnel-fire-escape-sim
 達成率は GitHub Actions が issue から集計します。**サーバーもデータベースも Cloudflare も不要**で、中国本土からもそのまま繋がります。
 
 - 1プレイ終了後に「世界ランキングに記録を提出」を押すと、入力済みの issue が開きます。Submit を押せば完了です。
-- `.github/workflows/global-stats.yml` が `<!-- TFE:ach=... -->` を含むすべての issue を読み、**issue 作成者ごとに重複排除**（1アカウント＝1プレイヤー、複数プレイは和集合）して `stats.json` を書き出します。
-- ページは同一オリジンの `stats.json` を読み、実績ウォールに `達成人数 / プレイヤー数` を表示します。割合は誰でも見られます。**Star が決めるのは「集計される側かどうか」** です。`scripts/aggregate.js` は作成者がこのリポジトリの stargazers 一覧にいる issue だけを集計するため、ローカルで「Starした」と偽装する余地はありません。
+- 提出本文は**このプレイが生成した一行**です：`<!-- TFE2 d=… t=… sm=… r=… path=start:0,look:6,… -->`。経路がそのまま記録です。
+- `.github/workflows/global-stats.yml` がエンジンから `graph.json` を作り直し、ルールの自己テストを走らせ、`scripts/aggregate.js` が issue を検証して `stats.json` を書き出します。次の場合は破棄されます：issue が**作成後に編集された**（GitHub のタイムスタンプ基準）、本文がテンプレートと一字でも違う、`path` に `graph.json` にない辺がある、時間が経路コストの合計と違う、90秒を超える、評価が再計算と一致しない。実績もサーバーが経路から計算し直し、クライアントが送った実績リストは信じません。
+- ページは同一オリジンの `stats.json` を読み、実績ウォールに `達成人数 / プレイヤー数` を表示します。割合は誰でも見られます。**Star が決めるのは「集計される側かどうか」** です。作成者が stargazers 一覧にいる issue だけを集計するため、ローカルで「Starした」と偽装する余地はありません。
 - 無断送信はありません。Cookie も IP も解析ツールも使わず、Submit を押すまでネットワーク通信は一切発生しません。
 
-記録の更新は自分の issue を編集してください。新規作成しても同じアカウントは重複計上されません。
+手入力する欄も、手で更新する記録もありません。もう一度プレイして、新しい一走を提出してください。
 
 ## 免責
 

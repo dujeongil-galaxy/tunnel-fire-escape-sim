@@ -33,10 +33,15 @@ ui:{
   starGate:"Only submissions from accounts that starred the repo are counted",
   linksTitle:"FRIENDS",
   scoreBtn:"SUBMIT TO GLOBAL BOARD",
-  scoreHint:"Needs a GitHub account: it opens a pre-filled issue — just hit Submit. Entries are de-duplicated per account and checked against the repo's stargazers; submissions from accounts that have not starred are ignored. To update, edit your existing issue.",
+  scoreHint:"You do not type a score — the run produces it. The button opens a ready-made GitHub submission; change a single character and the server throws it out. Edited bodies and impossible routes are rejected.",
   pctLocked:"Counted after you submit",
   statsEmpty:"No scores submitted yet — you can be the first: hit SUBMIT TO GLOBAL BOARD on the result screen",
   pctPlayers:"{n} players worldwide",
+  gradeSSR:"Clean escape: fast, and almost nothing breathed in",
+  gradeSR:"Solid escape: right route, acceptable cost",
+  gradeR:"You got out, but you left far too much time in the smoke",
+  gradeN:"You did not get out. This run is rated N.",
+  timeoutTag:"90 seconds up",
   foot:"A tunnel coach fire escape training simulation. The scenario is fictional and does not depict any real accident or person.<br>Escape points follow general coach and tunnel fire-safety practice."
 },
 seats:["lower berth, aisle side","lower berth, window side","upper berth, middle","upper berth, aisle side"],
@@ -59,13 +64,13 @@ diff:{
   hard:{name:"HARDCORE",sub:"no time to blink",note:"Text appears instantly, timer starts at once, limits cut by 28%, more random events."}
 },
 ev:[
-  "The emergency lights on the tunnel ceiling flicker twice and die. Only the orange firelight thirty meters away is left.",
-  "A dull thud behind you, like something bursting, and a wall of heat pushes down the bore into your back.",
-  "Someone trips in the aisle and the people behind pile up. Swearing and crying blend together.",
-  "A big man suddenly shouts: “Get down! Down, toward the front!” — and the crowd finally has a direction.",
-  "Someone is filming with a phone, the flash firing again and again, dazzling your eyes.",
-  "The draught shifts. The smoke rolls toward the front of the bus and a gap less than half a meter high opens in front of you.",
-  "A strong smell of diesel pours in from the tunnel mouth — more vehicles are still pushing in behind you."
+  "Someone slams into you from the side and whatever you were holding flies out of your hand, bounces twice in the dark and is gone. You have nothing now.",
+  "Another thud behind you. Fire rolls over from the front and heat drags along the floor onto your legs. The smoke thickens much faster now.",
+  "You reach for the knob and it goes soft under your fingers — the shaft snaps off in your hand. That door will never respond again.",
+  "Someone shoves past you and pins the escape window with their body, shouting to go first. The handle is jammed. It will not open.",
+  "The person who was helping you is dragged away by the arm and vanishes mid-shout. You are on your own now.",
+  "Every ceiling light pops out at once, emergency lamps included. Whatever your hand reaches for, there is nothing to see.",
+  "The aisle ahead is blocked by a suitcase thrown loose from a rack. You have to go around it, or climb over. That costs you a dozen seconds."
 ],
 ach:[
   ["First Step","Make your first decision on this bus."],
@@ -127,8 +132,12 @@ door_help:{t:"You shout over your shoulder. The big guy squeezes in beside you a
 at_door:{t:"You reach the front. The coach is black; the firelight outside paints everyone's profile orange.\n\nThe door is shut fast. Above it there is a small, blurry patch of red.",
   c:["Reach up and find out what that is","Hammer the door and shout for the driver","Give up on the door and turn back for the safety hammer"]},
 
-valve:{t:"You find it: a red knob with a worn little diagram beside it — turn clockwise and the door can be pushed open by hand.\n\nThis is the emergency release valve of a pneumatic door. Once power and air are gone the door will not open itself, but this dumps the pressure.",
-  c:["Turn it all the way as the diagram shows, then shove the door","Skip the diagram and haul on the handle with both hands","Forget it — breaking a window is faster"]},
+valve:{v:{
+  ok:{t:"You find it: a red knob with a worn little diagram beside it — turn clockwise and the door can be pushed open by hand.\n\nThis is the emergency release valve of a pneumatic door. Once power and air are gone the door will not open itself, but this dumps the pressure.",
+    c:["Turn it all the way as the diagram shows, then shove the door","Skip the diagram and haul on the handle with both hands","Forget it — breaking a window is faster"]},
+  broken:{t:"You find the red knob — only half of it. The break is fresh.\n\nSomeone tried before you and snapped the shaft. The air in that door will never be released now.\n\nYou need another way out.",
+    c:["Back off and go for the safety hammer instead","Refuse to believe it — shove the door with brute force"]}
+}},
 
 pull_retry:{t:"You grab the handle with both hands and pull. The door does not move — the air is still locking it. You are pulling the latch, not the pressure.\n\nFifteen seconds go by. Your palms are soaked and the smoke is already at chest height.\n\nThe red knob is right in front of you.",
   c:["Let go and turn the knob","One more pull — maybe it's nearly there"]},
@@ -266,6 +275,10 @@ d_smoke_generic:{t:"You are still walking, but your body has already stopped.\n\
 
 d_frozen:{t:"You just stand there.\n\nYour mind races: which is more correct? Has somebody called the fire service? Does the driver actually know? Should I wait and see?\n\nThe smoke does not care about any of it.\n\nIt simply comes down, quietly, one layer at a time. By the time you come back to yourself, you no longer need to decide.",
   d:"You stood there too long.",
-  l:["Decision paralysis is one of the most common causes of death in fires. The rule is brutal: move first, correct later. Any action beats a perfect hesitation.","Give yourself a hard threshold: smell of burning plastic, smoke descending, or someone shouting fire — any one of the three, and you get up and move toward an exit."]}
+  l:["Decision paralysis is one of the most common causes of death in fires. The rule is brutal: move first, correct later. Any action beats a perfect hesitation.","Give yourself a hard threshold: smell of burning plastic, smoke descending, or someone shouting fire — any one of the three, and you get up and move toward an exit."]},
+
+d_timeout:{t:"The clock hits 90 seconds and you are still inside the bore.\n\nFrom ignition to smoke filling the whole cross-section, this kind of space gives you about a minute and a half. That is not a game rule; it is how the physics works.\n\nYou did not fail at one step. You were a little slow at every step.\n\nAt second 91 there is nothing left to choose.",
+  d:"90 seconds up. You were still inside.",
+  l:["In a tunnel fire the lethal variable is time, not distance. The same route walked 20 seconds slower can mean three times the carbon monoxide taken in.","That is why there is no 95 or 100 seconds here: real smoke does not grant five extra seconds because you were almost there.","Train the gap between judging and moving. Read the sign, drop low, walk. Do not stop to debate."]}
 }
 };
