@@ -39,6 +39,7 @@ body{
 
 main{flex:1}
 #scene{white-space:pre-wrap;font-size:16.5px;letter-spacing:.01em;color:var(--text);min-height:40px}
+#scene .kw{color:#ff4d4f;font-weight:700;letter-spacing:.02em}
 
 /* cards */
 #cards{margin:0 0 22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:8px;animation:fade .6s ease both}

@@ -19,7 +19,7 @@ function el(id){
     get firstChild(){ if(!this.children.length) this.children.push(el("_i")); return this.children[0]; },
     set textContent(v){ this._text = String(v); },
     get textContent(){ return this._text; },
-    set innerHTML(v){ this._html = String(v); this.children = []; },
+    set innerHTML(v){ this._html = String(v); this._text = String(v).replace(/<[^>]+>/g, ""); this.children = []; },
     get innerHTML(){ return this._html; }
   };
   return e;
@@ -140,6 +140,7 @@ async function run(lang, script, opts){
     verdict: box ? (box.className || "") + " | " + (box._html || "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").slice(0, 400) : "无",
     ach: registry["achCount"]._text,
     links: registry["links"]._html || "",
+    sceneHtml: registry["scene"]._html || "",
     keys: Object.keys(store)
   };
 }
@@ -254,9 +255,10 @@ async function run(lang, script, opts){
     return null;
   }
 
-  let alive = 0, dead = 0, badPath = null, sawEvent = 0, regions = new Set();
+  let alive = 0, dead = 0, badPath = null, sawEvent = 0, regions = new Set(), kwRuns = 0;
   for(let i = 0; i < 30; i++){
     const r = await run("zh-CN", smart);
+    if(/class="kw"/.test(r.sceneHtml)) kwRuns++;
     const m = /<!-- TFE2 [^>]*path=([a-z0-9_:,\-]+) -->/.exec(decodeURIComponent(r.scoreFull));
     if(r.verdict.indexOf("verdict good") >= 0) alive++; else dead++;
     if(/,\s*e\d:/.test(m ? "," + m[1] : "")) sawEvent++;
@@ -291,10 +293,12 @@ async function run(lang, script, opts){
   let sAlive = 0, sTimeout = 0;
   for(let i = 0; i < 60; i++){
     const r = await run("zh-CN", smart);
+    if(/class="kw"/.test(r.sceneHtml)) kwRuns++;
     if(r.verdict.indexOf("verdict good") >= 0){ sAlive++; continue; }
     const cause = (r.verdict.match(/评级是 N。([^。]{0,12})/) || [,"其它"])[1];
     causes[cause] = (causes[cause] || 0) + 1;
     if(/90 秒到了/.test(r.verdict)) sTimeout++;
   }
   console.log("【读牌 60 局】生还:", sAlive, " 超时:", sTimeout, " 死因:", Object.entries(causes).map(([k,v]) => k + "×" + v).join(" / "));
+  console.log("【关键词红字】出现局数:", kwRuns + "/90", kwRuns ? "✅" : "❌ 无");
 })().catch(err => { console.error("RUNTIME ERROR:", err); process.exit(1); });

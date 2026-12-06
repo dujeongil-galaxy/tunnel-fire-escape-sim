@@ -207,7 +207,7 @@ push_fail:{t:"You push, knock and haul. The window does not move. It is a fixed 
 push_window:{v:{
   win:{t:"Your hand finds a small red handle at the bottom of the frame, with “EMERGENCY EXIT” printed beside it.\n\nThis is an openable escape window. You hook the handle and pull — the whole pane swings outward and locks against the outside of the frame.\n\nNo broken glass. A clean opening.",
     c:["Step up onto the frame first, then drop","Pull the people behind you forward and send them out first"]},
-  nowin:{t:"You work your way along: seven windows, all fixed glass, not one red handle.\n\nThis coach has no openable escape window.\n\nYou look back. The smoke has already filled the aisle.",
+  nowin:{t:"You work your way along: seven windows, all tempered glass, not one red handle.\n\nA tempered glass pane won't give at the centre — only the four corners break.\n\nThis coach has no openable escape window.\n\nYou look back. The smoke has already filled the aisle.",
     c:["Go back for the extinguisher and smash a window","No choice — throw your body at the glass"]}
 }},
 

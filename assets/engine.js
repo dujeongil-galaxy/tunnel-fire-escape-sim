@@ -321,18 +321,43 @@ function paint(){
   $("step").textContent = fmt(UI.stepTpl, {n:S.step});
 }
 
+/* ---------------- 关键词高亮 ----------------
+   正文里的关键物：安全锤、应急阀、钢化玻璃、横通道……红字加粗，扫一眼就能分出这是什么窗、手边有什么。 */
+var KW = {
+  zh:["可开启逃生窗","钢化玻璃","固定玻璃","安全锤","应急阀","应急出口","横通道","天窗","灭火器","头枕","旋钮","车门","绿门","90 秒"],
+  en:["safety hammer","emergency valve","tempered glass","fixed glass","escape window","cross-passage","roof hatch","extinguisher","headrest","green door","90 seconds","knob"],
+  ko:["비상 밸브","강화유리","고정 유리","안전망치","비상창","횡단 통로","천장 해치","소화기","머리받침","초록 문","손잡이","90초"],
+  ja:["安全ハンマー","非常バルブ","強化ガラス","固定ガラス","非常窓","横通道","天井ハッチ","消火器","ヘッドレスト","緑のドア","ノブ","90秒"]
+};
+function escHtml(s){
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+function hl(s){
+  var out = escHtml(s);
+  var list = (KW[LANG] || []).slice().sort(function(a, b){ return b.length - a.length; });
+  list.forEach(function(k){
+    var t = escHtml(k);
+    out = out.split(t).join('\u0001' + t + '\u0002');
+  });
+  /* 用占位符包一层，最后统一换成 span，避免嵌套或二次匹配 */
+  return out
+    .replace(/\u0001/g, '<b class="kw">')
+    .replace(/\u0002/g, "</b>");
+}
+
 /* ---------------- 打字机 ---------------- */
 var typeId = null, pendingCb = null, fullText = "", revealIdx = 0, revealing = false;
 function stopTyping(){ if(typeId){ clearInterval(typeId); typeId = null; } revealing = false; }
 function typeOut(text, cb){
   stopTyping();
   fullText = text; revealIdx = 0;
-  if(!DIFF || DIFF.type === 0){ sceneEl.textContent = text; cb(); return; }
+  if(!DIFF || DIFF.type === 0){ sceneEl.innerHTML = hl(text); cb(); return; }
   revealing = true; sceneEl.textContent = ""; pendingCb = cb;
   typeId = setInterval(function(){
     revealIdx += 1;
     sceneEl.textContent = text.slice(0, revealIdx);
     if(revealIdx >= text.length){
+      sceneEl.innerHTML = hl(text);   // 打完字再上色，避免把标签切碎
       stopTyping();
       var f = pendingCb; pendingCb = null; if(f) f();
     }
@@ -340,7 +365,7 @@ function typeOut(text, cb){
 }
 function skipTyping(){
   if(!revealing) return;
-  stopTyping(); sceneEl.textContent = fullText;
+  stopTyping(); sceneEl.innerHTML = hl(fullText);
   var f = pendingCb; pendingCb = null; if(f) f();
 }
 
@@ -517,7 +542,7 @@ function render(id){
 
   if(g.end || g.dead){
     stopTimer(); stopTyping();
-    sceneEl.textContent = body;
+    sceneEl.innerHTML = hl(body);
     renderEnd(g, id);
     return;
   }
