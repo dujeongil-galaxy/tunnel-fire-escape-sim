@@ -1,6 +1,6 @@
 {
   "players": 1,
-  "reports": 2,
+  "reports": 3,
   "stars": 1,
   "skippedNoStar": 0,
   "ach": {
@@ -8,10 +8,10 @@
     "survive": 1,
     "survive_easy": 1,
     "survive_hard": 0,
-    "fast60": 0,
+    "fast60": 1,
     "steady": 1,
     "no_event": 0,
-    "cursed": 0,
+    "cursed": 1,
     "valve_master": 1,
     "window_master": 0,
     "ext_master": 0,
