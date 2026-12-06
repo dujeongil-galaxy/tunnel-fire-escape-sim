@@ -202,15 +202,15 @@ function rollRun(){
 
 /* ---------------- 突发：每一次都改状态，能直接废掉你原来的路线 ---------------- */
 var EVENTS = [
-  { /* 0 锤子被撞掉 */
-    ok:function(){ return RUN.carried && RUN.hammer !== "gone"; },
+  { /* 0 锤子被撞掉：必须手里正拿着东西，且不在隧道里（隧道里没东西可掉） */
+    ok:function(){ return RUN.carried && RUN.hammer !== "gone" && RUN.region !== "tunnel"; },
     apply:function(){ RUN.hammer = "gone"; RUN.flags.stolen = true; RUN.flags.tool = null; }
   },
   { /* 1 二次爆燃 */
     ok:function(){ return true; },
     apply:function(){ RUN.smokeRate = Math.min(2.4, RUN.smokeRate * 1.6); S.smoke += 6 * RUN.smokeRate; }
   },
-  { /* 2 应急阀旋钮被拧断 */
+  { /* 2 应急阀旋钮被拧断：随时可能发生——文案是"听见前面有人喊"，不再假定你正站在门边 */
     ok:function(){ return RUN.valveOk && !RUN.flags.valve; },
     apply:function(){ RUN.valveOk = false; }
   },
@@ -218,16 +218,16 @@ var EVENTS = [
     ok:function(){ return RUN.window; },
     apply:function(){ RUN.window = false; }
   },
-  { /* 4 帮手被拽走 */
+  { /* 4 帮手被拽走：得先有帮手 */
     ok:function(){ return RUN.helper; },
     apply:function(){ RUN.helper = false; }
   },
-  { /* 5 顶灯全灭 */
-    ok:function(){ return RUN.lit; },
+  { /* 5 顶灯全灭：隧道段外面本来就没灯，不用再演一次 */
+    ok:function(){ return RUN.lit && RUN.region !== "tunnel"; },
     apply:function(){ RUN.lit = false; }
   },
-  { /* 6 过道被行李堵死 */
-    ok:function(){ return true; },
+  { /* 6 过道被行李堵死：只在车厢内 */
+    ok:function(){ return RUN.region === "car"; },
     apply:function(){ S.t += 11; }
   }
 ];
@@ -351,6 +351,14 @@ function stopTimer(){
   var w = $("timerWrap");
   w.classList.remove("on","mid","warn");
   w.firstChild.style.width = "0%";
+}
+/* 常显态：本步还没开始倒计时，先亮一条满格的绿条，让玩家知道"这一步的计时就在这儿" */
+function idleTimer(){
+  var w = $("timerWrap");
+  if(!w) return;
+  if(timerId){ clearInterval(timerId); timerId = null; }
+  w.classList.add("on"); w.classList.remove("mid"); w.classList.remove("warn");
+  w.firstChild.style.width = "100%";
 }
 function startTimer(sec, onEnd){
   stopTimer(); if(!sec) return;
@@ -513,6 +521,9 @@ function render(id){
     renderEnd(g, id);
     return;
   }
+
+  /* 进度条常显：进入这一步就亮起来（满格绿），读完文字开始流出黄、红 */
+  idleTimer();
 
   typeOut(body, function(){
     buildChoices(id);
