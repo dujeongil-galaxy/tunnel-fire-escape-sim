@@ -521,7 +521,8 @@ function renderAch(){
   $("achBar").style.width = (got / ACH.length * 100) + "%";
   if($("achTip")){
     $("achTip").textContent = UI.achTip + (GLOBAL && GLOBAL.players
-      ? "　·　" + fmt(UI.pctPlayers, {n:GLOBAL.players}) : "");
+      ? "　·　" + fmt(UI.pctPlayers, {n:GLOBAL.players})
+      : "　·　" + UI.statsEmpty);
   }
 
   var order = ACH.slice().sort(function(a,b){

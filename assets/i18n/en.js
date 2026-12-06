@@ -35,18 +35,23 @@ ui:{
   scoreBtn:"SUBMIT TO GLOBAL BOARD",
   scoreHint:"Needs a GitHub account: it opens a pre-filled issue — just hit Submit. Entries are de-duplicated per account and checked against the repo's stargazers; submissions from accounts that have not starred are ignored. To update, edit your existing issue.",
   pctLocked:"Counted after you submit",
+  statsEmpty:"No scores submitted yet — you can be the first: hit SUBMIT TO GLOBAL BOARD on the result screen",
   pctPlayers:"{n} players worldwide",
   foot:"A tunnel coach fire escape training simulation. The scenario is fictional and does not depict any real accident or person.<br>Escape points follow general coach and tunnel fire-safety practice."
 },
 seats:["lower berth, aisle side","lower berth, window side","upper berth, middle","upper berth, aisle side"],
 cardLabels:["SEAT","SMOKE","PEOPLE"],
   links:[
-  {n:"ShuangxiuGo",d:"Company ratings for real days off — dodge 996 and six-day weeks",u:"https://dujeongil-galaxy.github.io/shuangxiugou/"},
-  {n:"Tunnel Fire Escape Guide",d:"Why you leave the keys, where the cross-passages are — one page",u:"https://dujeongil-galaxy.github.io/tunnel-fire-escape/"},
-  {n:"Before the Pot",d:"Notes on pain, in four languages",u:"https://dujeongil-galaxy.github.io/crab-pain/"},
-  {n:"Chengdu Metro: 16 Years",d:"From one line to 758 km, a network-growth visualisation",u:"https://dujeongil-galaxy.github.io/chengdu-metro-16-years/"},
-  {n:"ETC Fees, Compared",d:"What each automaker charges to enable ETC and NOA",u:"https://dujeongil-galaxy.github.io/etc-fee-comparison/"},
-  {n:"Putian Hospital List",d:"A public-data list worth checking before you go",u:"https://dujeongil-galaxy.github.io/putian-hospital-list/"}
+  {n:"ShuangxiuGo",d:"Company ratings for real days off",u:"https://dujeongil-galaxy.github.io/shuangxiugou/"},
+  {n:"Dating Data Fact-Check",d:"Fact-checking and scam-prevention guide",u:"https://dujeongil-galaxy.github.io/dating-data-factcheck/"},
+  {n:"Why I Like Korea",d:"On cats, kindness and clear-eyed affection",u:"https://dujeongil-galaxy.github.io/why-i-like-korea/"},
+  {n:"Putian Hospital List",d:"Public-data list to check before a visit",u:"https://dujeongil-galaxy.github.io/putian-hospital-list/"},
+  {n:"ETC Fees, Compared",d:"What automakers charge for ETC and driver assist",u:"https://dujeongil-galaxy.github.io/etc-fee-comparison/"},
+  {n:"Chengdu Metro: 16 Years",d:"One line to 758 km, the network visualised",u:"https://dujeongil-galaxy.github.io/chengdu-metro-16-years/"},
+  {n:"Do Crabs Feel Pain?",d:"Notes on pain in crustaceans",u:"https://dujeongil-galaxy.github.io/crab-pain/"},
+  {n:"Japan Incident Records",d:"Public record of two incidents and their timelines",u:"https://dujeongil-galaxy.github.io/jp-attacks/"},
+  {n:"Tunnel Fire Escape Guide",d:"Three-second decisions, one-minute checklist",u:"https://dujeongil-galaxy.github.io/tunnel-fire-escape/"},
+  {n:"After the Camps",d:"The 2016 Zhaodong case, documented",u:"https://dujeongil-galaxy.github.io/internet-addiction-camps/"}
   ],
 diff:{
   easy:{name:"LEISURELY",sub:"read at your pace",note:"Text types out, then a 3-second buffer before the timer starts. Time limit +45%."},

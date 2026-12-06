@@ -35,18 +35,23 @@ ui:{
   scoreBtn:"세계 순위에 기록 제출",
   scoreHint:"GitHub 계정이 필요합니다. 미리 채워진 issue 페이지가 열리면 Submit만 누르면 됩니다. 계정당 한 번만 집계되며, 이 저장소에 Star했는지 GitHub가 확인하므로 Star하지 않은 계정의 제출은 제외됩니다. 갱신은 기존 issue를 수정하세요.",
   pctLocked:"제출해야 순위에 포함됩니다",
+  statsEmpty:"아직 제출된 기록이 없습니다. 첫 번째가 될 수 있습니다 — 결과 화면에서 「세계 순위에 기록 제출」을 누르세요",
   pctPlayers:"전 세계 {n}명 참여",
   foot:"터널 버스 화재 탈출 훈련 시뮬레이션입니다. 시나리오는 허구이며 실제 사고나 인물을 지칭하지 않습니다.<br>탈출 요점은 일반 여객·터널 소방 안전 상식을 따릅니다."
 },
 seats:["하단 침대, 통로 쪽","하단 침대, 창가 쪽","상단 침대, 가운데","상단 침대, 통로 쪽"],
 cardLabels:["위치","연기","인원"],
   links:[
-  {n:"ShuangxiuGo",d:"주 5일 근무 등급 조회 — 996과 격주 휴무를 피하는 방법",u:"https://dujeongil-galaxy.github.io/shuangxiugou/"},
-  {n:"터널 화재 탈출 가이드",d:"차 키를 두고 내리는 이유, 대피 통로 위치를 한 장에",u:"https://dujeongil-galaxy.github.io/tunnel-fire-escape/"},
-  {n:"냄비에 들어가기 전",d:"고통에 관한 관찰 노트, 4개 언어",u:"https://dujeongil-galaxy.github.io/crab-pain/"},
-  {n:"청두 지하철 16년",d:"1개 노선에서 758km까지, 노선 성장 시각화",u:"https://dujeongil-galaxy.github.io/chengdu-metro-16-years/"},
-  {n:"ETC 요금 비교",d:"제조사별 ETC 개통비와 NOA 과금 방식",u:"https://dujeongil-galaxy.github.io/etc-fee-comparison/"},
-  {n:"푸톈계 병원 명단",d:"공개 데이터 정리, 진료 전 참고용",u:"https://dujeongil-galaxy.github.io/putian-hospital-list/"}
+  {n:"ShuangxiuGo",d:"주 5일 근무 등급 조회",u:"https://dujeongil-galaxy.github.io/shuangxiugou/"},
+  {n:"연애 데이터 검증",d:"데이터 검증과 사기 예방 가이드",u:"https://dujeongil-galaxy.github.io/dating-data-factcheck/"},
+  {n:"한국을 좋아하는 이유",d:"고양이와 선의, 맑은 호감에 대하여",u:"https://dujeongil-galaxy.github.io/why-i-like-korea/"},
+  {n:"푸톈계 병원 명단",d:"공개 데이터로 정리한 병원 명단",u:"https://dujeongil-galaxy.github.io/putian-hospital-list/"},
+  {n:"ETC 요금 비교",d:"제조사별 ETC·주행보조 요금",u:"https://dujeongil-galaxy.github.io/etc-fee-comparison/"},
+  {n:"청두 지하철 16년",d:"1개 노선에서 758km까지",u:"https://dujeongil-galaxy.github.io/chengdu-metro-16-years/"},
+  {n:"게는 아플까",d:"갑각류의 통증 관찰 노트",u:"https://dujeongil-galaxy.github.io/crab-pain/"},
+  {n:"일본 사건 기록",d:"두 사건의 공개 기록과 타임라인",u:"https://dujeongil-galaxy.github.io/jp-attacks/"},
+  {n:"터널 화재 탈출 가이드",d:"3초 판단 + 1분 체크리스트",u:"https://dujeongil-galaxy.github.io/tunnel-fire-escape/"},
+  {n:"인터넷 중독 학교 이후",d:"2016년 자오둥 사건 기록",u:"https://dujeongil-galaxy.github.io/internet-addiction-camps/"}
   ],
 diff:{
   easy:{name:"여유",sub:"천천히 읽어도 됨",note:"글자가 다 나타난 뒤 3초 더 기다렸다가 타이머가 시작됩니다. 제한 시간 45% 증가."},

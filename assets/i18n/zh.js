@@ -35,6 +35,7 @@ ui:{
   scoreBtn:"提 交 成 绩 到 全 球 榜",
   scoreHint:"需要 GitHub 账号：会打开一个预填好的 issue 页面，点 Submit 即可。系统按账号去重，并核对你是否 Star 过本仓库，没 Star 的提交不计入排行。想更新成绩请编辑自己那条 issue。",
   pctLocked:"提交后才计入全球排行",
+  statsEmpty:"还没有人提交过成绩，你可以是第一位——结算页点「提交成绩到全球榜」",
   pctPlayers:"全球 {n} 位玩家",
   foot:"本作为隧道客车火灾逃生训练模拟，场景系虚构，不指涉任何真实事故与人员。<br>逃生要点参考通用客运与隧道消防安全常识。"
 },
@@ -42,11 +43,15 @@ seats:["下铺，靠过道","下铺，靠窗","上铺，中间","上铺，靠过
 cardLabels:["位置","烟情","人手"],
   links:[
   {n:"双休购",d:"查公司双休评级，避雷单休、大小周、996",u:"https://dujeongil-galaxy.github.io/shuangxiugou/"},
-  {n:"隧道火灾怎么逃生",d:"弃车为什么留钥匙、人行横通道在哪，一页讲清",u:"https://dujeongil-galaxy.github.io/tunnel-fire-escape/"},
-  {n:"在它入锅之前",d:"一份关于疼痛的观察笔记，四种语言",u:"https://dujeongil-galaxy.github.io/crab-pain/"},
-  {n:"成都地铁16年",d:"从 1 条线到 758 公里，线网生长可视化",u:"https://dujeongil-galaxy.github.io/chengdu-metro-16-years/"},
-  {n:"买车前算清这笔账",d:"各车企 ETC 开通费与 NOA 收费方式对比",u:"https://dujeongil-galaxy.github.io/etc-fee-comparison/"},
-  {n:"莆田系医院名单",d:"公开数据整理，就医前先查一眼",u:"https://dujeongil-galaxy.github.io/putian-hospital-list/"}
+  {n:"婚恋数据溯源核查",d:"婚恋数据核查与防骗指南",u:"https://dujeongil-galaxy.github.io/dating-data-factcheck/"},
+  {n:"哈韩的一个理由",d:"关于猫、善意与清醒的喜欢",u:"https://dujeongil-galaxy.github.io/why-i-like-korea/"},
+  {n:"莆田系医院名单",d:"公开数据整理的名单，就医前参考",u:"https://dujeongil-galaxy.github.io/putian-hospital-list/"},
+  {n:"车企 ETC 费用对比",d:"各车企 ETC 与智驾订阅收费口径",u:"https://dujeongil-galaxy.github.io/etc-fee-comparison/"},
+  {n:"成都地铁16年",d:"从 1 条线到 758 公里的线网生长",u:"https://dujeongil-galaxy.github.io/chengdu-metro-16-years/"},
+  {n:"螃蟹有痛觉吗？",d:"甲壳类疼痛观察笔记",u:"https://dujeongil-galaxy.github.io/crab-pain/"},
+  {n:"日本恶性事件记录",d:"两起事件的公开记录与时间线",u:"https://dujeongil-galaxy.github.io/jp-attacks/"},
+  {n:"隧道火灾怎么逃生",d:"隧道起火自救指南：三秒决策 + 一分钟清单",u:"https://dujeongil-galaxy.github.io/tunnel-fire-escape/"},
+  {n:"戒网瘾学校之后",d:"2016 肇东弑母案记录与时间线",u:"https://dujeongil-galaxy.github.io/internet-addiction-camps/"}
   ],
 diff:{
   easy:{name:"从容",sub:"慢慢读，不赶你",note:"文字逐字呈现后，再缓冲 3 秒才开始计时；时限放宽 45%。"},

@@ -35,18 +35,23 @@ ui:{
   scoreBtn:"世界ランキングに記録を提出",
   scoreHint:"GitHubアカウントが必要です。入力済みのissueが開くのでSubmitを押すだけ。アカウントごとに1回だけ集計され、StarしているかはGitHubが確認するため、Starしていないアカウントの提出は除外されます。更新は既存のissueを編集してください。",
   pctLocked:"提出するとランキングに反映されます",
+  statsEmpty:"まだ提出がありません。最初の一人になれます — 結果画面で「世界ランキングに記録を提出」を押してください",
   pctPlayers:"世界 {n}人が参加",
   foot:"トンネル内バス火災からの脱出を扱う訓練シミュレーションです。シナリオは架空で、実在の事故や人物を指すものではありません。<br>脱出の要点は一般的な旅客・トンネル消防の安全知識に基づきます。"
 },
 seats:["下段ベッド・通路側","下段ベッド・窓側","上段ベッド・中央","上段ベッド・通路側"],
 cardLabels:["位置","煙","人数"],
   links:[
-  {n:"ShuangxiuGo",d:"週休2日の評価を検索 — 996や隔週休みを避ける",u:"https://dujeongil-galaxy.github.io/shuangxiugou/"},
-  {n:"トンネル火災 脱出ガイド",d:"鍵を残す理由、避難横坑の位置を1ページで",u:"https://dujeongil-galaxy.github.io/tunnel-fire-escape/"},
-  {n:"鍋に入る前に",d:"痛みについての観察ノート、4言語",u:"https://dujeongil-galaxy.github.io/crab-pain/"},
-  {n:"チェンドゥ・メトロ16年",d:"1路線から758kmへ、路線網の成長を可視化",u:"https://dujeongil-galaxy.github.io/chengdu-metro-16-years/"},
-  {n:"ETC料金の比較",d:"メーカー別のETC開通費とNOA課金方式",u:"https://dujeongil-galaxy.github.io/etc-fee-comparison/"},
-  {n:"プティエン系病院リスト",d:"公開データの整理、受診前の参考に",u:"https://dujeongil-galaxy.github.io/putian-hospital-list/"}
+  {n:"ShuangxiuGo",d:"週休2日の評価を検索",u:"https://dujeongil-galaxy.github.io/shuangxiugou/"},
+  {n:"婚活データ検証",d:"データ検証と詐欺対策ガイド",u:"https://dujeongil-galaxy.github.io/dating-data-factcheck/"},
+  {n:"韓国が好きな理由",d:"猫と善意、澄んだ好意について",u:"https://dujeongil-galaxy.github.io/why-i-like-korea/"},
+  {n:"プティエン系病院リスト",d:"公開データによる病院リスト",u:"https://dujeongil-galaxy.github.io/putian-hospital-list/"},
+  {n:"ETC料金の比較",d:"メーカー別ETC・運転支援の料金",u:"https://dujeongil-galaxy.github.io/etc-fee-comparison/"},
+  {n:"チェンドゥ・メトロ16年",d:"1路線から758kmへの路線網",u:"https://dujeongil-galaxy.github.io/chengdu-metro-16-years/"},
+  {n:"カニは痛みを感じるか",d:"甲殻類の痛みに関する観察ノート",u:"https://dujeongil-galaxy.github.io/crab-pain/"},
+  {n:"日本事件記録",d:"二つの事件の公開記録と時系列",u:"https://dujeongil-galaxy.github.io/jp-attacks/"},
+  {n:"トンネル火災 脱出ガイド",d:"3秒判断＋1分チェック",u:"https://dujeongil-galaxy.github.io/tunnel-fire-escape/"},
+  {n:"ネット依存施設のあとで",d:"2016年ザオドン事件の記録",u:"https://dujeongil-galaxy.github.io/internet-addiction-camps/"}
   ],
 diff:{
   easy:{name:"ゆったり",sub:"ゆっくり読んでいい",note:"文字が出きったあと3秒待ってからタイマー開始。制限時間+45%。"},

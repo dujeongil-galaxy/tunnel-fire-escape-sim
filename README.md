@@ -249,11 +249,16 @@ MITライセンス。
 
 ## Friends
 
-Sister sites from the same author, linked both ways:
+Sister sites from the same author, linked both ways (order follows repo creation date):
 
 - [ShuangxiuGo](https://dujeongil-galaxy.github.io/shuangxiugou/) — company ratings for real days off
-- [Tunnel Fire Escape Guide](https://dujeongil-galaxy.github.io/tunnel-fire-escape/) — one-page survival guide for tunnel coach fires
-- [Before the Pot](https://dujeongil-galaxy.github.io/crab-pain/) — notes on pain, four languages
-- [Chengdu Metro: 16 Years](https://dujeongil-galaxy.github.io/chengdu-metro-16-years/) — one line to 758 km, visualised
-- [ETC Fees, Compared](https://dujeongil-galaxy.github.io/etc-fee-comparison/) — what automakers charge for ETC and NOA
+- [Dating Data Fact-Check](https://dujeongil-galaxy.github.io/dating-data-factcheck/) — fact-checking and scam-prevention guide
+- [Why I Like Korea](https://dujeongil-galaxy.github.io/why-i-like-korea/) — on cats, kindness and clear-eyed affection
 - [Putian Hospital List](https://dujeongil-galaxy.github.io/putian-hospital-list/) — public-data list to check before a visit
+- [ETC Fees, Compared](https://dujeongil-galaxy.github.io/etc-fee-comparison/) — what automakers charge for ETC and driver assist
+- [Chengdu Metro: 16 Years](https://dujeongil-galaxy.github.io/chengdu-metro-16-years/) — one line to 758 km, visualised
+- [Do Crabs Feel Pain?](https://dujeongil-galaxy.github.io/crab-pain/) — notes on pain in crustaceans
+- [Japan Incident Records](https://dujeongil-galaxy.github.io/jp-attacks/) — public record of two incidents
+- [Tunnel Fire Escape Guide](https://dujeongil-galaxy.github.io/tunnel-fire-escape/) — the one-page version of this topic
+- [After the Camps](https://dujeongil-galaxy.github.io/internet-addiction-camps/) — the 2016 Zhaodong case, documented
+
