@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tunnel Fire Escape Sim · 隧道火灾逃生模拟 · 90 Seconds</title>
+<meta name="description" content="A 90-second survival decision game set in a burning road tunnel. Every choice can kill you. 隧道大巴火灾逃生生存决策模拟，支持中/英/韩/日四语。">
+<meta name="keywords" content="tunnel fire, bus fire escape, survival game, fire safety simulator, escape game, 隧道火灾, 逃生模拟, 터널 화재, トンネル火災">
+<meta property="og:title" content="Tunnel Fire Escape Sim · 90 Seconds">
+<meta property="og:description" content="Every choice can kill you. A survival decision game set in a burning road tunnel.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="app">
+  <div id="hud" style="display:none">
+    <div class="hud-row">
+      <span class="lab" data-i18n="hudSmoke">烟气</span><span class="bar" id="smokeBar"><i></i></span><span id="smokeVal">0%</span>
+    </div>
+    <div class="hud-row" style="margin-top:8px">
+      <span class="lab" data-i18n="hudMind">意识</span><span class="bar" id="mindBar"><i></i></span><span id="mindVal">100%</span>
+    </div>
+    <div class="hud-row" style="margin-top:8px">
+      <span class="lab" data-i18n="hudClock">时刻</span><span class="clock" id="clock">02:17</span>
+      <span style="flex:1"></span>
+      <span id="difTag">—</span>
+      <span id="step"></span>
+    </div>
+  </div>
+
+  <div id="timerWrap"><i></i></div>
+
+  <main>
+    <div id="intro">
+      <div id="langs" class="langs"></div>
+      <h1 id="title"></h1>
+      <div class="sub" id="subtitle"></div>
+      <p id="intro1"></p>
+      <p class="rule" id="introRule"></p>
+
+      <div class="diffs" id="diffs"></div>
+
+      <button id="begin" class="off"></button>
+      <div class="collect" id="collect"></div>
+      <div class="row">
+        <button id="achBtn"></button>
+        <a id="starBtn" href="#" target="_blank" rel="noopener">★ Star on GitHub</a>
+      </div>
+      <div id="starNote" class="starnote"></div>
+    </div>
+
+    <div id="scene" style="display:none"></div>
+    <div id="cards"></div>
+    <div id="choices"></div>
+  </main>
+
+  <div class="foot" id="foot" style="display:none"></div>
+</div>
+
+<div class="modal" id="achModal">
+  <div class="mbox">
+    <div class="mhead">
+      <h3 id="achTitle"></h3>
+      <em id="achCount">0 / 0</em>
+      <button id="achClose">×</button>
+    </div>
+    <div class="pbar"><i id="achBar"></i></div>
+    <div class="mtip" id="achTip"></div>
+    <div id="achList"></div>
+  </div>
+</div>
+
+<script src="assets/i18n/zh.js"></script>
+<script src="assets/i18n/en.js"></script>
+<script src="assets/i18n/ko.js"></script>
+<script src="assets/i18n/ja.js"></script>
+<script src="assets/config.js"></script>
+<script src="assets/engine.js"></script>
+</body>
+</html>

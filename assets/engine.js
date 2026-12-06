@@ -1,0 +1,666 @@
+/* =====================================================================
+   Tunnel Fire Escape Sim — engine
+   ===================================================================== */
+(function(){
+"use strict";
+
+var I18N = window.I18N || {};
+var CONFIG = window.CONFIG || {};
+var LANGS = ["zh","en","ko","ja"];
+
+/* ---------------- 语言 ---------------- */
+function detectLang(){
+  var q = null;
+  try{ q = new URLSearchParams(location.search).get("lang"); }catch(e){}
+  if(q && I18N[q]) return q;
+  try{
+    var s = localStorage.getItem("tfe_lang");
+    if(s && I18N[s]) return s;
+  }catch(e){}
+  var n = (navigator.language || "en").toLowerCase();
+  if(n.indexOf("zh") === 0) return "zh";
+  if(n.indexOf("ko") === 0) return "ko";
+  if(n.indexOf("ja") === 0) return "ja";
+  return "en";
+}
+var LANG = detectLang();
+var P = I18N[LANG];
+var UI = P.ui;
+function fmt(s, o){ return s.replace(/\{(\w+)\}/g, function(m,k){ return o[k] !== undefined ? o[k] : m; }); }
+
+/* ---------------- 载体 ---------------- */
+var $ = function(id){ return document.getElementById(id); };
+var sceneEl, choicesEl, cardsEl;
+
+/* ---------------- 状态 ---------------- */
+var S = { smoke:0, t:0, step:0 };
+var RUN = null, DIFF = null;
+var seed = (Math.random()*1e9) >>> 0;
+function mulberry32(a){
+  return function(){
+    a = (a + 0x6D2B79F5) | 0;
+    var t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+var R = mulberry32(seed);
+function pick(a){ return a[Math.floor(R()*a.length)]; }
+
+/* ---------------- 剧本图（逻辑，不含文字） ---------------- */
+var G = {
+  start:{w:30, setup:1, ch:[{k:0,n:"sleep",cost:70},{k:1,n:"look",cost:6},{k:2,n:"shout",cost:15}]},
+  sleep:{w:30, sm:22, ch:[{k:0,n:"at_door",cost:20,sm:20},{k:1,n:"d_phone",cost:15,sm:15},{k:2,n:"d_wait_crowd",cost:20,sm:20}]},
+  shout:{w:26, v:function(){ return RUN.driver; },
+    ch:[{k:0,n:"d_wait_driver",cost:18,sm:12},{k:1,n:"alarm",cost:8,sm:8},{k:2,n:"at_door",cost:8,sm:8}]},
+  look:{w:28, ch:[{k:0,n:"alarm",cost:8},{k:1,n:"bag",cost:25},{k:2,n:"at_door",cost:8}]},
+  bag:{w:20, ch:[{k:0,n:"at_door",cost:12,sm:18},{k:1,n:"d_bag",cost:10,sm:12}]},
+  alarm:{w:24, v:function(){ return RUN.helper ? "helper" : "alone"; },
+    ch:function(){
+      var a = [{k:0,n:"d_wait_driver",cost:15,sm:10},{k:1,n:"valve",cost:10,sm:8}];
+      if(RUN.helper) a.push({k:2,n:"door_help",cost:9,sm:6});
+      a.push({k:RUN.helper?3:2, n:"hammer", cost:12, sm:10});
+      a.push({k:RUN.helper?4:3, n:"hatch", cost:14, sm:14});
+      return a;
+    }},
+  door_help:{w:18, ch:[{k:0,n:"valve",cost:9,sm:6},{k:1,n:"hammer",cost:11,sm:8}]},
+  at_door:{w:22, sm:10, ch:[{k:0,n:"valve",cost:8},{k:1,n:"d_wait_driver",cost:14,sm:12},{k:2,n:"hammer",cost:10,sm:8}]},
+  valve:{w:22, ch:[{k:0,n:"door_open",cost:10},{k:1,n:"pull_retry",cost:12,sm:10},{k:2,n:"hammer",cost:12,sm:8}]},
+  pull_retry:{w:18, sm:14, ch:[{k:0,n:"door_open",cost:8,sm:6},{k:1,n:"d_pull",cost:12,sm:14}]},
+  door_open:{w:20, ch:[{k:0,n:"tunnel",cost:10},{k:1,n:"wait_aid",cost:18,sm:12}]},
+  wait_aid:{w:16, sm:14, ch:[{k:0,n:"cross",cost:14,sm:12},{k:1,n:"tunnel",cost:16,sm:14}]},
+  hammer:{w:22, sm:8, v:function(){ return RUN.hammer; },
+    ch:function(){
+      if(RUN.hammer === "ok") return [{k:0,n:"got_hammer",cost:4}];
+      if(RUN.hammer === "tied") return [{k:0,n:"got_hammer",cost:10},{k:1,n:"hammer_help",cost:18,sm:8},{k:2,n:"d_weak",cost:12,sm:10}];
+      return [{k:0,n:"no_hammer",cost:16},{k:1,n:"d_weak",cost:10,sm:10},{k:2,n:"push_window",cost:RUN.window?12:16,sm:RUN.window?0:8}];
+    }},
+  no_hammer:{w:20, sm:8, ch:[{k:0,n:"out_window",cost:14},{k:1,n:"d_center",cost:16}]},
+  hammer_help:{w:16, sm:10, v:function(){ return RUN.helper ? "helper" : "alone"; },
+    ch:function(){
+      if(!RUN.helper) return [{k:0,n:"got_hammer",cost:16,sm:10}];
+      return [{k:0,n:"got_hammer",cost:8,sm:6},{k:1,n:"got_hammer",cost:12,sm:10}];
+    }},
+  got_hammer:{w:20, sm:8,
+    ch:function(){
+      var a = [{k:0,n:"d_center",cost:15},{k:1,n:"out_window",cost:10}];
+      a.push(RUN.window ? {k:2,n:"push_window",cost:12} : {k:2,n:"push_fail",cost:10});
+      return a;
+    }},
+  push_fail:{w:16, sm:10, ch:[{k:0,n:"out_window",cost:10},{k:1,n:"d_center",cost:14}]},
+  push_window:{w:18, sm:10, v:function(){ return RUN.window ? "win" : "nowin"; },
+    ch:function(){
+      if(!RUN.window) return [{k:0,n:"no_hammer",cost:14,sm:10},{k:1,n:"d_weak",cost:12,sm:12}];
+      return [{k:0,n:"out_clean",cost:8},{k:1,n:"let_others",cost:16,sm:12}];
+    }},
+  let_others:{w:14, sm:14, ch:[{k:0,n:"out_clean",cost:12,sm:10},{k:1,n:"d_back",cost:25,sm:20}]},
+  out_window:{w:20, sm:6, ch:[{k:0,n:"out_cut",cost:8},{k:1,n:"out_cut",cost:6,sm:4}]},
+  out_cut:{w:16, sm:8, ch:[{k:0,n:"tunnel",cost:8},{k:1,n:"look_back",cost:14,sm:10}]},
+  out_clean:{w:16, ch:[{k:0,n:"tunnel",cost:6},{k:1,n:"d_back",cost:22,sm:14}]},
+  look_back:{w:14, sm:12, ch:[{k:0,n:"d_back",cost:24,sm:18},{k:1,n:"tunnel",cost:10,sm:12}]},
+  hatch:{w:20, sm:12, ch:[{k:0,n:"d_hatch",cost:12,sm:14},{k:1,n:"hammer",cost:14,sm:12}]},
+  tunnel:{w:26, sm:10, v:function(){ return R() < 0.5 ? "dark" : "glow"; },
+    ch:[{k:0,n:"cross",cost:8,sm:8},{k:1,n:"d_fire",cost:10,sm:14},{k:2,n:"d_dark",cost:12,sm:14},{k:3,n:"d_breath",cost:2}]},
+  cross:{w:20, sm:8, ch:[{k:0,n:"safe",cost:6},{k:1,n:"d_knock",cost:10,sm:12},{k:2,n:"d_back",cost:20,sm:14}]},
+  safe:{end:1},
+  d_back:{dead:1}, d_phone:{dead:1}, d_wait_crowd:{dead:1}, d_wait_driver:{dead:1},
+  d_bag:{dead:1}, d_pull:{dead:1}, d_weak:{dead:1}, d_center:{dead:1}, d_hatch:{dead:1},
+  d_fire:{dead:1}, d_dark:{dead:1}, d_breath:{dead:1}, d_knock:{dead:1},
+  d_smoke_generic:{dead:1}, d_frozen:{dead:1},
+  driver_helps:{w:18, sm:6, ch:[{k:0,n:"door_open",cost:12,sm:6},{k:1,n:"door_open",cost:6,sm:4}]}
+};
+G.d_wait_driver.redirect = function(){ return RUN.driver === "helping" ? "driver_helps" : null; };
+
+/* ---------------- 难度 ---------------- */
+var DIFFS = {
+  easy:{key:"easy", mult:1.45, buffer:3000, type:14, event:0.18},
+  normal:{key:"normal", mult:1.0, buffer:1500, type:12, event:0.30},
+  hard:{key:"hard", mult:0.72, buffer:0, type:0, event:0.42}
+};
+
+/* ---------------- 成就定义 ---------------- */
+var ACH = [
+  {id:"first_step"},{id:"survive"},{id:"survive_easy"},{id:"survive_hard"},
+  {id:"fast60"},{id:"steady"},{id:"no_event"},{id:"cursed"},
+  {id:"valve_master"},{id:"window_master"},{id:"ext_master"},{id:"last_out"},{id:"good_driver"},
+  {id:"die_wait"},{id:"die_door"},{id:"die_glass"},{id:"die_smoke"},{id:"die_wrong_way"},
+  {id:"no_hammer",hidden:1},{id:"high_smoke",hidden:1},{id:"die_look_back",hidden:1},
+  {id:"veteran",hidden:1},{id:"completionist",hidden:1}
+];
+var ACH_IDX = {};
+ACH.forEach(function(a,i){ ACH_IDX[a.id] = i; a.name = P.ach[i][0]; a.desc = P.ach[i][1]; });
+
+var END_MAP = {
+  d_wait_crowd:"die_wait", d_wait_driver:"die_wait", d_frozen:"die_wait",
+  d_pull:"die_door", d_knock:"die_door",
+  d_weak:"die_glass", d_center:"die_glass",
+  d_smoke_generic:"die_smoke", d_breath:"die_smoke", d_phone:"die_smoke",
+  d_bag:"die_smoke", d_hatch:"die_smoke",
+  d_fire:"die_wrong_way", d_dark:"die_wrong_way",
+  d_back:"die_look_back"
+};
+
+/* ---------------- 存储 ---------------- */
+var K_ACH = "tfe_ach_v1", K_END = "tfe_end_v1", K_STAR = "tfe_star_v1";
+function lsGet(k, dft){
+  try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : dft; }catch(e){ return dft; }
+}
+function lsSet(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function achData(){ var o = lsGet(K_ACH, {}); return (o && typeof o === "object") ? o : {}; }
+function endData(){ var a = lsGet(K_END, []); return Array.isArray(a) ? a : []; }
+
+/* ---------------- 随机车况 ---------------- */
+function rollRun(){
+  RUN = {
+    seat: Math.floor(R()*4),
+    hammer: (function(){ var p = R(); return p < 0.30 ? "ok" : (p < 0.75 ? "tied" : "gone"); })(),
+    window: R() < 0.55,
+    driver: (function(){ var p = R(); return p < 0.30 ? "fled" : (p < 0.78 ? "calling" : "helping"); })(),
+    helper: R() < 0.60,
+    smokeRate: pick([0.82,0.90,1.0,1.08,1.25]),
+    eventsFired: 0, eventCap: 2,
+    flags:{valve:false, ext:false, window:false, hatch:false, aid:false,
+           driverHelped:false, nervous:false, sawEmptyRack:false, tool:null}
+  };
+}
+
+/* ---------------- 突发 ---------------- */
+var EVENT_FX = [
+  {smoke:7},   {smoke:12},  {smoke:8, time:9}, {smoke:-9},
+  {smoke:5, time:5}, {smoke:-11}, {smoke:6}
+];
+function maybeEvent(){
+  if(!DIFF || RUN.eventsFired >= RUN.eventCap) return null;
+  if(R() > DIFF.event) return null;
+  var pool = [];
+  for(var i=0;i<P.ev.length;i++){
+    if(i === 1 && S.step < 4) continue;
+    if(i === 3 && !RUN.helper) continue;
+    if(i === 6 && S.step < 3) continue;
+    pool.push(i);
+  }
+  if(!pool.length) return null;
+  var idx = pick(pool);
+  RUN.eventsFired++;
+  var fx = EVENT_FX[idx] || {};
+  if(fx.time) S.t += fx.time;
+  if(fx.smoke) S.smoke += fx.smoke * RUN.smokeRate;
+  return {idx:idx, text:P.ev[idx]};
+}
+
+/* ---------------- HUD ---------------- */
+function mind(){ return Math.max(0, Math.round(100 - S.smoke*1.05)); }
+function clockStr(){
+  var m = 17 + Math.floor(S.t/60), s = S.t % 60;
+  return "02:" + (m<10?"0":"") + m + ":" + (s<10?"0":"") + s;
+}
+function paint(){
+  var sm = Math.min(100, Math.round(S.smoke));
+  $("smokeVal").textContent = sm + "%";
+  $("smokeBar").firstChild.style.width = sm + "%";
+  var md = mind();
+  $("mindVal").textContent = md + "%";
+  $("mindBar").firstChild.style.width = md + "%";
+  $("clock").textContent = clockStr();
+  $("clock").className = md < 35 ? "clock dead" : "clock";
+  $("step").textContent = fmt(UI.stepTpl, {n:S.step});
+}
+
+/* ---------------- 打字机 ---------------- */
+var typeId = null, pendingCb = null, fullText = "", revealIdx = 0, revealing = false;
+function stopTyping(){ if(typeId){ clearInterval(typeId); typeId = null; } revealing = false; }
+function typeOut(text, cb){
+  stopTyping();
+  fullText = text; revealIdx = 0;
+  if(!DIFF || DIFF.type === 0){ sceneEl.textContent = text; cb(); return; }
+  revealing = true; sceneEl.textContent = ""; pendingCb = cb;
+  typeId = setInterval(function(){
+    revealIdx += 1;
+    sceneEl.textContent = text.slice(0, revealIdx);
+    if(revealIdx >= text.length){
+      stopTyping();
+      var f = pendingCb; pendingCb = null; if(f) f();
+    }
+  }, DIFF.type);
+}
+function skipTyping(){
+  if(!revealing) return;
+  stopTyping(); sceneEl.textContent = fullText;
+  var f = pendingCb; pendingCb = null; if(f) f();
+}
+
+/* ---------------- 计时 ---------------- */
+var timerId = null, remain = 0, curWait = 0;
+function stopTimer(){
+  if(timerId){ clearInterval(timerId); timerId = null; }
+  var w = $("timerWrap");
+  w.classList.remove("on","warn");
+  w.firstChild.style.width = "0%";
+}
+function startTimer(sec, onEnd){
+  stopTimer(); if(!sec) return;
+  var w = $("timerWrap"), bar = w.firstChild;
+  curWait = sec; remain = sec;
+  w.classList.add("on"); bar.style.width = "100%";
+  timerId = setInterval(function(){
+    remain -= 0.1;
+    var p = Math.max(0, remain/curWait) * 100;
+    bar.style.width = p + "%";
+    if(p < 33){ w.classList.add("warn"); if(RUN) RUN.flags.nervous = true; }
+    if(remain <= 0){ clearInterval(timerId); timerId = null; onEnd(); }
+  }, 100);
+}
+
+/* ---------------- 取值 ---------------- */
+var vk = null;
+function nodeText(id){
+  var pk = P.nodes[id];
+  if(!pk) return "";
+  var t = pk.v ? (pk.v[vk] ? pk.v[vk].t : "") : pk.t;
+  return String(t).replace(/\{seat\}/g, P.seats[RUN.seat]);
+}
+function nodeChoices(id){
+  var g = G[id], pk = P.nodes[id];
+  var logic = (typeof g.ch === "function") ? g.ch() : g.ch;
+  var labels = pk.v ? (pk.v[vk] ? pk.v[vk].c : []) : pk.c;
+  return logic.map(function(x,i){
+    return {t: labels[i] || "", n:x.n, cost:x.cost||0, smoke:x.smoke||0};
+  });
+}
+
+/* ---------------- 标记 ---------------- */
+function markFlags(id){
+  if(!RUN) return;
+  var f = RUN.flags;
+  if(id === "valve") f.valve = true;
+  if(id === "got_hammer") f.tool = f.tool || "hammer";
+  if(id === "no_hammer"){ f.ext = true; f.tool = f.tool || "ext"; }
+  if(id === "push_window" && RUN.window) f.window = true;
+  if(id === "out_clean" && RUN.window) f.window = true;
+  if(id === "hatch") f.hatch = true;
+  if(id === "wait_aid" || id === "let_others") f.aid = true;
+  if(id === "driver_helps") f.driverHelped = true;
+  if(id === "hammer" && RUN.hammer === "gone") f.sawEmptyRack = true;
+}
+
+/* ---------------- 渲染 ---------------- */
+var locked = true, newlyThisRun = [];
+function render(id){
+  var g = G[id];
+  if(!g) return;
+  if(g.redirect){ var r = g.redirect(); if(r) return render(r); }
+  if(RUN) markFlags(id);
+
+  locked = false;
+  S.step++;
+  vk = g.v ? g.v() : null;
+
+  if(g.sm) S.smoke += g.sm * (RUN ? RUN.smokeRate : 1);
+  if(!g.end && !g.dead && mind() <= 0){ paint(); stopTyping(); stopTimer(); return render("d_smoke_generic"); }
+
+  var body = nodeText(id);
+
+  cardsEl.innerHTML = "";
+  if(i18n_cards && g.setup && RUN){
+    var vals = [
+      P.seats[RUN.seat],
+      RUN.smokeRate >= 1.15 ? P.ui.smokeFast : (RUN.smokeRate <= 0.9 ? P.ui.smokeSlow : P.ui.smokeNormal),
+      RUN.helper ? P.ui.helperYes : P.ui.helperNo
+    ];
+    for(var ci=0; ci<3; ci++){
+      var d = document.createElement("div");
+      d.className = "card";
+      var b = document.createElement("b"); b.textContent = P.ui.cardLabels[ci];
+      d.appendChild(b); d.appendChild(document.createTextNode(vals[ci]));
+      cardsEl.appendChild(d);
+    }
+  }
+
+  if(S.step >= 2 && !g.end && !g.dead){
+    var ev = maybeEvent();
+    if(ev){
+      var e = document.createElement("div");
+      e.className = "event";
+      var eb = document.createElement("b"); eb.textContent = P.ui.eventTag;
+      e.appendChild(eb); e.appendChild(document.createTextNode(ev.text));
+      cardsEl.appendChild(e);
+    }
+  }
+
+  paint();
+  sceneEl.style.display = "block";
+  choicesEl.innerHTML = "";
+  choicesEl.classList.remove("fade");
+  $("timerWrap").classList.remove("on");
+
+  if(g.end || g.dead){
+    stopTimer(); stopTyping();
+    sceneEl.textContent = body;
+    renderEnd(g, id);
+    return;
+  }
+
+  typeOut(body, function(){
+    buildChoices(id);
+    var wait = Math.max(3, (g.w || 20) * DIFF.mult);
+    setTimeout(function(){
+      if(locked) return;
+      startTimer(wait, function(){
+        if(locked) return;
+        locked = true;
+        sceneEl.textContent += "\n\n" + P.ui.frozen;
+        setTimeout(function(){ render("d_frozen"); }, 700);
+      });
+    }, DIFF.buffer);
+  });
+}
+var i18n_cards = true;
+
+function buildChoices(id){
+  var list = nodeChoices(id);
+  choicesEl.innerHTML = "";
+  list.forEach(function(c, i){
+    var b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = '<span class="idx">' + String(i+1).padStart(2,"0") + '</span>' + c.t;
+    b.onclick = function(){
+      if(locked) return;
+      locked = true;
+      if(S.step === 1) unlock("first_step");
+      stopTimer(); stopTyping();
+      S.t += c.cost;
+      if(c.smoke) S.smoke += c.smoke * RUN.smokeRate;
+      paint();
+      render(c.n);
+    };
+    choicesEl.appendChild(b);
+  });
+  choicesEl.classList.add("fade");
+}
+
+/* ---------------- 结算 ---------------- */
+function renderEnd(g, id){
+  var isGood = !!g.end;
+  if(endData().indexOf(id) < 0){ var e2 = endData(); e2.push(id); lsSet(K_END, e2); }
+  var got = evaluateEnd(g, id);
+  paintCollect(); renderAch();
+
+  var box = document.createElement("div");
+  box.className = "verdict " + (isGood ? "good" : "bad");
+  var html = "";
+  if(isGood){
+    html += "<h2>" + UI.verdictTitle + "</h2>";
+    html += '<div class="tag">' + UI.survived + "</div>";
+    html += '<div class="tag">' + fmt(UI.statLine, {t:S.t, s:Math.min(100, Math.round(S.smoke))}) + "</div>";
+  }else{
+    html += "<h2>" + UI.verdictTitle + "</h2>";
+    html += '<div class="tag">' + (P.nodes[id].d || UI.died) + "</div>";
+  }
+  var l = P.nodes[id].l;
+  if(l && l.length){
+    html += '<h2 style="margin-top:16px">' + UI.review + "</h2>";
+    l.forEach(function(x){ html += "<p>· " + x + "</p>"; });
+  }
+  html += '<div class="meta">' + fmt(UI.meta, {
+    d: UI.diff[DIFF.key], seed: seed, a: endData().length, b: P.nodes ? 16 : 16
+  }) + "</div>";
+  box.innerHTML = html;
+  choicesEl.innerHTML = "";
+  choicesEl.appendChild(box);
+
+  if(got.length){
+    var st = document.createElement("div");
+    st.className = "steam";
+    var h = "<b>" + fmt(UI.steamNew, {n:got.length}) + "</b><ul>";
+    got.forEach(function(aid){
+      h += "<li>" + ACH[ACH_IDX[aid]].name + "</li>";
+    });
+    h += "</ul>";
+    st.innerHTML = h;
+    var link = document.createElement("a");
+    link.textContent = UI.steamOpen;
+    link.onclick = function(){ openAch(); };
+    st.appendChild(link);
+    choicesEl.appendChild(st);
+  }
+
+  var wrap = document.createElement("div");
+  wrap.style.marginTop = "18px";
+  var btn = document.createElement("button");
+  btn.id = "restart"; btn.textContent = UI.restart;
+  btn.onclick = function(){ start(); };
+  wrap.appendChild(btn);
+  choicesEl.appendChild(wrap);
+
+  submitGlobal(got);
+}
+
+/* ---------------- 成就 ---------------- */
+function unlock(id){
+  var d = achData();
+  if(d[id]) return false;
+  d[id] = Date.now();
+  lsSet(K_ACH, d);
+  newlyThisRun.push(id);
+  toastQueue.push(id);
+  if(!toastBusy) nextToast();
+  return true;
+}
+var toastQueue = [], toastBusy = false;
+function nextToast(){
+  if(!toastQueue.length){ toastBusy = false; return; }
+  toastBusy = true;
+  var a = ACH[ACH_IDX[toastQueue.shift()]];
+  var el = document.createElement("div");
+  el.className = "toast";
+  el.innerHTML = '<div class="t">' + UI.achUnlocked + '</div><div class="n">' + a.name + "</div>";
+  document.body.appendChild(el);
+  setTimeout(function(){
+    el.style.animation = "toastOut .4s ease both";
+    setTimeout(function(){ el.remove(); nextToast(); }, 400);
+  }, 2500);
+}
+function evaluateEnd(g, id){
+  var before = Object.keys(achData()).length;
+  var f = RUN.flags;
+  if(g.end){
+    unlock("survive");
+    if(DIFF.key === "easy") unlock("survive_easy");
+    if(DIFF.key === "hard") unlock("survive_hard");
+    if(S.t <= 60) unlock("fast60");
+    if(!f.nervous) unlock("steady");
+    if(RUN.eventsFired === 0) unlock("no_event");
+    if(RUN.eventsFired >= 2) unlock("cursed");
+    if(f.valve) unlock("valve_master");
+    if(f.window) unlock("window_master");
+    if(f.ext) unlock("ext_master");
+    if(f.aid) unlock("last_out");
+    if(f.driverHelped) unlock("good_driver");
+    if(S.smoke > 75) unlock("high_smoke");
+  }else if(END_MAP[id]){
+    unlock(END_MAP[id]);
+  }
+  if(RUN.hammer === "gone" && f.sawEmptyRack) unlock("no_hammer");
+  var c = endData().length;
+  if(c >= 8) unlock("veteran");
+  if(c >= 16) unlock("completionist");
+  return newlyThisRun.slice();
+}
+
+function renderAch(){
+  var d = achData();
+  var got = 0;
+  ACH.forEach(function(a){ if(d[a.id]) got++; });
+  $("achCount").textContent = got + " / " + ACH.length;
+  $("achBar").style.width = (got / ACH.length * 100) + "%";
+
+  var order = ACH.slice().sort(function(a,b){
+    var ua = d[a.id] ? 1 : 0, ub = d[b.id] ? 1 : 0;
+    return ub - ua;
+  });
+  var html = "";
+  order.forEach(function(a){
+    var on = !!d[a.id];
+    var hid = a.hidden && !on;
+    var cls = "arow" + (on ? " on" : "") + (hid ? " hid" : "");
+    var nm = hid ? "???" : a.name;
+    var ds = hid ? UI.achHidden : a.desc;
+    var pct = "";
+    if(GLOBAL && GLOBAL.players > 0 && GLOBAL.ach && GLOBAL.ach[a.id] !== undefined){
+      pct = '<span class="pct">' + (GLOBAL.ach[a.id] / GLOBAL.players * 100).toFixed(1) + "%</span>";
+    }
+    var when = "";
+    if(on){
+      var dt = new Date(d[a.id]);
+      when = (dt.getMonth()+1) + "-" + (dt.getDate()<10?"0":"") + dt.getDate();
+    }
+    html += '<div class="' + cls + '"><i>' + (on ? "★" : "○") + '</i><div><h4>' + nm + pct
+      + "</h4><p>" + ds + "</p></div>" + (when ? '<span class="when">' + when + "</span>" : "") + "</div>";
+  });
+  $("achList").innerHTML = html;
+}
+
+/* ---------------- 云端统计（可选） ---------------- */
+var GLOBAL = null, STARS = null;
+function apiBase(){ return (CONFIG.apiBase || "").replace(/\/$/, ""); }
+function loadGlobal(cb){
+  if(!apiBase()){ if(cb) cb(null); return; }
+  fetch(apiBase() + "/stats").then(function(r){ return r.json(); }).then(function(d){
+    GLOBAL = d; if(cb) cb(d);
+  }).catch(function(){ GLOBAL = null; if(cb) cb(null); });
+}
+function submitGlobal(ids){
+  if(!apiBase() || !ids.length) return;
+  try{
+    fetch(apiBase() + "/submit", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({ids:ids, lang:LANG, diff:DIFF.key, t:S.t})
+    }).catch(function(){});
+  }catch(e){}
+}
+function loadStars(){
+  fetch("https://api.github.com/repos/" + CONFIG.repo)
+    .then(function(r){ return r.json(); })
+    .then(function(d){ if(d && d.stargazers_count !== undefined){ STARS = d.stargazers_count; paintStarNote(); } })
+    .catch(function(){});
+}
+function starred(){ return !!lsGet(K_STAR, 0); }
+function paintStarNote(){
+  var el = $("starNote");
+  if(!el) return;
+  var bits = [];
+  if(STARS !== null) bits.push(fmt(UI.starCount, {n:STARS}));
+  if(starred()) bits.push(UI.starDone);
+  else if(CONFIG.starGate) bits.push(UI.starGate);
+  el.textContent = bits.join("　·　");
+}
+
+/* ---------------- 开场 ---------------- */
+function paintIntro(){
+  document.documentElement.lang = P.meta.html;
+  document.title = UI.pageTitle;
+  $("title").innerHTML = UI.titleHtml;
+  $("subtitle").textContent = UI.subtitle;
+  $("intro1").textContent = UI.intro1;
+  $("introRule").textContent = UI.introRule;
+  $("achTitle").textContent = UI.achWall;
+  $("achTip").textContent = UI.achTip;
+  $("foot").innerHTML = UI.foot;
+  $("starNote").className = "starnote";
+  paintStarNote();
+
+  var lw = $("langs");
+  lw.innerHTML = "";
+  LANGS.forEach(function(k){
+    if(!I18N[k]) return;
+    var b = document.createElement("button");
+    b.textContent = I18N[k].meta.label;
+    if(k === LANG) b.className = "on";
+    b.onclick = function(){
+      try{ localStorage.setItem("tfe_lang", k); }catch(e){}
+      var u = location.pathname + "?lang=" + k;
+      location.replace(u);
+    };
+    lw.appendChild(b);
+  });
+
+  var box = $("diffs");
+  box.innerHTML = "";
+  ["easy","normal","hard"].forEach(function(k){
+    var d = DIFFS[k], t = UI.diff[k];
+    var b = document.createElement("button");
+    b.className = "diff";
+    b.innerHTML = '<div class="top"><span class="nm">' + t.name + '</span><span class="sb">' + t.sub + "</span></div>"
+      + '<div class="note">' + t.note + "</div>";
+    b.onclick = function(){
+      DIFF = d;
+      Array.prototype.forEach.call(box.children, function(c){ c.classList.remove("sel"); });
+      b.classList.add("sel");
+      var beg = $("begin");
+      beg.classList.remove("off");
+      beg.textContent = fmt(UI.beginWith, {d:t.name});
+    };
+    box.appendChild(b);
+  });
+
+  $("begin").textContent = UI.begin;
+  $("achBtn").textContent = UI.achWall;
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    var key = el.getAttribute("data-i18n");
+    if(UI[key]) el.textContent = UI[key];
+  });
+  paintCollect();
+}
+
+function paintCollect(){
+  $("collect").textContent = fmt(UI.collectTpl, {
+    a: endData().length, b: 16,
+    c: Object.keys(achData()).length, d: ACH.length
+  });
+}
+
+function openAch(){
+  renderAch();
+  $("achModal").classList.add("on");
+  loadGlobal(function(){ renderAch(); });
+}
+
+/* ---------------- 启动 ---------------- */
+function start(){
+  stopTimer(); stopTyping();
+  seed = (Math.random()*1e9) >>> 0;
+  R = mulberry32(seed);
+  S = {smoke:0, t:0, step:0};
+  newlyThisRun = [];
+  rollRun();
+  $("intro").style.display = "none";
+  $("hud").style.display = "block";
+  $("foot").style.display = "block";
+  $("foot").innerHTML = UI.foot;
+  $("difTag").textContent = UI.diff[DIFF.key].name;
+  cardsEl.innerHTML = "";
+  choicesEl.innerHTML = "";
+  render("start");
+  window.scrollTo({top:0, behavior:"instant"});
+}
+
+document.addEventListener("DOMContentLoaded", function(){
+  sceneEl = $("scene"); choicesEl = $("choices"); cardsEl = $("cards");
+  sceneEl.addEventListener("click", skipTyping);
+  $("begin").onclick = function(){ if(DIFF) start(); };
+  $("achBtn").onclick = openAch;
+  $("achClose").onclick = function(){ $("achModal").classList.remove("on"); };
+  $("achModal").addEventListener("click", function(e){ if(e.target === this) this.classList.remove("on"); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") $("achModal").classList.remove("on"); });
+
+  var sb = $("starBtn");
+  sb.href = "https://github.com/" + CONFIG.repo;
+  sb.addEventListener("click", function(){
+    if(!starred()){ lsSet(K_STAR, Date.now()); paintStarNote(); setTimeout(loadStars, 800); }
+  });
+
+  paintIntro();
+  renderAch();
+  loadStars();
+});
+})();

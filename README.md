@@ -1,0 +1,246 @@
+# Tunnel Fire Escape Sim · 90 Seconds
+
+**A survival decision game set inside a burning road tunnel.** Thirty meters ahead, a truck is on fire. You are a passenger on a sleeper coach. Every choice can kill you, and there is no undo.
+
+[![Play](https://img.shields.io/badge/PLAY-IN%20BROWSER-ff6a33?style=flat-square)](https://dujeongil-galaxy.github.io/tunnel-fire-escape-sim/)
+[![Languages](https://img.shields.io/badge/i18n-中文%20%7C%20EN%20%7C%20한국어%20%7C%20日本語-3fbf8f?style=flat-square)](#languages)
+[![License](https://img.shields.io/badge/license-MIT-7c828f?style=flat-square)](LICENSE)
+[![No build](https://img.shields.io/badge/build-none-e0a33e?style=flat-square)](#run-locally)
+
+> Play: **https://dujeongil-galaxy.github.io/tunnel-fire-escape-sim/**
+
+---
+
+## What this is
+
+A browser-only, zero-dependency text simulation about escaping a coach fire inside a road tunnel. Originally built as a fire-safety training exercise: the failure states are the teaching material.
+
+It is **not** a reconstruction of any real accident and does not depict real victims. The scenario is fictional; the escape facts are general coach and tunnel fire-safety practice.
+
+- **43 decision nodes**, 16 endings — **1** of them is survival.
+- **Three difficulty tiers** with different timer rules.
+- **Randomized bus state every run**: is the hammer in its bracket, can the window open, what will the driver do, is there anyone who can help, how fast the smoke spreads.
+- **Random mid-run events**: emergency lights dying, a second flashover, someone tripping in the aisle, a draught opening a gap, vehicles still pushing into the tunnel.
+- **23 achievements**, Steam-style: unlocked / locked / hidden (conditions stay `???` until earned).
+- **Global completion rates** — star the repo to join the statistics (see [Global stats](#global-stats)).
+- **Four languages**, dark UI, mobile friendly, no ads, no tracking.
+
+## Why it plays like this
+
+The timer does not measure how fast you read. It starts after the text finishes rendering (plus a buffer), because the skill being tested is *decision*, not literacy.
+
+Death screens always show a debrief: what the mistake was, and the physiology or equipment reason behind it. You are supposed to lose a dozen times and learn why.
+
+## Run locally
+
+```bash
+git clone https://github.com/dujeongil-galaxy/tunnel-fire-escape-sim.git
+cd tunnel-fire-escape-sim
+# no build step, no dependencies
+```
+
+Open `index.html` in a browser. Language can be forced with `?lang=zh|en|ko|ja`.
+
+Deploy anywhere static: GitHub Pages, Cloudflare Pages, Netlify, a USB stick.
+
+## Languages
+
+| | Code | Pack |
+|---|---|---|
+| 中文 | `zh` | `assets/i18n/zh.js` |
+| English | `en` | `assets/i18n/en.js` |
+| 한국어 | `ko` | `assets/i18n/ko.js` |
+| 日本語 | `ja` | `assets/i18n/ja.js` |
+
+Language is auto-detected from the browser, remembered in `localStorage`, and overridable with `?lang=`.
+
+### Adding a language
+
+1. Copy `assets/i18n/en.js` to `assets/i18n/xx.js`.
+2. Translate every string. Do **not** change node keys, variant keys, or the length of any choice array — the engine's decision graph depends on them.
+3. Add the file to `index.html` and to the `LANGS` array in `assets/engine.js`.
+4. Run `node _check.js` — it compares every pack against `zh` and fails on any structural mismatch.
+
+## Global stats
+
+Completion percentages are aggregated server-side; there is no fake number on the page.
+
+- Without a backend configured, the game is fully playable and stores achievements locally. Percentages simply do not appear.
+- `assets/config.js` has an `apiBase` field. Point it at a deployed copy of `server/worker.js` (Cloudflare Worker + KV) and the wall starts showing real global rates.
+
+`server/worker.js` exposes:
+
+| Route | Method | Purpose |
+|---|---|---|
+| `/stats` | GET | `{players, ach:{id:count}}` |
+| `/submit` | POST | `{ids:[...]}` — increments counters |
+
+Scores are anonymous: no account, no cookie, no IP stored.
+
+## SEO / discovery
+
+Repo name and description target the phrases people actually search for this kind of thing — *tunnel fire escape*, *bus fire survival*, *fire safety game*, *escape simulator*. Suggested GitHub topics:
+
+`tunnel-fire` `fire-safety` `survival-game` `escape-game` `html5-game` `i18n` `safety-training` `text-adventure`
+
+## Disclaimer
+
+Educational/training content only. Not a substitute for real fire-safety training, and not an investigation of any specific incident. If you ever face real smoke: stay low, follow the green signs, and get to a cross passage.
+
+MIT License.
+
+---
+
+# 隧道 · 九十秒
+
+**一个发生在隧道火灾里的生存决策游戏。** 三十米外，一辆货车正在烧。你是一辆长途卧铺大巴上的乘客。每一步都可能致命，而且没有后悔的余地。
+
+**[👉 在线游玩](https://dujeongil-galaxy.github.io/tunnel-fire-escape-sim/)**
+
+## 这是什么
+
+纯浏览器、零依赖的文字模拟。最初是当作消防应急训练做的——**它的死亡结局才是教学内容**。
+
+它不是任何真实事故的还原，也不指涉真实遇难者。场景虚构，逃生知识点取自通用的客运与隧道消防安全常识。
+
+- **43 个决策节点、16 种结局**，只有 **1 种**能活着走出去。
+- **三档难度**，计时规则不同。
+- **每局车况随机**：安全锤在不在、窗能不能开、司机什么反应、同车有没有能用的人、烟气扩散快慢。
+- **中途突发随机**：应急灯熄灭、二次爆燃、有人绊倒堵道、风向突变让出通道、后车还在往隧道里挤。
+- **23 个成就**，Steam 式：已解锁 / 未解锁 / 隐藏（未达成只显示 `???`）。
+- **全球达成率**：Star 仓库后参与统计。
+- **四国语言**，深色界面，手机可用，无广告、无追踪。
+
+## 为什么这样设计
+
+计时器不测你的阅读速度。它在文字呈现完之后才开始（还留了缓冲），因为这里要考的是**判断**，不是识字。
+
+死亡结算一定会给复盘：这一步错在哪，背后的生理学或装备原理是什么。这个游戏本来就该让你死十几次，然后明白为什么。
+
+## 本地运行
+
+```bash
+git clone https://github.com/dujeongil-galaxy/tunnel-fire-escape-sim.git
+cd tunnel-fire-escape-sim
+```
+
+双击 `index.html` 即可，无构建、无依赖。可用 `?lang=zh|en|ko|ja` 强制语言。
+
+## 全球统计
+
+达成率由后端聚合，**页面上不会出现编造的数字**。
+
+- 不配后端时游戏完全可玩，成就存在本地，只是不显示百分比。
+- `assets/config.js` 里有 `apiBase`，指向部署好的 `server/worker.js`（Cloudflare Worker + KV）即可启用真实全球达成率。
+
+匿名统计：不注册、不写 Cookie、不存 IP。
+
+## 免责
+
+仅用于安全教育与训练，不能替代真实的消防培训，也不是对任何具体事故的调查结论。真遇到浓烟：压低身体，认绿色标识，朝横断通道走。
+
+MIT 协议。
+
+---
+
+# 터널 · 90초
+
+**불타는 도로 터널을 배경으로 한 생존 판단 게임.** 30미터 앞에서 화물차가 타고 있습니다. 당신은 장거리 침대버스의 승객입니다. 모든 선택이 당신을 죽일 수 있고, 되돌릴 수 없습니다.
+
+**[👉 브라우저에서 플레이](https://dujeongil-galaxy.github.io/tunnel-fire-escape-sim/)**
+
+## 무엇인가
+
+브라우저에서만 돌아가는, 의존성 없는 텍스트 시뮬레이션입니다. 소방 안전 훈련용으로 만들어진 것이며, **실패 엔딩이 곧 교재**입니다.
+
+실제 사고의 재현이 아니고 실존 인물을 지칭하지 않습니다. 시나리오는 허구이며, 탈출 지식은 일반적인 여객·터널 소방 안전 상식을 따릅니다.
+
+- **43개 판단 노드, 16개 엔딩** — 그중 살아 나오는 것은 **1개**.
+- **3단계 난이도**, 타이머 규칙이 다릅니다.
+- **매 판 차량 상태가 무작위**: 안전망치 유무, 창문 개폐 여부, 기사의 반응, 도와줄 사람 유무, 연기 확산 속도.
+- **중간 돌발 상황**: 비상등 소등, 2차 폭발, 통로에서 걸려 넘어짐, 바람 방향 변화, 뒤에서 계속 들어오는 차량.
+- **업적 23개**, Steam 방식: 해금 / 미해금 / 숨김(미달성 시 `???`).
+- **글로벌 달성률**: 저장소에 Star하면 통계에 참여합니다.
+- **4개 언어**, 다크 UI, 모바일 지원, 광고·추적 없음.
+
+## 왜 이렇게 설계했나
+
+타이머는 읽기 속도를 재지 않습니다. 글자가 다 나타난 뒤에 시작합니다. 여기서 시험하는 것은 **판단**이지 문해력이 아니기 때문입니다.
+
+사망 화면에는 항상 복기가 붙습니다. 무엇이 잘못이었고, 그 뒤에 어떤 생리학·장비 원리가 있는지.
+
+## 로컬 실행
+
+```bash
+git clone https://github.com/dujeongil-galaxy/tunnel-fire-escape-sim.git
+cd tunnel-fire-escape-sim
+```
+
+`index.html`을 열면 끝. 빌드도 의존성도 없습니다. `?lang=zh|en|ko|ja`로 언어를 강제할 수 있습니다.
+
+## 글로벌 통계
+
+달성률은 서버에서 집계되며, **페이지에 가짜 숫자는 표시되지 않습니다**.
+
+- 백엔드가 없어도 게임은 완전히 동작하고 업적은 로컬에 저장됩니다. 다만 퍼센트가 나타나지 않습니다.
+- `assets/config.js`의 `apiBase`를 배포한 `server/worker.js`(Cloudflare Worker + KV)로 지정하면 실제 글로벌 달성률이 표시됩니다.
+
+익명 통계: 가입 없음, 쿠키 없음, IP 저장 없음.
+
+## 면책
+
+교육·훈련용입니다. 실제 소방 훈련을 대체하지 않으며 특정 사고의 조사 결과가 아닙니다. 실제 연기를 만나면 몸을 낮추고, 초록 표지를 따라 횡단 통로로 가십시오.
+
+MIT 라이선스.
+
+---
+
+# トンネル · 90秒
+
+**燃えている道路トンネルを舞台にした生存判断ゲーム。** 30メートル先でトラックが燃えています。あなたは長距離夜行バスの乗客です。どの選択もあなたを殺しうるし、やり直しは効きません。
+
+**[👉 ブラウザで遊ぶ](https://dujeongil-galaxy.github.io/tunnel-fire-escape-sim/)**
+
+## これは何か
+
+ブラウザだけで動く、依存ゼロのテキストシミュレーション。もともと消防安全訓練として作られたもので、**失敗エンディングこそが教材**です。
+
+実在の事故の再現ではなく、実在の犠牲者を扱いません。シナリオは架空で、脱出の知識は一般的な旅客・トンネル消防の安全常識にもとづきます。
+
+- **43の判断ノード、16のエンディング** — 生きて出られるのは **1つ** だけ。
+- **3段階の難易度**、タイマーの規則が異なります。
+- **毎回バスの状態がランダム**：安全ハンマーの有無、窓が開くか、運転手の反応、助けてくれる人の有無、煙の拡散速度。
+- **途中の突発イベント**：非常灯の消灯、二次爆燃、通路でのつまずき、風向きの変化、後続車の流入。
+- **実績23個**、Steam方式：解除済み／未解除／隠し（未達成は `???`）。
+- **世界の達成率**：リポジトリにStarすると統計に参加できます。
+- **4言語**、ダークUI、モバイル対応、広告・トラッキングなし。
+
+## 設計意図
+
+タイマーは読む速さを測りません。文字が出きったあとに始まります。ここで試すのは **判断** であって読解力ではないからです。
+
+死亡画面には必ず振り返りが付きます。何が誤りで、その背後にどんな生理学・装備の原理があるのか。
+
+## ローカルで動かす
+
+```bash
+git clone https://github.com/dujeongil-galaxy/tunnel-fire-escape-sim.git
+cd tunnel-fire-escape-sim
+```
+
+`index.html` を開くだけ。ビルドも依存もありません。`?lang=zh|en|ko|ja` で言語を固定できます。
+
+## 世界統計
+
+達成率はサーバー側で集計され、**ページに作り話の数字は出ません**。
+
+- バックエンド未設定でもゲームは完全に動作し、実績はローカル保存です。ただし割合は表示されません。
+- `assets/config.js` の `apiBase` に、デプロイした `server/worker.js`（Cloudflare Worker + KV）を指定すると実際の世界達成率が出ます。
+
+匿名統計：登録なし、Cookieなし、IP保存なし。
+
+## 免責
+
+教育・訓練用です。実際の消防訓練の代替ではなく、特定事故の調査結果でもありません。実際の煙に遭ったら、姿勢を低くし、緑の標識に従って横断連絡坑へ。
+
+MITライセンス。
