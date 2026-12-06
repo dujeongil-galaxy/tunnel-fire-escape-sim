@@ -229,9 +229,9 @@ var EVENTS = [
     ok:function(){ return RUN.lit && RUN.region !== "tunnel"; },
     apply:function(){ RUN.lit = false; }
   },
-  { /* 6 过道被行李堵死：只在车厢内 */
+  { /* 6 过道被行李堵死：只在车厢内。耗时已经算在下面的分支选项里，不再偷偷扣时间 */
     ok:function(){ return RUN.region === "car"; },
-    apply:function(){ S.t += Math.round(11 * TIME_SCALE); }
+    apply:function(){ S.smoke += 6 * RUN.smokeRate; }
   }
 ];
 function pickEvent(){
@@ -397,7 +397,9 @@ function skipTyping(){
 }
 
 /* ---------------- 计时 ---------------- */
-var timerId = null, remain = 0, curWait = 0;
+var timerId = null, remain = 0, curWait = 0, pendingArm = null;
+/* 上一步的「缓冲后开始计时」必须随这一步一起作废，否则会在下一步重新亮条时抢跑 */
+function cancelPendingArm(){ if(pendingArm){ clearTimeout(pendingArm); pendingArm = null; } }
 function setLeft(txt){ var el = $("timerLeft"); if(el) el.textContent = txt; }
 function stopTimer(){
   if(timerId){ clearInterval(timerId); timerId = null; }
@@ -521,6 +523,7 @@ var locked = true, newlyThisRun = [], lastCost = 0, hesitate = 0;
 function render(id){
   var g = G[id];
   if(!g) return;
+  cancelPendingArm();
   if(g.redirect){ var r = g.redirect(); if(r) return render(r); }
   if(RUN){
     markFlags(id);
@@ -588,10 +591,12 @@ function render(id){
     var left = TIME_CAP - S.t;
     if(left <= 0){ locked = true; stopTyping(); return render("d_timeout"); }
     /* 思考时间 = 每分钟字数友好的下限 + 节点自带的宽限，按难度缩放；
-       第一次超时不判死，只罚时间，第二次才算"愣住"。 */
+       第一次超时不判死，只涨烟并缩短下一次窗口，第二次才算"愣住"。 */
     var wait = Math.round((DIFF.grace || 12) + (g.w || 20) * DIFF.mult);
-    wait = Math.max(15, Math.min(wait, 60, left));
-    setTimeout(function(){
+    /* 决策窗口是真实秒数，但绝不能越过 90 秒预算的剩余额度；剩余多少就给多少 */
+    wait = Math.max(1, Math.min(wait, 60, left));
+    pendingArm = setTimeout(function(){
+      pendingArm = null;
       if(locked) return;
       armThink(wait);
     }, DIFF.buffer);
@@ -602,17 +607,17 @@ function armThink(wait){
     if(locked) return;
     hesitate++;
     if(hesitate < 2){
-      /* 第一次犹豫：扣时间、涨烟，但不判死 */
-      S.t = Math.min(TIME_CAP, S.t + Math.round(4 * TIME_SCALE) + 1);
-      S.smoke += 5 * RUN.smokeRate;
+      /* 第一次犹豫：只涨烟、缩短下一次决策窗口。
+         绝不偷偷改 S.t —— 用时必须逐项等于轨迹上的行动成本，否则成绩被服务端判废。 */
+      S.smoke += 6 * RUN.smokeRate;
       paint();
       sceneEl.innerHTML = hl(fullText) + '<p class="nudge">' + (P.ui.hesitate || "") + "</p>";
-      if(S.t >= TIME_CAP){
+      if(mind() <= 0){
         locked = true;
-        setTimeout(function(){ render("d_timeout"); }, 600);
+        setTimeout(function(){ render("d_smoke_generic"); }, 600);
         return;
       }
-      armThink(Math.max(12, Math.round(wait * 0.75)));
+      armThink(Math.max(5, Math.round(wait * 0.6)));
       return;
     }
     locked = true;
@@ -641,13 +646,19 @@ function buildChoices(id){
       if(locked) return;
       locked = true;
       if(S.step === 1) unlock("first_step");
-      stopTimer(); stopTyping();
-      lastCost = c.cost;
+      stopTimer(); stopTyping(); cancelPendingArm();
+      /* 轨迹、账本、S.t 只认同一口径：动作原始代价 × TIME_SCALE 之后的秒数 */
+      var stepCost = Math.round((c.cost || 0) * TIME_SCALE);
+      var left = TIME_CAP - S.t;
+      lastCost = Math.min(stepCost, Math.max(0, left));
       if(c.do) c.do();
-      var nt = S.t + Math.round(c.cost * TIME_SCALE);
-      if(nt > TIME_CAP){ S.t = TIME_CAP; paint(); return render("d_timeout"); }
-      S.t = nt;
-      S.log.push(Math.round(c.cost * TIME_SCALE));
+      if(stepCost > left){
+        /* 触到 90 秒硬线：只扣掉剩下的额度，轨迹末项也记这个数，保证三项相加一致 */
+        S.t = TIME_CAP; S.log.push(lastCost); paint();
+        return render("d_timeout");
+      }
+      S.t += stepCost;
+      S.log.push(lastCost);
       if(c.smoke) S.smoke += c.smoke * RUN.smokeRate;
       paint();
       render(c.n);
@@ -993,7 +1004,7 @@ function openNews(){
 function closeNews(){ $("newsModal").classList.remove("on"); }
 
 function start(){
-  stopTimer(); stopTyping();
+  stopTimer(); stopTyping(); cancelPendingArm(); hesitate = 0;
   seed = (Math.random()*1e9) >>> 0;
   R = mulberry32(seed);
   S = {smoke:0, t:0, step:0, log:[]};

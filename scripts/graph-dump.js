@@ -10,7 +10,8 @@ const path = require("path");
 const vm = require("vm");
 
 const SRC = fs.readFileSync(path.join(__dirname, "..", "assets", "engine.js"), "utf8");
-const start = SRC.indexOf("var G = {");
+/* 从 TIME_SCALE 开始截取：graph.json 里的成本必须与引擎实际扣的秒数同口径 */
+const start = SRC.indexOf("var TIME_SCALE =");
 const endMark = '/* ---------------- HUD ---------------- */';
 const end = SRC.indexOf(endMark);
 if (start < 0 || end < 0) throw new Error("找不到剧本图 G 的起止位置，engine.js 结构变了？");
@@ -69,7 +70,8 @@ for (const RUN of combos()) {
       for (const c of list) {
         if (!c || !c.n || !(c.n in G)) continue;
         const bucket = edges[id][c.n] = edges[id][c.n] || [];
-        if (bucket.indexOf(c.cost) < 0) bucket.push(c.cost);
+        const sec = Math.round(c.cost * sandbox.TIME_SCALE);
+        if (bucket.indexOf(sec) < 0) bucket.push(sec);
       }
     }
     // 死节点也可能有 redirect（例如"等司机"在司机帮忙时会转成 driver_helps），必须放在 continue 之外

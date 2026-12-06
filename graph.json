@@ -59,121 +59,121 @@
   "edges": {
     "start": {
       "sleep": [
-        70
+        49
       ],
       "look": [
-        6
+        4
       ],
       "shout": [
-        15
+        11
       ]
     },
     "sleep": {
       "at_door": [
-        20
+        14
       ],
       "d_phone": [
-        15
+        11
       ],
       "d_wait_crowd": [
-        20
+        14
       ]
     },
     "shout": {
       "d_wait_driver": [
-        18
+        13
       ],
       "alarm": [
-        8
+        6
       ],
       "at_door": [
-        8
+        6
       ]
     },
     "look": {
       "alarm": [
-        8
+        6
       ],
       "bag": [
-        25
+        18
       ],
       "at_door": [
-        8
+        6
       ]
     },
     "bag": {
       "at_door": [
-        12
+        8
       ],
       "d_bag": [
-        10
+        7
       ]
     },
     "alarm": {
       "d_wait_driver": [
-        15
+        11
       ],
       "valve": [
-        10
+        7
       ],
       "door_help": [
-        9
+        6
       ],
       "hammer": [
-        12
+        8
       ],
       "hatch": [
-        14
+        10
       ]
     },
     "door_help": {
       "valve": [
-        9
+        6
       ],
       "hammer": [
-        11
+        8
       ]
     },
     "at_door": {
       "valve": [
-        8
+        6
       ],
       "d_wait_driver": [
-        14
+        10
       ],
       "hammer": [
-        10
+        7
       ]
     },
     "valve": {
       "door_open": [
-        10
+        7
       ],
       "pull_retry": [
-        12
+        8
       ],
       "hammer": [
-        12,
-        14
+        8,
+        10
       ],
       "d_pull": [
-        12
+        8
       ]
     },
     "pull_retry": {
       "door_open": [
-        8
+        6
       ],
       "d_pull": [
-        12
+        8
       ]
     },
     "door_open": {
       "tunnel": [
-        10
+        7
       ],
       "wait_aid": [
-        18
+        13
       ],
       "d_jam": [
         0
@@ -181,106 +181,105 @@
     },
     "wait_aid": {
       "cross": [
-        14
+        10
       ],
       "tunnel": [
-        16
+        11
       ]
     },
     "hammer": {
       "got_hammer": [
-        4,
-        10
+        3,
+        7
       ],
       "hammer_help": [
-        18
+        13
       ],
       "d_weak": [
-        12
+        8
       ],
       "no_hammer": [
-        16
+        11
       ],
       "headrest": [
-        10
+        7
       ],
       "push_window": [
-        16,
-        12
+        11,
+        8
       ]
     },
     "no_hammer": {
       "out_window": [
-        14
+        10
       ],
       "d_center": [
-        16
+        11
       ]
     },
     "headrest": {
       "out_window": [
-        6,
-        5
+        4
       ]
     },
     "hammer_help": {
       "got_hammer": [
+        6,
         8,
-        12,
-        16
+        11
       ]
     },
     "got_hammer": {
       "d_center": [
-        15
+        11
       ],
       "out_window": [
-        10
+        7
       ],
       "push_fail": [
-        10
+        7
       ],
       "d_weak": [
-        10
+        7
       ],
       "push_window": [
-        12
+        8
       ]
     },
     "push_fail": {
       "out_window": [
-        10
+        7
       ],
       "d_center": [
-        14
+        10
       ]
     },
     "push_window": {
       "no_hammer": [
-        14
+        10
       ],
       "headrest": [
-        8
+        6
       ],
       "out_clean": [
-        8
+        6
       ],
       "let_others": [
-        16
+        11
       ]
     },
     "let_others": {
       "out_clean": [
-        12
+        8
       ],
       "d_back": [
-        25
+        18
       ]
     },
     "out_window": {
       "out_cut": [
-        8,
-        6
+        6,
+        4
       ],
       "d_weak": [
         0
@@ -288,60 +287,59 @@
     },
     "out_cut": {
       "tunnel": [
-        8
+        6
       ],
       "look_back": [
-        14
+        10
       ]
     },
     "out_clean": {
       "tunnel": [
-        6
+        4
       ],
       "d_back": [
-        22
+        15
       ]
     },
     "look_back": {
       "d_back": [
-        24
+        17
       ],
       "tunnel": [
-        10
+        7
       ]
     },
     "hatch": {
       "d_hatch": [
-        12
+        8
       ],
       "hammer": [
-        14
+        10
       ]
     },
     "tunnel": {
       "cross": [
-        8,
-        9
+        6
       ],
       "d_dark": [
-        12
+        8
       ],
       "d_back": [
-        20
+        14
       ],
       "d_fire": [
-        10
+        7
       ]
     },
     "cross": {
       "safe": [
-        6
+        4
       ],
       "d_knock": [
-        10
+        7
       ],
       "d_back": [
-        20
+        14
       ]
     },
     "safe": {},
@@ -368,93 +366,93 @@
     "d_jam": {},
     "driver_helps": {
       "door_open": [
-        12,
-        6
-      ]
-    },
-    "e0": {
-      "resume": [
-        7,
-        6
-      ]
-    },
-    "e1": {
-      "resume": [
-        8,
-        5,
-        7
-      ]
-    },
-    "e2": {
-      "resume": [
-        7,
-        6
-      ]
-    },
-    "e3": {
-      "resume": [
-        7,
-        6
-      ]
-    },
-    "e4": {
-      "resume": [
         8,
         4
       ]
     },
+    "e0": {
+      "resume": [
+        5,
+        4
+      ]
+    },
+    "e1": {
+      "resume": [
+        6,
+        4,
+        5
+      ]
+    },
+    "e2": {
+      "resume": [
+        5,
+        4
+      ]
+    },
+    "e3": {
+      "resume": [
+        5,
+        4
+      ]
+    },
+    "e4": {
+      "resume": [
+        6,
+        3
+      ]
+    },
     "e5": {
       "resume": [
-        7,
         5,
-        9
+        4,
+        6
       ]
     },
     "e6": {
       "resume": [
+        4,
         6,
-        8,
-        10
+        7
       ]
     },
     "resume": {
       "hammer": [
-        8
+        6
       ],
       "at_door": [
-        7,
-        8
+        5,
+        6
       ],
       "alarm": [
-        7
+        5
       ],
       "hatch": [
-        10
-      ],
-      "valve": [
-        6
-      ],
-      "pull_retry": [
-        9
-      ],
-      "push_window": [
-        6
-      ],
-      "out_window": [
-        8
-      ],
-      "cross": [
-        6,
         7
       ],
+      "valve": [
+        4
+      ],
+      "pull_retry": [
+        6
+      ],
+      "push_window": [
+        4
+      ],
+      "out_window": [
+        6
+      ],
+      "cross": [
+        4,
+        5
+      ],
       "d_dark": [
-        10
+        7
       ],
       "d_back": [
-        16
+        11
       ],
       "d_fire": [
-        8
+        6
       ]
     }
   },
