@@ -11,7 +11,7 @@ const vm = require("vm");
 
 const SRC = fs.readFileSync(path.join(__dirname, "..", "assets", "engine.js"), "utf8");
 const start = SRC.indexOf("var G = {");
-const endMark = "G.d_wait_driver.redirect = function(){ return RUN.driver === \"helping\" ? \"driver_helps\" : null; };";
+const endMark = 'G.door_open.redirect = function(){ return (RUN.doorState === "jam" && !RUN.helper) ? "d_jam" : null; };';
 const end = SRC.indexOf(endMark);
 if (start < 0 || end < 0) throw new Error("找不到剧本图 G 的起止位置，engine.js 结构变了？");
 const slice = SRC.slice(start, end + endMark.length);
@@ -31,16 +31,19 @@ function combos() {
   const out = [];
   for (const helper of [true, false])
     for (const hammer of ["ok", "tied", "gone"])
-      for (const windowOn of [true, false])
-        for (const valveOk of [true, false])
-          for (const driver of ["fled", "calling", "helping"])
-            for (const lit of [true, false])
-              for (const carried of [true, false])
-                out.push({
-                  helper, hammer, window: windowOn, valveOk, driver, lit, carried,
-                  seat: 0, smokeRate: 1, glow: true, path: [], eventsFired: 0, eventCap: 2,
-                  flags: {}
-                });
+      for (const winOpen of [0, 1, 2])
+        for (const doorState of ["ok", "jam", "dead"])
+          for (const valveOk of [true, false])
+            for (const crossSide of ["left", "right", "behind"])
+              for (const driver of ["fled", "calling", "helping"])
+                for (const lit of [true, false])
+                  for (const carried of [true, false])
+                    out.push({
+                      helper, hammer, winOpen, doorState, valveOk, crossSide, driver, lit, carried,
+                      window: winOpen > 0,
+                      seat: 0, smokeRate: 1, glow: true, path: [], eventsFired: 0, eventCap: 2,
+                      flags: {}
+                    });
   return out;
 }
 

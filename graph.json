@@ -44,6 +44,7 @@
     "d_smoke_generic": "dead",
     "d_frozen": "dead",
     "d_timeout": "dead",
+    "d_jam": "dead",
     "driver_helps": "walk"
   },
   "edges": {
@@ -164,6 +165,9 @@
       ],
       "wait_aid": [
         18
+      ],
+      "d_jam": [
+        0
       ]
     },
     "wait_aid": {
@@ -190,8 +194,8 @@
         16
       ],
       "push_window": [
-        12,
-        16
+        16,
+        12
       ]
     },
     "no_hammer": {
@@ -216,14 +220,14 @@
       "out_window": [
         10
       ],
-      "push_window": [
-        12
+      "push_fail": [
+        10
       ],
       "d_weak": [
         10
       ],
-      "push_fail": [
-        10
+      "push_window": [
+        12
       ]
     },
     "push_fail": {
@@ -235,17 +239,17 @@
       ]
     },
     "push_window": {
-      "out_clean": [
-        8
-      ],
-      "let_others": [
-        16
-      ],
       "no_hammer": [
         14
       ],
       "d_weak": [
         12
+      ],
+      "out_clean": [
+        8
+      ],
+      "let_others": [
+        16
       ]
     },
     "let_others": {
@@ -296,16 +300,17 @@
     },
     "tunnel": {
       "cross": [
-        8
-      ],
-      "d_fire": [
-        10
+        8,
+        9
       ],
       "d_dark": [
         12
       ],
-      "d_breath": [
-        2
+      "d_back": [
+        20
+      ],
+      "d_fire": [
+        10
       ]
     },
     "cross": {
@@ -336,6 +341,7 @@
     "d_smoke_generic": {},
     "d_frozen": {},
     "d_timeout": {},
+    "d_jam": {},
     "driver_helps": {
       "door_open": [
         12,
@@ -357,6 +363,7 @@
     "d_bag": "die_smoke",
     "d_hatch": "die_smoke",
     "d_timeout": "die_wait",
+    "d_jam": "die_door",
     "d_fire": "die_wrong_way",
     "d_dark": "die_wrong_way",
     "d_back": "die_look_back"

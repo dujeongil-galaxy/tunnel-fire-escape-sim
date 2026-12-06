@@ -66,7 +66,7 @@ var G = {
     }},
   door_help:{w:18, ch:[{k:0,n:"valve",cost:9,sm:6},{k:1,n:"hammer",cost:11,sm:8}]},
   at_door:{w:22, sm:10, ch:[{k:0,n:"valve",cost:8},{k:1,n:"d_wait_driver",cost:14,sm:12},{k:2,n:"hammer",cost:10,sm:8}]},
-  valve:{w:22, v:function(){ return RUN.valveOk ? "ok" : "broken"; },
+  valve:{w:22, v:function(){ return (!RUN.valveOk || RUN.doorState === "dead") ? "broken" : "ok"; },
     ch:function(){
       if(!RUN.valveOk) return [{k:0,n:"hammer",cost:14,sm:10},{k:1,n:"d_pull",cost:12,sm:12}];
       return [{k:0,n:"door_open",cost:10},{k:1,n:"pull_retry",cost:12,sm:10},{k:2,n:"hammer",cost:12,sm:8}];
@@ -106,17 +106,28 @@ var G = {
   look_back:{w:14, sm:12, ch:[{k:0,n:"d_back",cost:24,sm:18},{k:1,n:"tunnel",cost:10,sm:12}]},
   hatch:{w:20, sm:12, ch:[{k:0,n:"d_hatch",cost:12,sm:14},{k:1,n:"hammer",cost:14,sm:12}]},
   tunnel:{w:26, sm:10, v:function(){ return (RUN.lit && RUN.glow) ? "glow" : "dark"; },
-    ch:[{k:0,n:"cross",cost:8,sm:8},{k:1,n:"d_fire",cost:10,sm:14},{k:2,n:"d_dark",cost:12,sm:14},{k:3,n:"d_breath",cost:2}]},
+    /* 绿门在哪一侧是随机的：选错侧就是往深处跑 */
+    ch:function(){
+      var c = RUN.crossSide;
+      return [
+        {k:0, n: c === "left"  ? "cross"  : "d_dark",  cost: c === "left"  ? 8  : 12, sm: c === "left"  ? 8  : 14},
+        {k:1, n: c === "right" ? "cross"  : "d_dark",  cost: c === "right" ? 8  : 12, sm: c === "right" ? 8  : 14},
+        {k:2, n: c === "behind"? "cross"  : "d_back",  cost: c === "behind"? 9  : 20, sm: c === "behind"? 9  : 14},
+        {k:3, n: "d_fire", cost:10, sm:14}
+      ];
+    }},
   cross:{w:20, sm:8, ch:[{k:0,n:"safe",cost:6},{k:1,n:"d_knock",cost:10,sm:12},{k:2,n:"d_back",cost:20,sm:14}]},
   safe:{end:1},
   d_back:{dead:1}, d_phone:{dead:1}, d_wait_crowd:{dead:1}, d_wait_driver:{dead:1},
   d_bag:{dead:1}, d_pull:{dead:1}, d_weak:{dead:1}, d_center:{dead:1}, d_hatch:{dead:1},
   d_fire:{dead:1}, d_dark:{dead:1}, d_breath:{dead:1}, d_knock:{dead:1},
-  d_smoke_generic:{dead:1}, d_frozen:{dead:1}, d_timeout:{dead:1, timeout:1},
+  d_smoke_generic:{dead:1}, d_frozen:{dead:1}, d_timeout:{dead:1, timeout:1}, d_jam:{dead:1},
   driver_helps:{w:18, sm:6, ch:[{k:0,n:"door_open",cost:12,sm:6},{k:1,n:"door_open",cost:6,sm:4}]}
 };
 G.d_wait_driver.v = function(){ return RUN.driver; };
 G.d_wait_driver.redirect = function(){ return RUN.driver === "helping" ? "driver_helps" : null; };
+/* 门被撞变形：泄了压也得有人一起顶，一个人推不开 */
+G.door_open.redirect = function(){ return (RUN.doorState === "jam" && !RUN.helper) ? "d_jam" : null; };
 
 /* ---------------- 难度 ---------------- */
 var DIFFS = {
@@ -142,7 +153,7 @@ var END_MAP = {
   d_pull:"die_door", d_knock:"die_door",
   d_weak:"die_glass", d_center:"die_glass",
   d_smoke_generic:"die_smoke", d_breath:"die_smoke", d_phone:"die_smoke",
-  d_bag:"die_smoke", d_hatch:"die_smoke", d_timeout:"die_wait",
+  d_bag:"die_smoke", d_hatch:"die_smoke", d_timeout:"die_wait", d_jam:"die_door",
   d_fire:"die_wrong_way", d_dark:"die_wrong_way",
   d_back:"die_look_back"
 };
@@ -166,11 +177,18 @@ function endTotal(){ return END_ORDER.length; }
 
 /* ---------------- 随机车况 ---------------- */
 function rollRun(){
+  var p = R();
   RUN = {
     seat: Math.floor(R()*4),
-    hammer: (function(){ var p = R(); return p < 0.30 ? "ok" : (p < 0.75 ? "tied" : "gone"); })(),
-    window: R() < 0.55,
-    driver: (function(){ var p = R(); return p < 0.30 ? "fled" : (p < 0.78 ? "calling" : "helping"); })(),
+    hammer: (function(){ var q = R(); return q < 0.30 ? "ok" : (q < 0.75 ? "tied" : "gone"); })(),
+    /* 本局主线：起火在车头还是车尾、门是什么状态、有几扇窗能开、绿门在哪边多远 */
+    fire: R() < 0.5 ? "front" : "rear",
+    doorState: (function(){ var q = R(); return q < 0.42 ? "ok" : (q < 0.78 ? "jam" : "dead"); })(),
+    winOpen: (function(){ var q = R(); return q < 0.35 ? 0 : (q < 0.80 ? 1 : 2); })(),
+    crossSide: (function(){ var q = R(); return q < 0.40 ? "left" : (q < 0.75 ? "right" : "behind"); })(),
+    crossDist: 15 + Math.floor(R()*9) * 5,
+    window: p < 0.55,
+    driver: (function(){ var q = R(); return q < 0.30 ? "fled" : (q < 0.78 ? "calling" : "helping"); })(),
     helper: R() < 0.60,
     smokeRate: pick([0.82,0.90,1.0,1.08,1.25]),
     valveOk: true, lit: true, carried:false, path:[],
@@ -179,6 +197,7 @@ function rollRun(){
     flags:{valve:false, ext:false, window:false, hatch:false, aid:false,
            driverHelped:false, nervous:false, sawEmptyRack:false, tool:null, stolen:false}
   };
+  RUN.window = RUN.winOpen > 0;
 }
 
 /* ---------------- 突发：每一次都改状态，能直接废掉你原来的路线 ---------------- */
@@ -289,6 +308,20 @@ function startTimer(sec, onEnd){
 
 /* ---------------- 取值 ---------------- */
 var vk = null;
+/* 本局布置 → 文案里的变量。主线不是固定的：起火位置、门的状态、能开的窗、绿门在哪边多远，每局都不一样 */
+function tok(s){
+  if(!RUN) return s;
+  var sideWord = RUN.crossSide === "left" ? UI.sideLeft
+               : RUN.crossSide === "right" ? UI.sideRight : UI.sideBehind;
+  var fireWord = RUN.fire === "front" ? UI.fireFront : UI.fireRear;
+  return String(s || "")
+    .replace(/\{seat\}/g, P.seats[RUN.seat])
+    .replace(/\{side\}/g, sideWord)
+    .replace(/\{dist\}/g, String(RUN.crossDist))
+    .replace(/\{fire\}/g, fireWord)
+    .replace(/\{wins\}/g, String(RUN.winOpen));
+}
+
 function nodeText(id){
   var pk = P.nodes[id];
   if(!pk) return "";
@@ -301,7 +334,7 @@ function nodeText(id){
     }
     t = entry ? entry.t : "";
   }
-  return String(t || "").replace(/\{seat\}/g, P.seats[RUN.seat]);
+  return tok(t);
 }
 function nodeChoices(id){
   var g = G[id], pk = P.nodes[id];
@@ -314,7 +347,7 @@ function nodeChoices(id){
     labels = pk.c || [];
   }
   return logic.map(function(x,i){
-    return {t: labels[i] || "", n:x.n, cost:x.cost||0, smoke:x.smoke||0};
+    return {t: tok(labels[i] || ""), n:x.n, cost:x.cost||0, smoke:x.smoke||0};
   });
 }
 
@@ -356,15 +389,22 @@ function render(id){
 
   cardsEl.innerHTML = "";
   if(i18n_cards && g.setup && RUN){
+    var sideWord = RUN.crossSide === "left" ? UI.sideLeft
+                 : RUN.crossSide === "right" ? UI.sideRight : UI.sideBehind;
     var vals = [
       P.seats[RUN.seat],
+      RUN.fire === "front" ? UI.fireFront : UI.fireRear,
+      RUN.doorState === "ok" ? UI.doorOk : (RUN.doorState === "jam" ? UI.doorJam : UI.doorDead),
+      fmt(UI.winCount, {n: RUN.winOpen}),
       RUN.smokeRate >= 1.15 ? P.ui.smokeFast : (RUN.smokeRate <= 0.9 ? P.ui.smokeSlow : P.ui.smokeNormal),
-      RUN.helper ? P.ui.helperYes : P.ui.helperNo
+      RUN.helper ? P.ui.helperYes : P.ui.helperNo,
+      sideWord + " " + RUN.crossDist + "m"
     ];
-    for(var ci=0; ci<3; ci++){
+    for(var ci=0; ci<vals.length; ci++){
       var d = document.createElement("div");
       d.className = "card";
-      var b = document.createElement("b"); b.textContent = P.cardLabels[ci];
+      var b = document.createElement("b");
+      b.textContent = P.cardLabels[ci] || "";
       d.appendChild(b); d.appendChild(document.createTextNode(vals[ci]));
       cardsEl.appendChild(d);
     }
@@ -378,7 +418,7 @@ function render(id){
       var eb = document.createElement("b"); eb.textContent = P.ui.eventTag;
       e.appendChild(eb); e.appendChild(document.createTextNode(ev.text));
       cardsEl.appendChild(e);
-      if(S.t > TIME_CAP){ paint(); stopTyping(); stopTimer(); return render("d_timeout"); }
+      if(S.t > TIME_CAP){ S.t = TIME_CAP; paint(); stopTyping(); stopTimer(); return render("d_timeout"); }
     }
   }
 
@@ -416,6 +456,14 @@ var i18n_cards = true;
 
 function buildChoices(id){
   var list = nodeChoices(id);
+  /* 选项顺序每局随机：没有"第 2 个永远是正确选项"这回事，只能读当前局面 */
+  var noShuffle = (typeof window !== "undefined" && window.__TFE_NO_SHUFFLE__);
+  if(!noShuffle){
+    for(var s = list.length - 1; s > 0; s--){
+      var j = Math.floor(R() * (s + 1));
+      var tmp = list[s]; list[s] = list[j]; list[j] = tmp;
+    }
+  }
   choicesEl.innerHTML = "";
   list.forEach(function(c, i){
     var b = document.createElement("button");
@@ -428,7 +476,7 @@ function buildChoices(id){
       stopTimer(); stopTyping();
       lastCost = c.cost;
       var nt = S.t + c.cost;
-      if(nt > TIME_CAP){ S.t = nt; paint(); return render("d_timeout"); }
+      if(nt > TIME_CAP){ S.t = TIME_CAP; paint(); return render("d_timeout"); }
       S.t = nt;
       if(c.smoke) S.smoke += c.smoke * RUN.smokeRate;
       paint();

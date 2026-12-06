@@ -62,6 +62,7 @@ function makeGame(langPrefix, opts){
     }
   };
   sandbox.window = sandbox;
+  if(opts.noShuffle) sandbox.__TFE_NO_SHUFFLE__ = true;
   sandbox.window.scrollTo = () => {};
   if(opts.star){ store["tfe_star_v1"] = String(Date.now()); }
   vm.createContext(sandbox);
@@ -90,17 +91,24 @@ async function run(lang, script, opts){
   let i = 0;
   for(let guard = 0; guard < 40; guard++){
     await sleep(4);
-    const scene = registry["scene"]._text.replace(/\s+/g, " ").slice(0, 16);
-    trail.push(scene);
+    const sceneFull = registry["scene"]._text.replace(/\s+/g, " ");
+    trail.push(sceneFull.slice(0, 16));
     const btns = registry["choices"].children.filter(c => typeof c.onclick === "function");
     if(!btns.length) break;
-    // 结算页只有一个「换一局」按钮
     if(btns.length === 1 && registry["choices"]._text.indexOf("undefined") === -1){
       const verdict = registry["choices"].children[0];
       if(verdict && verdict._html && /verdict/.test(verdict.className)) break;
     }
-    const pickIdx = (i < script.length) ? script[i] : 0;
-    i++;
+    // 按关键词选（选项顺序每局随机，不能再按固定下标点）
+    let pickIdx = -1;
+    if(typeof script === "function"){
+      const labels = btns.map(b => String(b.innerHTML).replace(/<[^>]+>/g, ""));
+      pickIdx = script(sceneFull, labels);
+    }else{
+      pickIdx = (i < script.length) ? script[i] : 0;
+      i++;
+    }
+    if(pickIdx < 0) pickIdx = 0;
     if(!clickIndex(registry["choices"], pickIdx)) break;
     await sleep(4);
   }
@@ -135,40 +143,50 @@ async function run(lang, script, opts){
 }
 
 (async () => {
-  // 正确路径：look → alarm → valve → door_open → tunnel → cross → safe
-  const a = await run("zh-CN", [1, 0, 1, 0, 0, 0, 0]);
-  console.log("【剧本·正确路径】");
-  console.log("  轨迹:", a.trail.slice(0, 8).join(" → "));
+  /* 选项顺序每局随机，所以按关键词走，而不是按固定下标 */
+  const smart = (scene, labels) => {
+    const has = kw => labels.findIndex(l => l.indexOf(kw) >= 0);
+    if(/卧铺大巴|sleeper coach|침대버스|夜行バス/.test(scene)) return has("窗帘") >= 0 ? has("窗帘") : 0;
+    if(/喊醒所有人|wake everyone|모두를 깨|全員を起こ/.test(scene)) return has("喊醒") >= 0 ? has("喊醒") : 0;
+    if(/应急阀|emergency release|비상 밸브|非常解放/.test(scene)) return has("应急阀") >= 0 ? has("应急阀") : 0;
+    if(/红色旋钮|red knob|빨간 손잡이|赤いノブ/.test(scene)) return has("转到底") >= 0 ? has("转到底") : (has("安全锤") >= 0 ? has("安全锤") : 0);
+    if(/门“哧|hisses|쉬익|シューッ/.test(scene)) return has("贴着车身") >= 0 ? has("贴着车身") : 0;
+    if(/你站在车右侧|You stand on the right|차 오른쪽|車の右側/.test(scene)){
+      if(/在你左侧|On your left|왼쪽 터널|左のトンネル/.test(scene)) return has("左侧") >= 0 ? has("左侧") : 0;
+      if(/在你右侧|On your right|오른쪽 터널|右のトンネル/.test(scene)) return has("右侧") >= 0 ? has("右侧") : 1;
+      return has("转身") >= 0 ? has("转身") : 2;
+    }
+    if(/红色拉手|red lever|빨간 레버|赤いレバー/.test(scene)) return has("拉下") >= 0 ? has("拉下") : 0;
+    return 0;
+  };
+
+  const a = await run("zh-CN", smart);
+  console.log("【按局面读牌·硬核】");
+  console.log("  轨迹:", a.trail.slice(0, 9).join(" → "));
   console.log("  结算:", a.verdict);
   console.log("  成就:", a.ach);
   console.log("  蒸汽面板:", a.steam || "（空）");
   console.log("  星标提示:", a.star || "（空）");
 
-  // 错误路径：start → sleep → 等别人先动
   const b = await run("zh-CN", [0, 2]);
   console.log("【剧本·错误路径】");
   console.log("  轨迹:", b.trail.slice(0, 5).join(" → "));
   console.log("  结算:", b.verdict);
 
-  // 英文环境
-  const c = await run("en-US", [1, 0, 1, 0, 0, 0, 0]);
+  const c = await run("en-US", smart);
   console.log("【英文环境】");
-  console.log("  轨迹:", c.trail.slice(0, 4).join(" → "));
   console.log("  结算:", c.verdict);
 
-  // 韩语环境
   const d = await run("ko-KR", [0, 0]);
   console.log("【韩语环境】");
   console.log("  结算:", d.verdict.slice(0, 60));
 
-  // 日语环境
   const e = await run("ja-JP", [0, 0]);
   console.log("【日语环境】");
   console.log("  结算:", e.verdict.slice(0, 60));
 
-  // 全球统计：有数据（新手打一局就应看到别人的百分比）
   const fakeStats = { players: 40, ach: { survive: 12, first_step: 40, die_smoke: 26, fast60: 3 } };
-  const g = await run("zh-CN", [1, 0, 1, 0, 0, 0, 0], { stats: fakeStats });
+  const g = await run("zh-CN", smart, { stats: fakeStats });
   console.log("【全球统计】");
   console.log("  提交按钮:", g.scoreBtn);
   console.log("  提交链接:", g.scoreUrl);
@@ -180,7 +198,7 @@ async function run(lang, script, opts){
   console.log("  友链首条:", (g.links.match(/<b>(.*?)<\/b>/) || [,""])[1]);
 
   // 90 秒死线：sleep(70) → at_door(20) = 90，再走一步就超
-  const t = await run("zh-CN", [0, 0, 0]);
+  const t = await run("zh-CN", [0, 0, 0], { noShuffle: true });
   console.log("【90 秒死线】");
   console.log("  轨迹:", t.trail.slice(0, 5).join(" → "));
   console.log("  结算:", t.verdict.slice(0, 70));

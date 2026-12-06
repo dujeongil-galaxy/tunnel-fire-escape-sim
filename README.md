@@ -19,7 +19,7 @@ It is **not** a reconstruction of any real accident and does not depict real vic
 
 - **44 decision nodes**, 16 endings — **1** of them is survival.
 - **Three difficulty tiers** with different timer rules.
-- **Randomized bus state every run**: is the hammer in its bracket, can the window open, what will the driver do, is there anyone who can help, how fast the smoke spreads.
+- **A different main line every run**: which way the smoke comes in, whether the door opens at all, how many windows can be opened, **which side the cross passage is on and how far**, and the order of the options — so the "right answer" from last run is often wrong this run. The opening screen shows this run's layout; read it before you move.
 - **90 seconds, hard.** Past 90 s you are dead — no 95, no 100. Real smoke does not grant a grace period.
 - **Mid-run events that take something away**: the hammer is knocked out of your hand, the valve knob snaps off, the escape window is pinned shut, your helper is dragged away, the lights die. Lose a tool and the route that depended on it is simply gone.
 - **Grades N / R / SR / SSR**, from exit time and how much smoke you took — and grades are computed, never typed.
@@ -103,7 +103,7 @@ MIT License.
 
 - **44 个决策节点、16 种结局**，只有 **1 种**能活着走出去。
 - **三档难度**，计时规则不同。
-- **每局车况随机**：安全锤在不在、窗能不能开、司机什么反应、同车有没有能用的人、烟气扩散快慢。
+- **每一局的主线都不一样**：烟从车头还是车尾灌进来、车门到底能不能开（能开 / 变形卡死 / 应急阀本来就被拧断）、有几扇可开启逃生窗、**绿门在左侧右侧还是身后、离你多远**，连选项的排列顺序都是随机的。上一局的正确答案，这一局经常是死的。开局那排车况卡片就是本局布置，先读再动。
 - **90 秒是硬死线**：超过 90 秒就是死了，没有 95 秒、100 秒这种缓冲。真实的烟不会因为你「快到了」多给你五秒。
 - **突发会真的拿走你的东西**：锤子被撞掉、应急阀旋钮被拧断、逃生窗被人压死、帮手被拽走、顶灯全灭。丢了工具，靠它吃饭的那条路线就直接断了。
 - **评级 N / R / SR / SSR**，只看出来的用时和吸进去的烟——评级是算出来的，不是你填的。
@@ -160,7 +160,7 @@ MIT 协议。
 
 - **44개 판단 노드, 16개 엔딩** — 그중 살아 나오는 것은 **1개**.
 - **3단계 난이도**, 타이머 규칙이 다릅니다.
-- **매 판 차량 상태가 무작위**: 안전망치 유무, 창문 개폐 여부, 기사의 반응, 도와줄 사람 유무, 연기 확산 속도.
+- **매 판 주 경로가 다릅니다**: 연기가 차 앞/뒤 어디로 들어오는지, 문이 열리는지(열림 / 변형되어 끼임 / 밸브 파손), 열리는 창이 몇 개인지, **초록 문이 왼쪽·오른쪽·뒤쪽 중 어디이며 몇 미터인지**, 선택지 순서까지 매번 달라집니다. 지난 판의 정답이 이번 판에서는 죽는 선택이 됩니다. 시작 화면의 카드가 이번 판의 배치입니다.
 - **90초는 절대선**: 90초를 넘기면 죽습니다. 95초, 100초 같은 유예는 없습니다. 진짜 연기는 "거의 다 왔다"고 5초를 더 주지 않습니다.
 - **돌발 상황은 실제로 무언가를 빼앗습니다**: 망치가 손에서 튕겨 나가고, 비상 밸브 손잡이가 부러지고, 탈출창이 막히고, 도와주던 사람이 끌려가고, 조명이 꺼집니다. 도구를 잃으면 그 도구에 기댄 경로는 그대로 사라집니다.
 - **등급 N / R / SR / SSR** — 나온 시간과 들이마신 연기로만 계산되며, 입력하는 값이 아닙니다.
@@ -217,7 +217,7 @@ MIT 라이선스.
 
 - **43の判断ノード、16のエンディング** — 生きて出られるのは **1つ** だけ。
 - **3段階の難易度**、タイマーの規則が異なります。
-- **毎回バスの状態がランダム**：安全ハンマーの有無、窓が開くか、運転手の反応、助けてくれる人の有無、煙の拡散速度。
+- **毎回メインラインが変わります**：煙が車の前寄り／後ろ寄りのどちらから入るか、ドアが開くか（開く／歪んで噛む／バルブ破損）、開く窓が何枚か、**緑のドアが左・右・後方のどこで何メートル先か**、選択肢の並び順まで毎回ランダムです。前回の正解が今回は死に直結します。開始画面のカードが今回の配置です。
 - **90秒は絶対の線**：90秒を超えたら死です。95秒も100秒もありません。本物の煙は「もうすぐ着く」からといって5秒をくれません。
 - **突発イベントは本当に何かを奪います**：ハンマーが手から弾き飛ばされ、非常バルブのノブが折れ、脱出窓が塞がれ、助けてくれた人が引き離され、照明が落ちる。道具を失えば、それに頼った経路はそのまま消えます。
 - **評価は N / R / SR / SSR** — 出た時間と吸った煙だけで決まり、入力する値ではありません。

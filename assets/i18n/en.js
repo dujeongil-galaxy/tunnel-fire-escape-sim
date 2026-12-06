@@ -42,10 +42,14 @@ ui:{
   gradeR:"You got out, but you left far too much time in the smoke",
   gradeN:"You did not get out. This run is rated N.",
   timeoutTag:"90 seconds up",
+  sideLeft:"left", sideRight:"right", sideBehind:"back the way you came",
+  fireFront:"the front of the bus", fireRear:"the rear of the bus",
+  doorOk:"opens", doorJam:"buckled, jammed", doorDead:"release valve destroyed",
+  winCount:"{n}",
   foot:"A tunnel coach fire escape training simulation. The scenario is fictional and does not depict any real accident or person.<br>Escape points follow general coach and tunnel fire-safety practice."
 },
 seats:["lower berth, aisle side","lower berth, window side","upper berth, middle","upper berth, aisle side"],
-cardLabels:["SEAT","SMOKE","PEOPLE"],
+cardLabels:["SEAT","SMOKE FROM","DOOR","OPEN WINDOWS","SMOKE","PEOPLE","GREEN DOOR"],
   links:[
   {n:"ShuangxiuGo",d:"Company ratings for real days off",u:"https://dujeongil-galaxy.github.io/shuangxiugou/"},
   {n:"Dating Data Fact-Check",d:"Fact-checking and scam-prevention guide",u:"https://dujeongil-galaxy.github.io/dating-data-factcheck/"},
@@ -98,7 +102,7 @@ ach:[
   ["Last One Alive","Hidden achievement."]
 ],
 nodes:{
-start:{t:"02:17. A long-distance sleeper coach. You are in the {seat}.\n\nA steady shuddering wakes you. Somewhere in the coach a voice mumbles: “Driver — did we blow a tyre?”\n\nYou turn over and look out through the gap in the curtain. Orange light is sweeping across the tunnel wall, patch after patch.\n\nThat is not a lamp.\n\nThirty meters ahead a truck is stopped across the lane, and a stack of woven sacks on its bed is giving off white smoke. The smoke spreads flat along the tunnel ceiling like a grey tongue, and it is crawling toward you.",
+start:{t:"02:17. A long-distance sleeper coach. You are in the {seat}.\n\nA steady shuddering wakes you. Somewhere in the coach a voice mumbles: “Driver — did we blow a tyre?”\n\nYou turn over and look out through the gap in the curtain. Orange light is sweeping across the tunnel wall, patch after patch.\n\nThat is not a lamp.\n\nThirty meters ahead a truck is stopped across the lane, and a stack of woven sacks on its bed is giving off white smoke. The smoke spreads flat along the tunnel ceiling like a grey tongue, and it is crawling toward you from {fire}.",
   c:["Roll over and shut your eyes — the driver hasn't said anything, not my problem","Sit up and open the curtain to see exactly what is ahead","Shout forward: “Driver, what's going on?”"]},
 
 sleep:{t:"You roll over and pull the blanket up. There's a driver, after all.\n\nHow long passes — three minutes, maybe five — you can't say. Then a sweet, burnt-plastic stench reaches your nose.\n\nSomeone is screaming.\n\nYou jerk upright. The coach is full of grey-white smoke, visibility under two meters; the figures in the upper berths float like shadows. You are coughing, your throat burning.",
@@ -199,10 +203,10 @@ hatch:{t:"You climb onto a seat armrest and find the square roof hatch.\n\nYou l
   c:["Force it fully open and climb up","Close it and drop back down to break a window"]},
 
 tunnel:{v:{
-  dark:{t:"You stand on the right side of the coach.\n\n“Air” has stopped being a meaningful word in this tunnel. The smoke is pressing down from the ceiling, less than a meter off the floor; thirty meters away the firelight jumps and turns the whole bore orange.\n\nTo your left, a green door in the tunnel wall, its sign still lit. About twenty meters away.\n\nBehind you, the way you came: total darkness. You have no idea how far the portal is.\n\nAhead: the truck, still burning.",
-    c:["Run for the green door","Run for the daylight at the far portal — light means exit","Run back into the darkness — the further the safer","Take one deep breath, hold it, and sprint"]},
-  glow:{t:"You stand on the right side of the coach.\n\n“Air” has stopped being a meaningful word in this tunnel. The smoke is pressing down from the ceiling, less than a meter off the floor; thirty meters away the firelight jumps and turns the whole bore orange.\n\nTo your left, a green door in the tunnel wall, its sign still lit. About twenty meters away.\n\nBehind you, the way you came: a faint grey glimmer. The portal might be a hundred meters off; it might be three hundred.\n\nAhead: the truck, still burning.",
-    c:["Run for the green door","Run for the daylight at the far portal — light means exit","Run back into the darkness — the further the safer","Take one deep breath, hold it, and sprint"]}
+  dark:{t:"You stand on the right side of the coach.\n\n“Air” has stopped being a meaningful word in this tunnel. The smoke is pressing down from the ceiling, less than a meter off the floor; thirty meters away the firelight jumps and turns the whole bore orange.\n\nOn your {side}, a green door in the tunnel wall, its sign still lit. About {dist} meters away.\n\nIn the other direction, the way you came: total darkness. You have no idea how far the portal is.\n\nAhead: the truck, still burning.",
+    c:["Feel your way along the left tunnel wall","Feel your way along the right tunnel wall","Turn around and go back the way you came","Run toward the firelight — light means an exit"]},
+  glow:{t:"You stand on the right side of the coach.\n\n“Air” has stopped being a meaningful word in this tunnel. The smoke is pressing down from the ceiling, less than a meter off the floor; thirty meters away the firelight jumps and turns the whole bore orange.\n\nOn your {side}, a green door in the tunnel wall, its sign still lit. About {dist} meters away.\n\nThe other direction shows a faint grey glimmer — the portal might be a hundred meters off, or three hundred.\n\nAhead: the truck, still burning.",
+    c:["Feel your way along the left tunnel wall","Feel your way along the right tunnel wall","Turn around and go back the way you came","Run toward the firelight — light means an exit"]}
 }},
 
 cross:{t:"You move forward bent almost double. Smoke rolls overhead; the closer you get to the door the better you can see.\n\nIt is a double metal door, shut tight. Beside it a red lever, and above it a green sign reading: CROSS PASSAGE.\n\nThe door will not push open.",
@@ -279,6 +283,10 @@ d_frozen:{t:"You just stand there.\n\nYour mind races: which is more correct? Ha
 
 d_timeout:{t:"The clock hits 90 seconds and you are still inside the bore.\n\nFrom ignition to smoke filling the whole cross-section, this kind of space gives you about a minute and a half. That is not a game rule; it is how the physics works.\n\nYou did not fail at one step. You were a little slow at every step.\n\nAt second 91 there is nothing left to choose.",
   d:"90 seconds up. You were still inside.",
-  l:["In a tunnel fire the lethal variable is time, not distance. The same route walked 20 seconds slower can mean three times the carbon monoxide taken in.","That is why there is no 95 or 100 seconds here: real smoke does not grant five extra seconds because you were almost there.","Train the gap between judging and moving. Read the sign, drop low, walk. Do not stop to debate."]}
+  l:["In a tunnel fire the lethal variable is time, not distance. The same route walked 20 seconds slower can mean three times the carbon monoxide taken in.","That is why there is no 95 or 100 seconds here: real smoke does not grant five extra seconds because you were almost there.","Train the gap between judging and moving. Read the sign, drop low, walk. Do not stop to debate."]},
+
+d_jam:{t:"The door hisses its pressure away, swings out ten centimeters, and stops.\n\nSomething hit the front of this coach: the frame is bent, and the door is riding outside its own track.\n\nYou shoulder it, you kick it. The gap does not grow. It would take someone pushing from the other side, and nobody can stand on that side now.",
+  d:"The pressure went, but one person cannot shift it.",
+  l:["Releasing the air only solves the lock, not the frame. After an impact the door rides out of alignment, and one-sided force does nothing.","That is why real coach drills run breaking a window and opening the door in parallel — never bet your life on a single exit still working.","If the door will not move, go to glass. Do not keep testing the same door."]}
 }
 };

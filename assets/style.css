@@ -40,8 +40,8 @@ main{flex:1}
 #scene{white-space:pre-wrap;font-size:16.5px;letter-spacing:.01em;color:var(--text);min-height:40px}
 
 /* cards */
-#cards{margin:0 0 22px;display:flex;flex-direction:column;gap:8px;animation:fade .6s ease both}
-.card{display:flex;gap:10px;align-items:flex-start;font-size:13px;padding:9px 12px;
+#cards{margin:0 0 22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:8px;animation:fade .6s ease both}
+.card{display:flex;gap:8px;align-items:flex-start;font-size:13px;padding:9px 12px;
   border:1px solid var(--line);border-radius:8px;background:rgba(18,20,26,.7);color:#a8aeba}
 .card b{color:var(--ember-soft);font-weight:500;flex:none;letter-spacing:.06em}
 .event{margin:18px 0 0;padding:12px 14px;border-left:2px solid var(--warn);
