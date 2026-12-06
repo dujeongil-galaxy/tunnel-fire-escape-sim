@@ -155,6 +155,14 @@ function lsGet(k, dft){
 function lsSet(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 function achData(){ var o = lsGet(K_ACH, {}); return (o && typeof o === "object") ? o : {}; }
 function endData(){ var a = lsGet(K_END, []); return Array.isArray(a) ? a : []; }
+/* 结局编号用固定顺序，不随收集顺序变化 */
+var END_ORDER = ["safe","d_back","d_phone","d_wait_crowd","d_wait_driver","d_bag","d_pull",
+  "d_weak","d_center","d_hatch","d_fire","d_dark","d_breath","d_knock","d_smoke_generic","d_frozen"];
+function endIndex(id){
+  var i = END_ORDER.indexOf(id);
+  return i >= 0 ? i + 1 : END_ORDER.length + 1;
+}
+function endTotal(){ return END_ORDER.length; }
 
 /* ---------------- 随机车况 ---------------- */
 function rollRun(){
@@ -466,6 +474,7 @@ function renderEnd(g, id){
     html += '<div class="grade g-N">N</div>';
     html += '<div class="gdesc">' + gradeDesc("N") + "</div>";
     html += '<div class="tag">' + (P.nodes[id].d || UI.died) + "</div>";
+    html += '<div class="tag">' + fmt(UI.statLine, {t:S.t, s:Math.min(100, Math.round(S.smoke))}) + "</div>";
   }
   var l = P.nodes[id].l;
   if(l && l.length){
@@ -473,7 +482,8 @@ function renderEnd(g, id){
     l.forEach(function(x){ html += "<p>· " + x + "</p>"; });
   }
   html += '<div class="meta">' + fmt(UI.meta, {
-    d: P.diff[DIFF.key], seed: seed, a: endData().length, b: P.nodes ? 16 : 16
+    d: P.diff[DIFF.key].name, seed: seed,
+    a: endIndex(id), b: endTotal()
   }) + "</div>";
   box.innerHTML = html;
   choicesEl.innerHTML = "";
@@ -723,7 +733,7 @@ function paintIntro(){
 
 function paintCollect(){
   $("collect").textContent = fmt(UI.collectTpl, {
-    a: endData().length, b: 16,
+    a: endData().length, b: endTotal(),
     c: Object.keys(achData()).length, d: ACH.length
   });
 }
