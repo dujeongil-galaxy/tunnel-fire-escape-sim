@@ -27,6 +27,9 @@ var sceneEl, choicesEl, cardsEl;
 
 /* ---------------- 状态 ---------------- */
 var TIME_CAP = 90;                 // 硬上限：超过 90 秒就是没出去
+/* 动作耗时的统一换算系数：图里写的是"动作的原始代价"，这里折算成真正扣的秒数。
+   调它 = 整体松紧，90 秒硬线不动。 */
+var TIME_SCALE = 0.7;
 var S = { smoke:0, t:0, step:0 };
 var RUN = null, DIFF = null;
 var seed = (Math.random()*1e9) >>> 0;
@@ -228,7 +231,7 @@ var EVENTS = [
   },
   { /* 6 过道被行李堵死：只在车厢内 */
     ok:function(){ return RUN.region === "car"; },
-    apply:function(){ S.t += 11; }
+    apply:function(){ S.t += Math.round(11 * TIME_SCALE); }
   }
 ];
 function pickEvent(){
@@ -319,6 +322,12 @@ function paint(){
   $("clock").textContent = clockStr();
   $("clock").className = md < 35 ? "clock dead" : "clock";
   $("step").textContent = fmt(UI.stepTpl, {n:S.step});
+  var bd = $("budget");
+  if(bd){
+    var left = Math.max(0, TIME_CAP - S.t);
+    bd.textContent = fmt(UI.budgetTpl, {u:S.t, l:left});
+    bd.className = left <= 20 ? "budget low" : "budget";
+  }
 }
 
 /* ---------------- 关键词高亮 ----------------
@@ -600,7 +609,7 @@ function buildChoices(id){
       stopTimer(); stopTyping();
       lastCost = c.cost;
       if(c.do) c.do();
-      var nt = S.t + c.cost;
+      var nt = S.t + Math.round(c.cost * TIME_SCALE);
       if(nt > TIME_CAP){ S.t = TIME_CAP; paint(); return render("d_timeout"); }
       S.t = nt;
       if(c.smoke) S.smoke += c.smoke * RUN.smokeRate;

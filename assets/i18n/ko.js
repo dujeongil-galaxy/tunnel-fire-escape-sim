@@ -17,6 +17,7 @@ ui:{
   achUnlocked:"업 적 달 성",
   eventTag:"돌 발",
   hudSmoke:"연기", hudMind:"의식", hudClock:"시각", hudTimer:"사고",
+  budgetTpl:"경과 {u}초 · 남음 {l}초",
   stepTpl:"{n}단계",
   smokeFast:"매우 빠름", smokeSlow:"느림", smokeNormal:"보통",
   helperYes:"도와줄 사람이 최소 한 명 있음", helperNo:"모두 각자도생",

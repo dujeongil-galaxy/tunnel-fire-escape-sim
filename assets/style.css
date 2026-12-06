@@ -37,6 +37,8 @@ body{
 #timerWrap.mid > i{background:#e5b454;box-shadow:0 0 10px rgba(229,180,84,.6)}
 #timerWrap.warn > i{background:var(--bad);box-shadow:0 0 14px rgba(229,72,77,.95)}
 #timerLeft{min-width:36px;text-align:right;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+.budget{font-size:11.5px;color:var(--dim);font-variant-numeric:tabular-nums;margin-left:10px}
+.budget.low{color:#ff6b6b}
 
 main{flex:1}
 #scene{white-space:pre-wrap;font-size:16.5px;letter-spacing:.01em;color:var(--text);min-height:40px}

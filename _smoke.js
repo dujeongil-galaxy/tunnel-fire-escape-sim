@@ -256,9 +256,11 @@ async function run(lang, script, opts){
   }
 
   let alive = 0, dead = 0, badPath = null, sawEvent = 0, regions = new Set(), kwRuns = 0;
+  const times = [];
   for(let i = 0; i < 30; i++){
     const r = await run("zh-CN", smart);
     if(/class="kw"/.test(r.sceneHtml)) kwRuns++;
+    const mt = /用时 (\d+) 秒/.exec(r.verdict); if(mt) times.push(+mt[1]);
     const m = /<!-- TFE2 [^>]*path=([a-z0-9_:,\-]+) -->/.exec(decodeURIComponent(r.scoreFull));
     if(r.verdict.indexOf("verdict good") >= 0) alive++; else dead++;
     if(/,\s*e\d:/.test(m ? "," + m[1] : "")) sawEvent++;
@@ -294,11 +296,14 @@ async function run(lang, script, opts){
   for(let i = 0; i < 60; i++){
     const r = await run("zh-CN", smart);
     if(/class="kw"/.test(r.sceneHtml)) kwRuns++;
+    const mt = /用时 (\d+) 秒/.exec(r.verdict); if(mt) times.push(+mt[1]);
     if(r.verdict.indexOf("verdict good") >= 0){ sAlive++; continue; }
     const cause = (r.verdict.match(/评级是 N。([^。]{0,12})/) || [,"其它"])[1];
     causes[cause] = (causes[cause] || 0) + 1;
     if(/90 秒到了/.test(r.verdict)) sTimeout++;
   }
   console.log("【读牌 60 局】生还:", sAlive, " 超时:", sTimeout, " 死因:", Object.entries(causes).map(([k,v]) => k + "×" + v).join(" / "));
+  times.sort((a,b)=>a-b);
+  console.log("【用时分布】n=", times.length, " 最小:", times[0], " 中位:", times[Math.floor(times.length/2)], " 最大:", times[times.length-1]);
   console.log("【关键词红字】出现局数:", kwRuns + "/90", kwRuns ? "✅" : "❌ 无");
 })().catch(err => { console.error("RUNTIME ERROR:", err); process.exit(1); });

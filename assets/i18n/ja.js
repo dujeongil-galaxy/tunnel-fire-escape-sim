@@ -17,6 +17,7 @@ ui:{
   achUnlocked:"実 績 解 放",
   eventTag:"突 発",
   hudSmoke:"煙", hudMind:"意識", hudClock:"時刻", hudTimer:"思考",
+  budgetTpl:"経過 {u}秒 · 残り {l}秒",
   stepTpl:"ステップ {n}",
   smokeFast:"非常に速い", smokeSlow:"遅い", smokeNormal:"普通",
   helperYes:"助けてくれる人が少なくとも1人いる", helperNo:"全員が自分だけ",
