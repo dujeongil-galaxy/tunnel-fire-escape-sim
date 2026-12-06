@@ -72,6 +72,7 @@ Percentages are aggregated from GitHub issues by a workflow — **no server, no 
 - `.github/workflows/global-stats.yml` rebuilds `graph.json` from the engine, runs the rule self-test, then verifies every issue in `scripts/aggregate.js` and writes `stats.json`. An entry is thrown out if: the issue was **edited after creation** (GitHub timestamps, not a client claim), the body is not byte-exact, any step of `path` is not a real edge in `graph.json`, the time is not the sum of that path's costs, the time exceeds 90 s, or the grade does not match the recomputed one. Achievements are recomputed server-side from the route — the client's achievement list is never trusted.
 - The page reads `stats.json` from the same origin and renders `count / players`. Percentages are public; **what a star buys is being counted** — only authors in the repo's stargazers list are tallied, so there is no local "I starred" flag to fake.
 - Nothing is sent silently: no cookie, no IP, no analytics, and no network call at all until you press Submit.
+- **One account, one record.** Submit as many times as you like: the aggregator keeps only the better run (time first, then smoke). Every older submission is closed automatically with a note pointing at the winning issue, and stops counting toward the leaderboard; a submission that fails to beat your current best is closed too, so the old record stays. Nothing is typed by hand — the newer run simply replaces the older one.
 
 There is nothing to type and nothing to update by hand: re-run and submit a fresh run.
 
@@ -135,6 +136,7 @@ cd tunnel-fire-escape-sim
 - `.github/workflows/global-stats.yml` 会先从引擎重建 `graph.json`、跑一遍规则自测，再由 `scripts/aggregate.js` 逐条核验后生成 `stats.json`。以下任一情况整条作废：issue 创建后**被编辑过**（用 GitHub 时间戳，不是客户端自称）、正文与模板不是逐字相同、`path` 里有 `graph.json` 里不存在的边、用时 ≠ 该路径成本之和、用时超过 90 秒、评级与反算结果不符。成就也由服务端从路线重算，**不采信客户端传来的成就列表**。
 - 页面同源读取 `stats.json`，在成就墙上显示 `达成人数 / 玩家数`。百分比对所有人可见，**Star 决定的是「你能不能进榜」**：只有作者在本仓库 stargazers 名单里的提交才计入，本地没有任何「我已 Star」的假标记可绕。
 - 全程不偷传数据：不写 Cookie、不存 IP、不接统计服务，你不点提交，就没有任何网络请求。
+- **一个账号只算一条记录。** 想提交多少次都行：汇总时只保留更好的那一局（先比用时，再比烟气）。旧提交会被自动关闭并留言指向新的那条，不再计入排行榜；如果新提交没刷新纪录，它自己会被关闭，原来的最佳成绩保持不变。全程不需要手输任何东西。
 
 没有可以手输的地方，也不需要手动更新成绩：重新跑一局，提交新的一局。
 

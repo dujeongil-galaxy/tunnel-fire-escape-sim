@@ -28,16 +28,20 @@ const CAP = GRAPH.timeCap || 90;
 /* 严格载荷：整条正文必须就是这一个注释，前后不能有别的字符 */
 const PAYLOAD = /^<!-- TFE2 d=(easy|normal|hard) s=(\d{1,10}) t=(\d{1,3}) sm=(\d{1,3}) r=(N|R|SR|SSR) path=([a-z0-9_:,\-]+) -->$/;
 
-async function api(path) {
+async function api(path, opts) {
+  const o = opts || {};
   const r = await fetch("https://api.github.com" + path, {
+    method: o.method || "GET",
     headers: {
       Accept: "application/vnd.github+json",
       Authorization: "Bearer " + TOKEN,
-      "User-Agent": "tfe-stats-aggregator"
-    }
+      "User-Agent": "tfe-stats-aggregator",
+      ...(o.body ? { "Content-Type": "application/json" } : {})
+    },
+    ...(o.body ? { body: JSON.stringify(o.body) } : {})
   });
   if (!r.ok) throw new Error(path + " → HTTP " + r.status);
-  return r.json();
+  return o.method && o.method !== "GET" ? r.json().catch(() => ({})) : r.json();
 }
 
 /** 拉取所有 Star 过本仓库的公开账号（这是唯一的"是否 Star"证据来源） */
@@ -170,13 +174,14 @@ function verify(it) {
         continue;
       }
       accepted++;
-      const rec = players.get(login) || { ach: new Set(), best: null };
+      const rec = players.get(login) || { ach: new Set(), subs: [] };
       v.ach.forEach(id => rec.ach.add(id));
-      const score = [v.t, v.sm];
-      if (!rec.best || score[0] < rec.best[0] ||
-          (score[0] === rec.best[0] && score[1] < rec.best[1])) {
-        rec.best = [v.t, v.sm, v.grade];
-      }
+      rec.subs.push({
+        n: it.number,
+        t: v.t, sm: v.sm, grade: v.grade,
+        at: Date.parse(it.created_at || 0) || 0,
+        open: it.state !== "closed"
+      });
       players.set(login, rec);
     }
     if (batch.length < 100) break;
@@ -184,14 +189,43 @@ function verify(it) {
     if (page > 30) break;
   }
 
-  const ach = {};
+    /* 同一账号多次提交：只留最好的一条，其余按「被取代」处理——关闭 issue 并留言
+   * 判优顺序：用时短者优先，用时相同则烟气低者优先，再相同则更早提交的保留 */
+  players.forEach(rec => {
+    rec.subs.sort((a, b) => a.t - b.t || a.sm - b.sm || a.at - b.at);
+    rec.best = rec.subs[0] || null;
+    rec.old = rec.subs.slice(1);
+  });
+
+  /* 真正的「删除旧记录」：把被取代的提交关掉（保留证据，不再计入排行榜与玩家数） */
+  const WRITE = process.env.TFE_NO_WRITE ? false : true;
+  let superseded = 0;
+  async function retire(it, winner) {
+  if (!it.open) return;                       // 已经关过就不重复操作（也避免触发死循环）
+  if (!WRITE) return;
+  const body = winner
+    ? `已被同一账号的新提交 #${winner.n} 取代（${winner.t} 秒 / 烟气 ${winner.sm}%）。本条的旧成绩不再计入排行榜。`
+    : "";
+  try {
+    await api(`/repos/${REPO}/issues/${it.n}`, { method: "PATCH", body: { state: "closed" } });
+    if (body) await api(`/repos/${REPO}/issues/${it.n}/comments`, { method: "POST", body: { body } });
+    superseded++;
+  } catch (e) {
+    console.log(`! #${it.n} 关闭失败：${e.message}`);
+  }
+}
+  for (const [, rec] of players) {
+    for (const old of rec.old) await retire(old, rec.best);
+  }
+
+const ach = {};
   VALID.forEach(id => { ach[id] = 0; });
   players.forEach(rec => rec.ach.forEach(id => { ach[id] = (ach[id] || 0) + 1; }));
 
   // 排行榜：先按用时，再按烟气
   const board = [...players.entries()]
     .filter(([, r]) => r.best)
-    .map(([login, r]) => ({ u: login, t: r.best[0], sm: r.best[1], r: r.best[2] }))
+    .map(([login, r]) => ({ u: login, t: r.best.t, sm: r.best.sm, r: r.best.grade }))
     .sort((a, b) => a.t - b.t || a.sm - b.sm)
     .slice(0, 50);
 
@@ -200,6 +234,7 @@ function verify(it) {
     reports: accepted,
     rejected: rejected,
     scanned: scanned,
+    superseded: superseded,
     stars: stars.size,
     skippedNoStar: skippedNoStar,
     ach: ach,

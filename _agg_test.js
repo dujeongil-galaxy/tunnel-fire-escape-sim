@@ -33,10 +33,12 @@ const issues = [
   issue("Dave", payload(), { updated_at: "2026-12-06T00:10:00Z" }), // 编辑过 → 作废
   issue("Erin", "我自己跑的，成绩 60 秒！"),                        // 手写 → 作废
   issue("Mallory", payload()),                                    // 没 Star → 不计入
+  issue("Frank", payload(), { number: 100 }),                     // 同人第一次提交
+  issue("Frank", payload(), { number: 101 }),                     // 同人第二次提交 → 旧条被关闭
   { pull_request: {}, user: { login: "PR" }, body: payload() }    // PR → 忽略
 ];
 
-const stars = ["Alice", "Bob", "Carol", "Dave", "Erin"].map(login => ({ login }));
+const stars = ["Alice", "Bob", "Carol", "Dave", "Erin", "Frank"].map(login => ({ login }));
 
 globalThis.fetch = async (url) => {
   const u = new URL(url);
@@ -57,14 +59,16 @@ fs.copyFileSync(path.join(__dirname, "graph.json"), "graph.json");
   await new Promise(r => setTimeout(r, 300));
   const out = JSON.parse(fs.readFileSync(path.join(tmp, "stats.json"), "utf8"));
   const checks = [
-    ["只有 Alice 计入（1 位玩家）", out.players === 1],
+    ["Alice 与 Frank 计入（2 位玩家，Frank 的重复提交不另算）", out.players === 2],
     ["4 条作废（评级/假路线/用时/编辑）", out.rejected === 4],
-    ["手写正文根本没被当成提交（扫描 6 条，不含手写）", out.scanned === 6],
+    ["手写正文根本没被当成提交（扫描 8 条，不含手写）", out.scanned === 8],
     ["Mallory 未 Star 被单列", out.skippedNoStar === 1],
-    ["survive 只算 1（同人 a/A 去重）", out.ach.survive === 1],
-    ["valve_master 由服务端从轨迹推出", out.ach.valve_master === 1],
+    ["survive 只算 2（Alice + Frank，同人 a/A 去重）", out.ach.survive === 2],
+    ["valve_master 由服务端从轨迹推出", out.ach.valve_master === 2],
     ["best 记录出现在排行榜", Array.isArray(out.board) && out.board[0] && out.board[0].u === "alice"],
-    ["非法成就无法注入", out.ach.completionist === 0]
+    ["非法成就无法注入", out.ach.completionist === 0],
+    ["同人二次提交只上榜一条（Frank）", out.board.filter(b => b.u === "frank").length === 1],
+    ["被取代的旧提交被关闭", out.superseded >= 1]
   ];
   checks.forEach(([n, ok]) => console.log((ok ? "✅ " : "❌ ") + n));
   console.log(checks.every(c => c[1]) ? "全部通过" : "❌ 有失败项");
