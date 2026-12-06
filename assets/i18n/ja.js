@@ -16,7 +16,7 @@ ui:{
   achHidden:"達成条件は非公開。達成すると自動で公開されます。",
   achUnlocked:"実 績 解 放",
   eventTag:"突 発",
-  hudSmoke:"煙", hudMind:"意識", hudClock:"時刻",
+  hudSmoke:"煙", hudMind:"意識", hudClock:"時刻", hudTimer:"思考",
   stepTpl:"ステップ {n}",
   smokeFast:"非常に速い", smokeSlow:"遅い", smokeNormal:"普通",
   helperYes:"助けてくれる人が少なくとも1人いる", helperNo:"全員が自分だけ",

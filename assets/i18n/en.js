@@ -16,7 +16,7 @@ ui:{
   achHidden:"Condition unknown. It reveals itself once earned.",
   achUnlocked:"ACHIEVEMENT UNLOCKED",
   eventTag:"SUDDEN",
-  hudSmoke:"SMOKE", hudMind:"MIND", hudClock:"TIME",
+  hudSmoke:"SMOKE", hudMind:"MIND", hudClock:"TIME", hudTimer:"THINK",
   stepTpl:"Step {n}",
   smokeFast:"very fast", smokeSlow:"slow", smokeNormal:"normal",
   helperYes:"at least one person who can help", helperNo:"everyone for themselves",

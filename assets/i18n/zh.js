@@ -16,7 +16,7 @@ ui:{
   achHidden:"达成条件未知。达成后自动揭示。",
   achUnlocked:"成 就 解 锁",
   eventTag:"突 发",
-  hudSmoke:"烟气", hudMind:"意识", hudClock:"时刻",
+  hudSmoke:"烟气", hudMind:"意识", hudClock:"时刻", hudTimer:"思考",
   stepTpl:"第 {n} 步",
   smokeFast:"很快", smokeSlow:"偏慢", smokeNormal:"正常",
   helperYes:"有至少一个能帮你的人", helperNo:"全部各自顾自己",

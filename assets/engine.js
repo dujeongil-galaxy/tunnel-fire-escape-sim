@@ -324,10 +324,14 @@ function paint(){
 /* ---------------- 关键词高亮 ----------------
    正文里的关键物：安全锤、应急阀、钢化玻璃、横通道……红字加粗，扫一眼就能分出这是什么窗、手边有什么。 */
 var KW = {
-  zh:["可开启逃生窗","钢化玻璃","固定玻璃","安全锤","应急阀","应急出口","横通道","天窗","灭火器","头枕","旋钮","车门","绿门","90 秒"],
-  en:["safety hammer","emergency valve","tempered glass","fixed glass","escape window","cross-passage","roof hatch","extinguisher","headrest","green door","90 seconds","knob"],
-  ko:["비상 밸브","강화유리","고정 유리","안전망치","비상창","횡단 통로","천장 해치","소화기","머리받침","초록 문","손잡이","90초"],
-  ja:["安全ハンマー","非常バルブ","強化ガラス","固定ガラス","非常窓","横通道","天井ハッチ","消火器","ヘッドレスト","緑のドア","ノブ","90秒"]
+  zh:["可开启逃生窗","钢化玻璃","固定玻璃","安全锤","应急阀","应急出口","横通道","天窗","灭火器","头枕","旋钮","车门","绿门","90 秒",
+      "正中间","中央","身体撞","贴地","弯腰","站起来","往上爬","硬顶"],
+  en:["safety hammer","emergency valve","tempered glass","fixed glass","escape window","cross-passage","roof hatch","extinguisher","headrest","green door","90 seconds","knob",
+      "dead centre","the centre","body-slam","stay low","stand up","climb up","force it"],
+  ko:["비상 밸브","강화유리","고정 유리","안전망치","비상창","횡단 통로","천장 해치","소화기","머리받침","초록 문","손잡이","90초",
+      "정중앙","가운데","몸으로","낮게","일어서","기어올라","억지로"],
+  ja:["安全ハンマー","非常バルブ","強化ガラス","固定ガラス","非常窓","横通道","天井ハッチ","消火器","ヘッドレスト","緑のドア","ノブ","90秒",
+      "中央","体当たり","低く","立ち上が","よじ登","無理に"]
 };
 function escHtml(s){
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -371,11 +375,13 @@ function skipTyping(){
 
 /* ---------------- 计时 ---------------- */
 var timerId = null, remain = 0, curWait = 0;
+function setLeft(txt){ var el = $("timerLeft"); if(el) el.textContent = txt; }
 function stopTimer(){
   if(timerId){ clearInterval(timerId); timerId = null; }
   var w = $("timerWrap");
   w.classList.remove("on","mid","warn");
   w.firstChild.style.width = "0%";
+  setLeft("—");
 }
 /* 常显态：本步还没开始倒计时，先亮一条满格的绿条，让玩家知道"这一步的计时就在这儿" */
 function idleTimer(){
@@ -384,16 +390,19 @@ function idleTimer(){
   if(timerId){ clearInterval(timerId); timerId = null; }
   w.classList.add("on"); w.classList.remove("mid"); w.classList.remove("warn");
   w.firstChild.style.width = "100%";
+  setLeft("—");
 }
 function startTimer(sec, onEnd){
   stopTimer(); if(!sec) return;
   var w = $("timerWrap"), bar = w.firstChild;
   curWait = sec; remain = sec;
   w.classList.add("on"); bar.style.width = "100%";
+  setLeft(Math.ceil(sec) + "s");
   timerId = setInterval(function(){
     remain -= 0.1;
     var p = Math.max(0, remain/curWait) * 100;
     bar.style.width = p + "%";
+    setLeft(Math.max(0, Math.ceil(remain)) + "s");
     /* 三档颜色：充足=绿，过半=黄，见底=红（红档同时标记"慌张"，会影响结局判定用语） */
     if(p < 33){
       w.classList.add("warn"); w.classList.remove("mid");
