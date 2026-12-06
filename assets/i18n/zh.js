@@ -18,6 +18,8 @@ ui:{
   eventTag:"突 发",
   hudSmoke:"烟气", hudMind:"意识", hudClock:"时刻", hudTimer:"思考",
   budgetTpl:"已用 {u}s · 还剩 {l}s",
+  hesitate:"你还在犹豫——时间在流走，烟也在涨。再愣一次，腿就真的迈不动了。",
+  ledgerTpl:"时间账本：{list} = {t} 秒",
   stepTpl:"第 {n} 步",
   smokeFast:"很快", smokeSlow:"偏慢", smokeNormal:"正常",
   helperYes:"有至少一个能帮你的人", helperNo:"全部各自顾自己",

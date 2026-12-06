@@ -39,10 +39,13 @@ body{
 #timerLeft{min-width:36px;text-align:right;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
 .budget{font-size:11.5px;color:var(--dim);font-variant-numeric:tabular-nums;margin-left:10px}
 .budget.low{color:#ff6b6b}
+.nudge{margin:16px 0 0;padding:9px 12px;border-left:3px solid var(--warn);background:rgba(224,163,62,.08);color:var(--warn);font-size:14px;border-radius:0 6px 6px 0}
+.ledger{opacity:.7;font-size:12px;font-variant-numeric:tabular-nums}
 
 main{flex:1}
 #scene{white-space:pre-wrap;font-size:16.5px;letter-spacing:.01em;color:var(--text);min-height:40px}
-#scene .kw{color:#ff4d4f;font-weight:700;letter-spacing:.02em}
+#scene .kw{color:#ff5b5e;font-weight:700;letter-spacing:.02em}
+#scene .kw2{color:#f0b64b;font-weight:700;letter-spacing:.02em}
 
 /* cards */
 #cards{margin:0 0 22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:8px;animation:fade .6s ease both}

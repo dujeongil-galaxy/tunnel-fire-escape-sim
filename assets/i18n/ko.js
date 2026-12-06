@@ -18,6 +18,8 @@ ui:{
   eventTag:"돌 발",
   hudSmoke:"연기", hudMind:"의식", hudClock:"시각", hudTimer:"사고",
   budgetTpl:"경과 {u}초 · 남음 {l}초",
+  hesitate:"아직 망설이고 있다. 시간은 흐르고 연기는 차오른다. 한 번 더 굳어 버리면 다리가 움직이지 않는다.",
+  ledgerTpl:"시간 장부: {list} = {t}초",
   stepTpl:"{n}단계",
   smokeFast:"매우 빠름", smokeSlow:"느림", smokeNormal:"보통",
   helperYes:"도와줄 사람이 최소 한 명 있음", helperNo:"모두 각자도생",

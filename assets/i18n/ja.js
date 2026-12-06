@@ -18,6 +18,8 @@ ui:{
   eventTag:"突 発",
   hudSmoke:"煙", hudMind:"意識", hudClock:"時刻", hudTimer:"思考",
   budgetTpl:"経過 {u}秒 · 残り {l}秒",
+  hesitate:"まだ迷っている。時間は流れ、煙は上がってくる。もう一度固まれば、脚は動かない。",
+  ledgerTpl:"時間の内訳：{list} = {t}秒",
   stepTpl:"ステップ {n}",
   smokeFast:"非常に速い", smokeSlow:"遅い", smokeNormal:"普通",
   helperYes:"助けてくれる人が少なくとも1人いる", helperNo:"全員が自分だけ",

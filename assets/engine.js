@@ -30,7 +30,7 @@ var TIME_CAP = 90;                 // 硬上限：超过 90 秒就是没出去
 /* 动作耗时的统一换算系数：图里写的是"动作的原始代价"，这里折算成真正扣的秒数。
    调它 = 整体松紧，90 秒硬线不动。 */
 var TIME_SCALE = 0.7;
-var S = { smoke:0, t:0, step:0 };
+var S = { smoke:0, t:0, step:0, log:[] };
 var RUN = null, DIFF = null;
 var seed = (Math.random()*1e9) >>> 0;
 function mulberry32(a){
@@ -134,9 +134,9 @@ G.out_window.redirect = function(){ return tooled() ? null : "d_weak"; };
 
 /* ---------------- 难度 ---------------- */
 var DIFFS = {
-  easy:{key:"easy", mult:1.45, buffer:3000, type:14, event:0.18},
-  normal:{key:"normal", mult:1.0, buffer:1500, type:12, event:0.30},
-  hard:{key:"hard", mult:0.72, buffer:0, type:0, event:0.42}
+  easy:{key:"easy", mult:1.45, buffer:3000, type:14, event:0.18, grace:22},
+  normal:{key:"normal", mult:1.0, buffer:1500, type:12, event:0.30, grace:16},
+  hard:{key:"hard", mult:0.72, buffer:0, type:0, event:0.42, grace:11}
 };
 
 /* ---------------- 成就定义 ---------------- */
@@ -331,30 +331,44 @@ function paint(){
 }
 
 /* ---------------- 关键词高亮 ----------------
-   正文里的关键物：安全锤、应急阀、钢化玻璃、横通道……红字加粗，扫一眼就能分出这是什么窗、手边有什么。 */
+   两级，只两色，不再绿红混着来：
+   · KW  红色 = 会要命的东西/动作（钢化玻璃、砸正中、身体撞、天窗……）
+   · KW2 琥珀 = 位置与生机（左侧、右侧、绿门、横通道……）
+   绿色只留给时间条，正文里不出现第三种颜色。 */
 var KW = {
-  zh:["可开启逃生窗","钢化玻璃","固定玻璃","安全锤","应急阀","应急出口","横通道","天窗","灭火器","头枕","旋钮","车门","绿门","90 秒",
+  zh:["可开启逃生窗","钢化玻璃","固定玻璃","安全锤","应急阀","应急出口","横通道","天窗","灭火器","头枕","旋钮","车门","90 秒",
       "正中间","中央","身体撞","贴地","弯腰","站起来","往上爬","硬顶"],
-  en:["safety hammer","emergency valve","tempered glass","fixed glass","escape window","cross-passage","roof hatch","extinguisher","headrest","green door","90 seconds","knob",
+  en:["safety hammer","emergency valve","tempered glass","fixed glass","escape window","cross-passage","roof hatch","extinguisher","headrest","90 seconds","knob",
       "dead centre","the centre","body-slam","stay low","stand up","climb up","force it"],
-  ko:["비상 밸브","강화유리","고정 유리","안전망치","비상창","횡단 통로","천장 해치","소화기","머리받침","초록 문","손잡이","90초",
+  ko:["비상 밸브","강화유리","고정 유리","안전망치","비상창","횡단 통로","천장 해치","소화기","머리받침","손잡이","90초",
       "정중앙","가운데","몸으로","낮게","일어서","기어올라","억지로"],
-  ja:["安全ハンマー","非常バルブ","強化ガラス","固定ガラス","非常窓","横通道","天井ハッチ","消火器","ヘッドレスト","緑のドア","ノブ","90秒",
+  ja:["安全ハンマー","非常バルブ","強化ガラス","固定ガラス","非常窓","横通道","天井ハッチ","消火器","ヘッドレスト","ノブ","90秒",
       "中央","体当たり","低く","立ち上が","よじ登","無理に"]
+};
+var KW2 = {
+  zh:["绿色的门","绿门","左侧","右侧","左边","右边","身后","前方"],
+  en:["green door","left side","right side","behind you","ahead","exit"],
+  ko:["초록 문","왼쪽","오른쪽","뒤쪽","앞쪽","출구"],
+  ja:["緑のドア","左側","右側","左の","右の","後ろ","前方","出口"]
 };
 function escHtml(s){
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 function hl(s){
   var out = escHtml(s);
-  var list = (KW[LANG] || []).slice().sort(function(a, b){ return b.length - a.length; });
-  list.forEach(function(k){
-    var t = escHtml(k);
-    out = out.split(t).join('\u0001' + t + '\u0002');
+  var list = [];
+  (KW[LANG] || []).forEach(function(k){ list.push([k, "kw"]); });
+  (KW2[LANG] || []).forEach(function(k){ list.push([k, "kw2"]); });
+  /* 长的先换，避免"绿门"吃掉"绿色的门" */
+  list.sort(function(a, b){ return b[0].length - a[0].length; });
+  list.forEach(function(it){
+    var t = escHtml(it[0]);
+    out = out.split(t).join('\u0001' + it[1] + '\u0003' + t + '\u0002');
   });
-  /* 用占位符包一层，最后统一换成 span，避免嵌套或二次匹配 */
+  /* 用占位符包一层，最后统一换成标签，避免嵌套或二次匹配 */
   return out
-    .replace(/\u0001/g, '<b class="kw">')
+    .replace(/\u0001/g, '<b class="')
+    .replace(/\u0003/g, '">')
     .replace(/\u0002/g, "</b>");
 }
 
@@ -503,7 +517,7 @@ function markFlags(id){
 }
 
 /* ---------------- 渲染 ---------------- */
-var locked = true, newlyThisRun = [], lastCost = 0;
+var locked = true, newlyThisRun = [], lastCost = 0, hesitate = 0;
 function render(id){
   var g = G[id];
   if(!g) return;
@@ -515,6 +529,7 @@ function render(id){
   }
 
   locked = false;
+  hesitate = 0;
   S.step++;
   vk = g.v ? g.v() : null;
 
@@ -572,17 +587,37 @@ function render(id){
     buildChoices(id);
     var left = TIME_CAP - S.t;
     if(left <= 0){ locked = true; stopTyping(); return render("d_timeout"); }
-    var wait = Math.max(3, (g.w || 20) * DIFF.mult);
-    wait = Math.min(wait, left);
+    /* 思考时间 = 每分钟字数友好的下限 + 节点自带的宽限，按难度缩放；
+       第一次超时不判死，只罚时间，第二次才算"愣住"。 */
+    var wait = Math.round((DIFF.grace || 12) + (g.w || 20) * DIFF.mult);
+    wait = Math.max(15, Math.min(wait, 60, left));
     setTimeout(function(){
       if(locked) return;
-      startTimer(wait, function(){
-        if(locked) return;
-        locked = true;
-        sceneEl.textContent += "\n\n" + P.ui.frozen;
-        setTimeout(function(){ render("d_frozen"); }, 700);
-      });
+      armThink(wait);
     }, DIFF.buffer);
+  });
+}
+function armThink(wait){
+  startTimer(wait, function(){
+    if(locked) return;
+    hesitate++;
+    if(hesitate < 2){
+      /* 第一次犹豫：扣时间、涨烟，但不判死 */
+      S.t = Math.min(TIME_CAP, S.t + Math.round(4 * TIME_SCALE) + 1);
+      S.smoke += 5 * RUN.smokeRate;
+      paint();
+      sceneEl.innerHTML = hl(fullText) + '<p class="nudge">' + (P.ui.hesitate || "") + "</p>";
+      if(S.t >= TIME_CAP){
+        locked = true;
+        setTimeout(function(){ render("d_timeout"); }, 600);
+        return;
+      }
+      armThink(Math.max(12, Math.round(wait * 0.75)));
+      return;
+    }
+    locked = true;
+    sceneEl.textContent += "\n\n" + P.ui.frozen;
+    setTimeout(function(){ render("d_frozen"); }, 700);
   });
 }
 var i18n_cards = true;
@@ -612,6 +647,7 @@ function buildChoices(id){
       var nt = S.t + Math.round(c.cost * TIME_SCALE);
       if(nt > TIME_CAP){ S.t = TIME_CAP; paint(); return render("d_timeout"); }
       S.t = nt;
+      S.log.push(Math.round(c.cost * TIME_SCALE));
       if(c.smoke) S.smoke += c.smoke * RUN.smokeRate;
       paint();
       render(c.n);
@@ -657,6 +693,9 @@ function renderEnd(g, id){
     html += '<div class="gdesc">' + gradeDesc("N") + "</div>";
     html += '<div class="tag">' + (P.nodes[id].d || UI.died) + "</div>";
     html += '<div class="tag">' + fmt(UI.statLine, {t:S.t, s:Math.min(100, Math.round(S.smoke))}) + "</div>";
+  }
+  if(S.log && S.log.length){
+    html += '<div class="tag ledger">' + fmt(UI.ledgerTpl, {list:S.log.join(" + "), t:S.t}) + "</div>";
   }
   var l = P.nodes[id].l;
   if(l && l.length){
@@ -957,7 +996,7 @@ function start(){
   stopTimer(); stopTyping();
   seed = (Math.random()*1e9) >>> 0;
   R = mulberry32(seed);
-  S = {smoke:0, t:0, step:0};
+  S = {smoke:0, t:0, step:0, log:[]};
   lastCost = 0;
   newlyThisRun = [];
   rollRun();

@@ -18,6 +18,8 @@ ui:{
   eventTag:"SUDDEN",
   hudSmoke:"SMOKE", hudMind:"MIND", hudClock:"TIME", hudTimer:"THINK",
   budgetTpl:"used {u}s · {l}s left",
+  hesitate:"You are still hesitating — time is draining and the smoke is rising. Freeze once more and your legs will not move.",
+  ledgerTpl:"Time ledger: {list} = {t}s",
   stepTpl:"Step {n}",
   smokeFast:"very fast", smokeSlow:"slow", smokeNormal:"normal",
   helperYes:"at least one person who can help", helperNo:"everyone for themselves",
