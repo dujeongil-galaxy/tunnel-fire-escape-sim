@@ -23,9 +23,22 @@ async function api(path) {
   return r.json();
 }
 
+/** 拉取所有 Star 过本仓库的公开账号（这是唯一的"是否 Star"证据来源） */
+async function stargazers() {
+  const set = new Set();
+  for (let page = 1; page <= 40; page++) {
+    const batch = await api(`/repos/${REPO}/stargazers?per_page=100&page=${page}`);
+    if (!batch.length) break;
+    batch.forEach(u => u && u.login && set.add(u.login.toLowerCase()));
+    if (batch.length < 100) break;
+  }
+  return set;
+}
+
 (async () => {
+  const stars = await stargazers();
   const players = new Map(); // login -> Set(achId)
-  let page = 1, scanned = 0;
+  let page = 1, scanned = 0, skipped = 0;
 
   for (;;) {
     const batch = await api(`/repos/${REPO}/issues?state=all&per_page=100&page=${page}`);
@@ -37,6 +50,7 @@ async function api(path) {
       scanned++;
       const login = (it.user && it.user.login || "").toLowerCase();
       if (!login) continue;
+      if (!stars.has(login)) { skipped++; continue; }   // 没 Star → 不计入
       const set = players.get(login) || new Set();
       m[1].split(",").map(s => s.trim()).filter(s => VALID.has(s)).forEach(s => set.add(s));
       players.set(login, set);
@@ -53,9 +67,11 @@ async function api(path) {
   const out = {
     players: players.size,
     reports: scanned,
+    stars: stars.size,
+    skippedNoStar: skipped,
     ach: ach,
     updated: new Date().toISOString().slice(0, 10)
   };
   fs.writeFileSync("stats.json", JSON.stringify(out, null, 2) + "\n");
-  console.log(`汇总完成：${scanned} 条提交 / ${players.size} 位玩家`);
+  console.log(`汇总完成：${scanned} 条提交 / ${stars.size} 个 Star / 计入 ${players.size} 位玩家 / 未 Star 忽略 ${skipped} 条`);
 })();

@@ -67,7 +67,7 @@ Percentages are aggregated from GitHub issues by a workflow — **no server, no 
 
 - Finish a run → click **SUBMIT TO GLOBAL BOARD** → a pre-filled issue opens → hit Submit. That is the whole flow.
 - `.github/workflows/global-stats.yml` scans every issue containing `<!-- TFE:ach=... -->`, merges achievements **per issue author** (one player per account, union across runs), and writes `stats.json`.
-- The page reads `stats.json` from the same origin and renders `count / players` on the wall. Starring the repo is required to see percentages (`starGate` in `assets/config.js`).
+- The page reads `stats.json` from the same origin and renders `count / players`. Percentages are public; **what a star buys is being counted** — `scripts/aggregate.js` only counts submissions whose author appears in the repo's stargazers list, so there is no local "I starred" flag to fake.
 - Nothing is sent silently: no cookie, no IP, no analytics, and no network call at all until you press Submit.
 
 Editing your own issue updates your row; opening a second one does not create a duplicate player.
@@ -127,7 +127,7 @@ cd tunnel-fire-escape-sim
 
 - 一局结束后点「提交成绩到全球榜」→ 打开一条预填好的 issue → 点 Submit，就完成了。
 - `.github/workflows/global-stats.yml` 扫描所有含 `<!-- TFE:ach=... -->` 的 issue，按 **issue 作者** 去重合并（一个账号算一位玩家，多局取并集），生成 `stats.json`。
-- 页面同源读取 `stats.json`，在成就墙上显示 `达成人数 / 玩家数`；未 Star 时只显示文字门槛，不显示百分比（`assets/config.js` 里的 `starGate`）。
+- 页面同源读取 `stats.json`，在成就墙上显示 `达成人数 / 玩家数`。百分比对所有人可见，**Star 决定的是「你能不能进榜」**：`scripts/aggregate.js` 只统计作者出现在本仓库 stargazers 名单里的 issue，本地没有任何「我已 Star」的假标记可绕。
 - 全程不偷传数据：不写 Cookie、不存 IP、不接统计服务，你不点提交，就没有任何网络请求。
 
 重复提交请编辑自己那条 issue，不会重复计入玩家数。
@@ -181,7 +181,7 @@ cd tunnel-fire-escape-sim
 
 - 한 판을 마친 뒤 「세계 순위에 기록 제출」을 누르면 미리 채워진 issue가 열리고, Submit만 누르면 끝입니다.
 - `.github/workflows/global-stats.yml`이 `<!-- TFE:ach=... -->`가 들어 있는 모든 issue를 읽어 **issue 작성자별로 중복 제거**(계정당 1명, 여러 판은 합집합)하고 `stats.json`을 만듭니다.
-- 페이지는 같은 출처의 `stats.json`을 읽어 업적 벽에 `달성 인원 / 플레이어 수`를 표시합니다. Star하지 않으면 퍼센트는 보이지 않습니다(`assets/config.js`의 `starGate`).
+- 페이지는 같은 출처의 `stats.json`을 읽어 업적 벽에 `달성 인원 / 플레이어 수`를 표시합니다. 비율은 누구나 볼 수 있고, **Star가 결정하는 것은 "집계 대상인지"** 입니다. `scripts/aggregate.js`는 작성자가 이 저장소의 stargazers 목록에 있는 issue만 집계하므로, 로컬에서 "Star했다"고 위조할 여지가 없습니다.
 - 몰래 보내는 데이터는 없습니다. 쿠키도, IP도, 분석 도구도 없으며 Submit을 누르기 전에는 네트워크 요청 자체가 없습니다.
 
 기록을 갱신하려면 자신의 issue를 수정하세요. 새로 만들면 같은 계정이 중복 집계되지 않습니다.
@@ -235,7 +235,7 @@ cd tunnel-fire-escape-sim
 
 - 1プレイ終了後に「世界ランキングに記録を提出」を押すと、入力済みの issue が開きます。Submit を押せば完了です。
 - `.github/workflows/global-stats.yml` が `<!-- TFE:ach=... -->` を含むすべての issue を読み、**issue 作成者ごとに重複排除**（1アカウント＝1プレイヤー、複数プレイは和集合）して `stats.json` を書き出します。
-- ページは同一オリジンの `stats.json` を読み、実績ウォールに `達成人数 / プレイヤー数` を表示します。Star していない場合は割合を出しません（`assets/config.js` の `starGate`）。
+- ページは同一オリジンの `stats.json` を読み、実績ウォールに `達成人数 / プレイヤー数` を表示します。割合は誰でも見られます。**Star が決めるのは「集計される側かどうか」** です。`scripts/aggregate.js` は作成者がこのリポジトリの stargazers 一覧にいる issue だけを集計するため、ローカルで「Starした」と偽装する余地はありません。
 - 無断送信はありません。Cookie も IP も解析ツールも使わず、Submit を押すまでネットワーク通信は一切発生しません。
 
 記録の更新は自分の issue を編集してください。新規作成しても同じアカウントは重複計上されません。

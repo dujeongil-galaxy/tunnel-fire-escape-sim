@@ -165,18 +165,14 @@ async function run(lang, script, opts){
   console.log("【日语环境】");
   console.log("  结算:", e.verdict.slice(0, 60));
 
-  // 全球统计：有数据 + 已 Star → 应显示百分比与提交按钮
+  // 全球统计：有数据（新手打一局就应看到别人的百分比）
   const fakeStats = { players: 40, ach: { survive: 12, first_step: 40, die_smoke: 26, fast60: 3 } };
-  const g = await run("zh-CN", [1, 0, 1, 0, 0, 0, 0], { stats: fakeStats, star: true });
-  console.log("【全球统计·已 Star】");
+  const g = await run("zh-CN", [1, 0, 1, 0, 0, 0, 0], { stats: fakeStats });
+  console.log("【全球统计】");
   console.log("  提交按钮:", g.scoreBtn);
   console.log("  提交链接:", g.scoreUrl);
   console.log("  百分比条数:", g.pctCount, "样例:", g.pctSample);
   console.log("  面板脚注:", g.tip);
-
-  // 未 Star：不应出现百分比
-  const h = await run("zh-CN", [1, 0, 1, 0, 0, 0, 0], { stats: fakeStats, star: false });
-  console.log("【全球统计·未 Star】");
-  console.log("  百分比条数:", h.pctCount, "（应为 0）");
-  console.log("  面板脚注:", h.tip);
+  console.log("  Star 提示:", g.star);
+  console.log("  本地是否被写入伪造星标:", g.keys.indexOf("tfe_star_v1") >= 0 ? "是 ❌" : "否 ✅");
 })().catch(err => { console.error("RUNTIME ERROR:", err); process.exit(1); });

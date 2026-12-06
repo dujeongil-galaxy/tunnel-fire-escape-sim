@@ -515,14 +515,13 @@ function evaluateEnd(g, id){
 
 function renderAch(){
   var d = achData();
-  var locked = CONFIG.starGate && !starred();
   var got = 0;
   ACH.forEach(function(a){ if(d[a.id]) got++; });
   $("achCount").textContent = got + " / " + ACH.length;
   $("achBar").style.width = (got / ACH.length * 100) + "%";
   if($("achTip")){
-    $("achTip").textContent = UI.achTip + (locked ? "　·　" + UI.pctLocked
-      : (GLOBAL && GLOBAL.players ? "　·　" + fmt(UI.pctPlayers, {n:GLOBAL.players}) : ""));
+    $("achTip").textContent = UI.achTip + (GLOBAL && GLOBAL.players
+      ? "　·　" + fmt(UI.pctPlayers, {n:GLOBAL.players}) : "");
   }
 
   var order = ACH.slice().sort(function(a,b){
@@ -537,7 +536,7 @@ function renderAch(){
     var nm = hid ? "???" : a.name;
     var ds = hid ? UI.achHidden : a.desc;
     var pct = "";
-    if(!locked && GLOBAL && GLOBAL.players > 0 && GLOBAL.ach && GLOBAL.ach[a.id] !== undefined){
+    if(GLOBAL && GLOBAL.players > 0 && GLOBAL.ach && GLOBAL.ach[a.id] !== undefined){
       pct = '<span class="pct">' + (GLOBAL.ach[a.id] / GLOBAL.players * 100).toFixed(1) + "%</span>";
     }
     var when = "";
@@ -584,14 +583,12 @@ function loadStars(){
     .then(function(d){ if(d && d.stargazers_count !== undefined){ STARS = d.stargazers_count; paintStarNote(); } })
     .catch(function(){});
 }
-function starred(){ return !!lsGet(K_STAR, 0); }
 function paintStarNote(){
   var el = $("starNote");
   if(!el) return;
   var bits = [];
   if(STARS !== null) bits.push(fmt(UI.starCount, {n:STARS}));
-  if(starred()) bits.push(UI.starDone);
-  else if(CONFIG.starGate) bits.push(UI.starGate);
+  bits.push(UI.starGate);
   el.textContent = bits.join("　·　");
 }
 
@@ -695,9 +692,7 @@ document.addEventListener("DOMContentLoaded", function(){
 
   var sb = $("starBtn");
   sb.href = "https://github.com/" + CONFIG.repo;
-  sb.addEventListener("click", function(){
-    if(!starred()){ lsSet(K_STAR, Date.now()); paintStarNote(); setTimeout(loadStars, 800); }
-  });
+  sb.addEventListener("click", function(){ setTimeout(loadStars, 1200); });
 
   paintIntro();
   renderAch();
