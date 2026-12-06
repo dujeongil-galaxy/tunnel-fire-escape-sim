@@ -813,6 +813,7 @@ function paintIntro(){
   $("subtitle").textContent = UI.subtitle;
   $("intro1").textContent = UI.intro1;
   $("introRule").textContent = UI.introRule;
+  if($("timeHow")) $("timeHow").textContent = UI.timeHow || "";
   $("achTitle").textContent = UI.achWall;
   $("achTip").textContent = UI.achTip;
   $("foot").innerHTML = UI.foot;

@@ -125,6 +125,7 @@ button.opt .idx{color:var(--dim);font-size:12px;margin-right:8px;font-variant-nu
 #intro .sub{color:var(--dim);font-size:13px;letter-spacing:.16em;margin-bottom:24px}
 #intro p{color:#a9aeb9;font-size:15px;margin:0 0 13px}
 #intro .rule{border-left:2px solid #2a2f3a;padding-left:14px;color:#8a909c;font-size:14px}
+#intro .timehow{border-left-color:#3a3226;color:#8f8a7c;font-size:13px;line-height:1.7;margin-top:10px}
 .diffs{display:flex;flex-direction:column;gap:9px;margin:22px 0 4px}
 .diff{all:unset;cursor:pointer;display:block;padding:13px 15px;border:1px solid var(--line);border-radius:10px;
   background:var(--panel);transition:.18s}

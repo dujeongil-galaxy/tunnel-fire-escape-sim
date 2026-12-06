@@ -10,6 +10,7 @@ ui:{
   begin:"PICK A DIFFICULTY",
   beginWith:"Start on “{d}”",
   collectTpl:"Endings {a} / {b}　·　Achievements {c} / {d}",
+  timeHow:"How the clock works: every choice stands for one real action, and the run total is simply the sum of what those actions would cost in real life — walking, breaking a window, crossing a passage each carry their own price. Reading speed and clicking speed add nothing. Each step gives you a limited window to decide, and standing still is scored as freezing. 90 seconds is a hard cap, identical on every difficulty.",
   achWall:"ACHIEVEMENTS",
   achTip:"Hidden achievements show as question marks until earned. Percentages come from player submissions; only accounts that starred this repo are counted, verified by GitHub itself — not by a local flag.",
   achHidden:"Condition unknown. It reveals itself once earned.",
