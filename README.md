@@ -30,6 +30,8 @@ It is **not** a reconstruction of any real accident and does not depict real vic
 
 ## Why it plays like this
 
+**Maintenance rule — the news popup**: every change (new content, a fix, or assets-only) must update the popup in all four languages — bump `news.kicker` to the next version and prepend this change to `news.items`. Never leave an old version number hanging (e.g. showing v32 forever); bump the `?v=` asset version in `index.html` too. `scripts/verify-news.cjs` checks this rule.
+
 The timer does not measure how fast you read. It starts after the text finishes rendering (plus a buffer), because the skill being tested is *decision*, not literacy.
 
 Death screens always show a debrief: what the mistake was, and the physiology or equipment reason behind it. You are supposed to lose a dozen times and learn why.
@@ -117,6 +119,8 @@ MIT License.
 
 ## 为什么这样设计
 
+**维护规则 · 更新弹窗**：任何改动（新内容、修复、纯资源）都必须同步更新四语更新弹窗——把 `news.kicker` 版本号往前递增，并把本次变更写进 `news.items` 第一条。禁止长期挂着旧版本号（例如一直显示 v32）；`index.html` 的资源版本号 `?v=` 也要同步递增。`scripts/verify-news.cjs` 会校验这条规则。
+
 计时器不测你的阅读速度。它在文字呈现完之后才开始（还留了缓冲），因为这里要考的是**判断**，不是识字。
 
 决策窗超时只涨烟、缩短下一次窗口；第二次才判「愣住」。突发和犹豫都不会偷偷改掉 90 秒额度，结算账本与提交轨迹逐项相符。
@@ -178,6 +182,8 @@ MIT 协议。
 
 ## 왜 이렇게 설계했나
 
+**유지 규칙 — 업데이트 팝업**: 모든 변경(새 기능, 수정, 리소스 추가 포함)은 네 언어의 업데이트 팝업을 함께 갱신해야 합니다. `news.kicker` 버전을 다음으로 올리고 이번 변경을 `news.items` 맨 앞에 넣으세요. 오래된 버전 번호를 계속 표시하지 마세요(예: v32에 그대로 두기). `index.html`의 리소스 버전 `?v=`도 함께 올려야 합니다. `scripts/verify-news.cjs`가 이 규칙을 검사합니다.
+
 타이머는 읽기 속도를 재지 않습니다. 글자가 다 나타난 뒤에 시작합니다. 여기서 시험하는 것은 **판단**이지 문해력이 아니기 때문입니다.
 
 사망 화면에는 항상 복기가 붙습니다. 무엇이 잘못이었고, 그 뒤에 어떤 생리학·장비 원리가 있는지.
@@ -235,6 +241,8 @@ MIT 라이선스.
 - **手描きの場面図68枚**：各場面に1枚ずつ、[ギャラリー](sketches/game-index.html)を開けば文字を読まなくても筋が追えます。
 
 ## 設計意図
+
+**保守ルール — 更新ポップアップ**: すべての変更（新機能・修正・リソース追加を含む）では4言語の更新ポップアップを同時に更新してください。`news.kicker` のバージョンを次に進め、今回の変更を `news.items` の先頭に入れます。古いバージョン番号を表示し続けてはいけません（例: v32のまま）。`index.html` のリソースバージョン `?v=` も同時に上げます。`scripts/verify-news.cjs` がこのルールを検査します。
 
 タイマーは読む速さを測りません。文字が出きったあとに始まります。ここで試すのは **判断** であって読解力ではないからです。
 
