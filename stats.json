@@ -1,16 +1,16 @@
 {
   "players": 1,
-  "reports": 1,
+  "reports": 2,
   "rejected": 0,
-  "scanned": 1,
-  "superseded": 0,
+  "scanned": 2,
+  "superseded": 1,
   "stars": 1,
   "skippedNoStar": 0,
   "ach": {
     "first_step": 1,
     "survive": 1,
     "survive_easy": 0,
-    "survive_hard": 0,
+    "survive_hard": 1,
     "fast60": 1,
     "steady": 0,
     "no_event": 0,
@@ -39,5 +39,5 @@
       "r": "SSR"
     }
   ],
-  "updated": "2026-12-06"
+  "updated": "2026-12-07"
 }
