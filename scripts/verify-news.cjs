@@ -7,7 +7,7 @@ const vm = require('vm');
 const ROOT = path.join(__dirname, '..');
 const LANGS = ['zh', 'en', 'ko', 'ja'];
 // 每条公告首条必须出现的最新变更关键词（按语言）
-const LATEST_KEYWORD = { zh: '画廊', en: 'gallery', ko: '갤러리', ja: 'ギャラリー' };
+const LATEST_KEYWORD = { zh: 'README', en: 'README', ko: 'README', ja: 'README' };
 // 资源版本号与弹窗版本号的绑定偏移（历史：v31->?v=41, v32->?v=42）
 const ASSET_OFFSET = 10;
 
@@ -59,10 +59,13 @@ const expectAsset = current + ASSET_OFFSET;
 check(assets[0] === expectAsset,
   `资源版本号 = v${current} 对应 ?v=${expectAsset}（实际 ?v=${assets[0]}）`);
 
-// 6) README 四语都写有维护规则（指向本校验脚本）
-const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
-check((readme.match(/verify-news\.cjs/g) || []).length >= 4,
-  `README 四语均写明弹窗维护规则（出现 ${(readme.match(/verify-news\.cjs/g) || []).length} 次，应 ≥ 4）`);
+// 6) 四语 README 各自写有维护规则（已拆成独立文件，每个文件各写一次）
+for (const lang of LANGS) {
+  const file = lang === 'en' ? 'README.md' : `README.${lang}.md`;
+  const readme = fs.readFileSync(path.join(ROOT, file), 'utf8');
+  check(readme.includes('verify-news.cjs'),
+    `${file} 写明弹窗维护规则`);
+}
 
 if (problems) { console.error(`\nverify-news: ${problems} 项失败`); process.exit(1); }
 console.log(`\nverify-news: 全部通过（当前版本 v${current}）`);
