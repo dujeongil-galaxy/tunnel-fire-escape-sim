@@ -7,16 +7,16 @@
   <g fill="none" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">
     <path d="M17 21 Q340 15 663 20 Q669 216 662 409 Q340 415 17 409 Q11 214 17 21Z"/>
   </g>
-  <text x="340" y="48" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="22" fill="#2b2b2b">突发 · 行李箱堵死过道</text>
-  <g filter="url(#sk)"><rect x="28" y="30" width="82" height="25" rx="12" fill="#d1495b"/></g><text x="69" y="47" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="13" fill="#fff">过道堵死</text>
+  <text x="340" y="48" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="26" fill="#2b2b2b">突发 · 行李箱堵死过道</text>
+  <g filter="url(#sk)"><rect x="28" y="30" width="96" height="27" rx="13" fill="#d1495b"/></g><text x="76" y="48" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="16" fill="#fff">过道堵死</text>
   
   <g fill="none" stroke="#2b2b2b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><rect x="70" y="120" width="540" height="190" rx="14"/><path d="M92 310 L92 322 M588 310 L588 322"/><circle cx="122" cy="322" r="7"/><circle cx="558" cy="322" r="7"/></g>
   <g fill="none" stroke="#2b2b2b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><g transform="translate(340 235) rotate(12)"><rect x="-26" y="-18" width="52" height="36" rx="5"/><path d="M-10 -18 L-10 -26 L10 -26 L10 -18 M-26 -4 L26 -4"/></g></g>
   <g fill="none" stroke="#d1495b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M300 300 Q340 250 380 300"/></g>
   <g fill="none" stroke="#d1495b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M250 280 L290 280 M282.10175694298664 284.3148298474378 L290 280 L282.10175694298664 275.6851701525622" /></g>
   <g fill="none" stroke="#3a6ea5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M390 280 L440 280 M432.10175694298664 284.3148298474378 L440 280 L432.10175694298664 275.6851701525622" /></g>
-  <text x="340" y="90" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="15" fill="#d1495b">翻过去，或者绕</text>
+  <text x="340" y="90" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="18" fill="#d1495b">翻过去，或者绕</text>
 
-  <text x="340" y="390" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="13" fill="#6b6b6b">箱角翘着 · 把手卡在座椅腿之间 · 翻或绕</text>
-  <text x="648" y="390" text-anchor="end" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="12" fill="#a8a8a8">64</text>
+  <text x="340" y="390" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="16" fill="#6b6b6b">箱角翘着 · 把手卡在座椅腿之间 · 翻或绕</text>
+  <text x="648" y="390" text-anchor="end" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="14" fill="#a8a8a8">64</text>
 </svg>

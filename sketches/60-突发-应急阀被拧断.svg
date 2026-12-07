@@ -7,8 +7,8 @@
   <g fill="none" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">
     <path d="M17 21 Q340 15 663 20 Q669 216 662 409 Q340 415 17 409 Q11 214 17 21Z"/>
   </g>
-  <text x="340" y="48" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="22" fill="#2b2b2b">突发 · 有人先你一步拧阀</text>
-  <g filter="url(#sk)"><rect x="28" y="30" width="82" height="25" rx="12" fill="#d1495b"/></g><text x="69" y="47" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="13" fill="#fff">阀被拧断</text>
+  <text x="340" y="48" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="26" fill="#2b2b2b">突发 · 有人先你一步拧阀</text>
+  <g filter="url(#sk)"><rect x="28" y="30" width="96" height="27" rx="13" fill="#d1495b"/></g><text x="76" y="48" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="16" fill="#fff">阀被拧断</text>
   
   <g fill="none" stroke="#2b2b2b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><rect x="240" y="110" width="150" height="210" rx="5"/><path d="M315 118 L315 312"/><path d="M315 110 L311 100 M323 90 L317 95"/></g>
   <g fill="none" stroke="#d1495b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><g transform="translate(150 275) scale(1)">
@@ -16,8 +16,8 @@
   </g></g>
   <g fill="none" stroke="#d1495b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M315 95 L300 65 M325 90 L345 62"/></g>
   <g fill="none" stroke="#d1495b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M322 52 L358 88 M358 52 L322 88"/></g>
-  <text x="460" y="200" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="14" fill="#d1495b">泄压路线断了</text>
+  <text x="460" y="200" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="17" fill="#d1495b">泄压路线断了</text>
 
-  <text x="340" y="390" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="13" fill="#6b6b6b">旋钮连着半截断轴 · 门再也泄不了压</text>
-  <text x="648" y="390" text-anchor="end" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="12" fill="#a8a8a8">60</text>
+  <text x="340" y="390" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="16" fill="#6b6b6b">旋钮连着半截断轴 · 门再也泄不了压</text>
+  <text x="648" y="390" text-anchor="end" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="14" fill="#a8a8a8">60</text>
 </svg>

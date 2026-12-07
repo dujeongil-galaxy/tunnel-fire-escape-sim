@@ -7,8 +7,8 @@
   <g fill="none" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">
     <path d="M17 21 Q340 15 663 20 Q669 216 662 409 Q340 415 17 409 Q11 214 17 21Z"/>
   </g>
-  <text x="340" y="48" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="22" fill="#2b2b2b">司机听见了 · 从外面拉下阀</text>
-  <g filter="url(#sk)"><rect x="28" y="30" width="82" height="25" rx="12" fill="#2f6f78"/></g><text x="69" y="47" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="13" fill="#fff">司机开门</text>
+  <text x="340" y="48" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="26" fill="#2b2b2b">司机听见了 · 从外面拉下阀</text>
+  <g filter="url(#sk)"><rect x="28" y="30" width="96" height="27" rx="13" fill="#2f6f78"/></g><text x="76" y="48" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="16" fill="#fff">司机开门</text>
   
   <g fill="none" stroke="#2b2b2b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><rect x="60" y="110" width="330" height="190" rx="14"/><path d="M82 300 L82 312 M368 300 L368 312"/><circle cx="112" cy="312" r="7"/><circle cx="338" cy="312" r="7"/></g>
   <g fill="none" stroke="#2b2b2b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><rect x="340" y="130" width="90" height="170" rx="5"/><path d="M385 138 L385 292"/><circle cx="385" cy="116" r="10"/><path d="M379 112 L391 120"/><path d="M430 140 L464 122 M430 290 L460 274"/></g>
@@ -24,8 +24,8 @@
   </g></g>
   <g fill="none" stroke="#3a6ea5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M470 215 L420 215 M427.89824305701336 210.68517015256216 L420 215 L427.89824305701336 219.31482984743784" /></g>
   <g filter="url(#sk)" stroke-width="2.8"><rect x="560" y="170" width="60" height="90" rx="4" stroke="#2e7d5b" fill="none"/><path d="M590 176 L590 254" stroke="#2e7d5b" fill="none"/><rect x="566" y="146" width="48" height="17" rx="3" stroke="#2e7d5b" fill="#2e7d5b"/></g>
-  <text x="500" y="120" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="13" fill="#3a6ea5">司机在外面</text>
+  <text x="500" y="120" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="16" fill="#3a6ea5">司机在外面</text>
 
-  <text x="340" y="390" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="13" fill="#6b6b6b">门被掰开一条缝 · “快下！往绿门跑！”</text>
-  <text x="648" y="390" text-anchor="end" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="12" fill="#a8a8a8">37</text>
+  <text x="340" y="390" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="16" fill="#6b6b6b">门被掰开一条缝 · “快下！往绿门跑！”</text>
+  <text x="648" y="390" text-anchor="end" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="14" fill="#a8a8a8">37</text>
 </svg>

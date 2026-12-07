@@ -7,8 +7,8 @@
   <g fill="none" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">
     <path d="M17 21 Q340 15 663 20 Q669 216 662 409 Q340 415 17 409 Q11 214 17 21Z"/>
   </g>
-  <text x="340" y="48" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="22" fill="#2b2b2b">扶老人孩子下车 · 烟到腰</text>
-  <g filter="url(#sk)"><rect x="28" y="30" width="82" height="25" rx="12" fill="#3a6ea5"/></g><text x="69" y="47" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="13" fill="#fff">扶人下车</text>
+  <text x="340" y="48" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="26" fill="#2b2b2b">扶老人孩子下车 · 烟到腰</text>
+  <g filter="url(#sk)"><rect x="28" y="30" width="96" height="27" rx="13" fill="#3a6ea5"/></g><text x="76" y="48" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="16" fill="#fff">扶人下车</text>
   
   <g fill="none" stroke="#2b2b2b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><rect x="60" y="110" width="300" height="200" rx="14"/><path d="M82 310 L82 322 M338 310 L338 322"/><circle cx="112" cy="322" r="7"/><circle cx="308" cy="322" r="7"/></g>
   <g fill="none" stroke="#2b2b2b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><rect x="300" y="140" width="70" height="160" rx="5"/><path d="M335 148 L335 292"/><path d="M370 150 L404 132 M370 290 L400 274"/></g>
@@ -23,8 +23,8 @@
   </g></g>
   <g fill="none" stroke="#9aa0a6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">M70 245 Q126 229.4 182 245 Q238 229.4 294 245 Q350 229.4 406 245 Q462 229.4 518 245 Q574 229.4 630 245</g>
   <circle cx="590" cy="180" r="16" fill="#2e7d5b" opacity="0.8" filter="url(#sk)"/>
-  <text x="590" y="148" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="13" fill="#2e7d5b">绿点</text>
+  <text x="590" y="148" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="16" fill="#2e7d5b">绿点</text>
 
-  <text x="340" y="390" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="13" fill="#6b6b6b">抬头看绿门 · 只剩一个模糊绿点</text>
-  <text x="648" y="390" text-anchor="end" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="12" fill="#a8a8a8">16</text>
+  <text x="340" y="390" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="16" fill="#6b6b6b">抬头看绿门 · 只剩一个模糊绿点</text>
+  <text x="648" y="390" text-anchor="end" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="14" fill="#a8a8a8">16</text>
 </svg>

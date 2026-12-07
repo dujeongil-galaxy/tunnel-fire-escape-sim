@@ -7,8 +7,8 @@
   <g fill="none" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">
     <path d="M17 21 Q340 15 663 20 Q669 216 662 409 Q340 415 17 409 Q11 214 17 21Z"/>
   </g>
-  <text x="340" y="48" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="22" fill="#2b2b2b">司机下车 · 车厢安静两秒</text>
-  <g filter="url(#sk)"><rect x="28" y="30" width="82" height="25" rx="12" fill="#2e7d5b"/></g><text x="69" y="47" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="13" fill="#fff">司机下车</text>
+  <text x="340" y="48" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="26" fill="#2b2b2b">司机下车 · 车厢安静两秒</text>
+  <g filter="url(#sk)"><rect x="28" y="30" width="96" height="27" rx="13" fill="#2e7d5b"/></g><text x="76" y="48" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="16" fill="#fff">司机下车</text>
   
   <g fill="none" stroke="#2b2b2b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><rect x="60" y="120" width="330" height="180" rx="14"/><path d="M82 300 L82 312 M368 300 L368 312"/><circle cx="112" cy="312" r="7"/><circle cx="338" cy="312" r="7"/></g>
   <g fill="none" stroke="#2b2b2b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><rect x="120" y="145" width="70" height="150" rx="5"/><path d="M155 153 L155 287"/><path d="M190 155 L224 137 M190 285 L220 269"/></g>
@@ -17,9 +17,9 @@
   </g></g>
   <g fill="none" stroke="#3a6ea5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M180 265 L420 265 M412.10175694298664 269.3148298474378 L420 265 L412.10175694298664 260.6851701525622" /></g>
   <g fill="none" stroke="#9aa0a6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">M80 160 Q136 144.4 192 160 Q248 144.4 304 160 Q360 144.4 416 160 Q472 144.4 528 160 Q584 144.4 640 160</g>
-  <text x="460" y="310" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="14" fill="#3a6ea5">司机往隧道口走</text>
-  <text x="250" y="112" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="13" fill="#d1495b">纵容：烟继续压</text>
+  <text x="460" y="310" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="17" fill="#3a6ea5">司机往隧道口走</text>
+  <text x="250" y="112" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="16" fill="#d1495b">纵容：烟继续压</text>
 
-  <text x="340" y="390" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="13" fill="#6b6b6b">烟已压到车窗上沿</text>
-  <text x="648" y="390" text-anchor="end" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="12" fill="#a8a8a8">3</text>
+  <text x="340" y="390" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="16" fill="#6b6b6b">烟已压到车窗上沿</text>
+  <text x="648" y="390" text-anchor="end" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="14" fill="#a8a8a8">3</text>
 </svg>

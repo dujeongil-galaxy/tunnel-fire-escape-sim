@@ -7,8 +7,8 @@
   <g fill="none" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">
     <path d="M17 21 Q340 15 663 20 Q669 216 662 409 Q340 415 17 409 Q11 214 17 21Z"/>
   </g>
-  <text x="340" y="48" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="22" fill="#2b2b2b">先让开 · 把后面的人往窗口推</text>
-  <g filter="url(#sk)"><rect x="28" y="30" width="82" height="25" rx="12" fill="#a85520"/></g><text x="69" y="47" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="13" fill="#fff">先让人出</text>
+  <text x="340" y="48" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="26" fill="#2b2b2b">先让开 · 把后面的人往窗口推</text>
+  <g filter="url(#sk)"><rect x="28" y="30" width="96" height="27" rx="13" fill="#a85520"/></g><text x="76" y="48" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="16" fill="#fff">先让人出</text>
   
   <g fill="none" stroke="#2b2b2b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><rect x="300" y="100" width="190" height="190" rx="3"/><path d="M490 106 L520 84 M490 284 L518 266"/></g>
   <g fill="none" stroke="#3a6ea5" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><g transform="translate(180 240) scale(1)">
@@ -27,8 +27,8 @@
     <circle cx="0" cy="-22" r="8"/><path d="M0 -14 L0 8 M0 -8 L-11 2 M0 -8 L11 -2 M0 8 L-9 24 M0 8 L9 24"/>
   </g></g>
   <g fill="none" stroke="#9aa0a6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">M80 320 Q136 306.8 192 320 Q248 306.8 304 320 Q360 306.8 416 320 Q472 306.8 528 320 Q584 306.8 640 320</g>
-  <text x="250" y="110" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="14" fill="#3a6ea5">一个 · 两个 · 三个</text>
+  <text x="250" y="110" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="17" fill="#3a6ea5">一个 · 两个 · 三个</text>
 
-  <text x="340" y="390" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="13" fill="#6b6b6b">第四个卡在窗口 · 身后的烟烫喉咙</text>
-  <text x="648" y="390" text-anchor="end" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="12" fill="#a8a8a8">28</text>
+  <text x="340" y="390" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="16" fill="#6b6b6b">第四个卡在窗口 · 身后的烟烫喉咙</text>
+  <text x="648" y="390" text-anchor="end" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="14" fill="#a8a8a8">28</text>
 </svg>

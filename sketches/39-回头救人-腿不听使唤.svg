@@ -7,8 +7,8 @@
   <g fill="none" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">
     <path d="M17 21 Q340 15 663 20 Q669 216 662 409 Q340 415 17 409 Q11 214 17 21Z"/>
   </g>
-  <text x="340" y="48" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="22" fill="#2b2b2b">转身冲回车边 · 拉出三个人</text>
-  <g filter="url(#sk)"><rect x="28" y="30" width="82" height="25" rx="12" fill="#b3272d"/></g><text x="69" y="47" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="13" fill="#fff">回头救人</text>
+  <text x="340" y="48" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="26" fill="#2b2b2b">转身冲回车边 · 拉出三个人</text>
+  <g filter="url(#sk)"><rect x="28" y="30" width="96" height="27" rx="13" fill="#b3272d"/></g><text x="76" y="48" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="16" fill="#fff">回头救人</text>
   
   <g fill="none" stroke="#2b2b2b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><rect x="60" y="120" width="200" height="180" rx="14"/><path d="M82 300 L82 312 M238 300 L238 312"/><circle cx="112" cy="312" r="7"/><circle cx="208" cy="312" r="7"/></g>
   <g fill="none" stroke="#c8c8c8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><g transform="translate(150 285) scale(0.8)">
@@ -25,8 +25,8 @@
   <g fill="none" stroke="#2e7d5b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M420 265 L490 265 M482.10175694298664 269.3148298474378 L490 265 L482.10175694298664 260.6851701525622" /></g>
   <g fill="none" stroke="#d1495b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M360 285 L345 315"/></g>
   <g fill="none" stroke="#9aa0a6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">M80 200 Q130 184.4 180 200 Q230 184.4 280 200 Q330 184.4 380 200 Q430 184.4 480 200 Q530 184.4 580 200</g>
-  <text x="370" y="120" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="13" fill="#d1495b">“让你别回来了……”</text>
+  <text x="370" y="120" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="16" fill="#d1495b">“让你别回来了……”</text>
 
-  <text x="340" y="390" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="13" fill="#6b6b6b">绿门就在十几米外 · 腿忽然不听使唤</text>
-  <text x="648" y="390" text-anchor="end" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="12" fill="#a8a8a8">39</text>
+  <text x="340" y="390" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="16" fill="#6b6b6b">绿门就在十几米外 · 腿忽然不听使唤</text>
+  <text x="648" y="390" text-anchor="end" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="14" fill="#a8a8a8">39</text>
 </svg>

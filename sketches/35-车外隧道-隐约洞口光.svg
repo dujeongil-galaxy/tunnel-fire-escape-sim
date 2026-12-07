@@ -7,8 +7,8 @@
   <g fill="none" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">
     <path d="M17 21 Q340 15 663 20 Q669 216 662 409 Q340 415 17 409 Q11 214 17 21Z"/>
   </g>
-  <text x="340" y="48" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="22" fill="#2b2b2b">站在车外 · 看见一点灰白的光</text>
-  <g filter="url(#sk)"><rect x="28" y="30" width="97" height="25" rx="12" fill="#2f6f78"/></g><text x="76.5" y="47" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="13" fill="#fff">隐约洞口光</text>
+  <text x="340" y="48" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="26" fill="#2b2b2b">站在车外 · 看见一点灰白的光</text>
+  <g filter="url(#sk)"><rect x="28" y="30" width="114" height="27" rx="13" fill="#2f6f78"/></g><text x="85" y="48" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="16" fill="#fff">隐约洞口光</text>
   
   <g fill="none" stroke="#8a8a8a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M60 310 L60 194.5 Q340 80 620 194.5 L620 310"/>
     <path d="M84 310 L84 205 M596 310 L596 205"/></g>
@@ -23,8 +23,8 @@
     <path d="M-16 0 Q-22 -12 -14 -20 Q-10 -12 -6 -14 Q-4 -6 -8 0" />
   </g></g>
   <g fill="none" stroke="#9aa0a6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">M80 165 Q132 149.4 184 165 Q236 149.4 288 165 Q340 149.4 392 165 Q444 149.4 496 165 Q548 149.4 600 165</g>
-  <text x="560" y="210" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="13" fill="#2b2b2b">微光</text>
+  <text x="560" y="210" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="16" fill="#2b2b2b">微光</text>
 
-  <text x="340" y="390" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="13" fill="#6b6b6b">洞口可能一百米 · 也可能三百米</text>
-  <text x="648" y="390" text-anchor="end" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="12" fill="#a8a8a8">35</text>
+  <text x="340" y="390" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="16" fill="#6b6b6b">洞口可能一百米 · 也可能三百米</text>
+  <text x="648" y="390" text-anchor="end" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="14" fill="#a8a8a8">35</text>
 </svg>

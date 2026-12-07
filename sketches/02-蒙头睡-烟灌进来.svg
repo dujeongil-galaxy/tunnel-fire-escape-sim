@@ -7,8 +7,8 @@
   <g fill="none" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">
     <path d="M17 21 Q340 15 663 20 Q669 216 662 409 Q340 415 17 409 Q11 214 17 21Z"/>
   </g>
-  <text x="340" y="48" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="22" fill="#2b2b2b">蒙头睡 · 烟灌进车厢</text>
-  <g filter="url(#sk)"><rect x="28" y="30" width="52" height="25" rx="12" fill="#2e7d5b"/></g><text x="54" y="47" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="13" fill="#fff">贪睡</text>
+  <text x="340" y="48" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="26" fill="#2b2b2b">蒙头睡 · 烟灌进车厢</text>
+  <g filter="url(#sk)"><rect x="28" y="30" width="60" height="27" rx="13" fill="#2e7d5b"/></g><text x="58" y="48" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="16" fill="#fff">贪睡</text>
   
   <g fill="none" stroke="#2b2b2b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><rect x="70" y="130" width="540" height="170" rx="14"/><path d="M92 300 L92 312 M588 300 L588 312"/><circle cx="122" cy="312" r="7"/><circle cx="558" cy="312" r="7"/></g>
   <g fill="none" stroke="#3a6ea5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><g transform="translate(160 205)"><circle cx="-20" cy="-4" r="7"/><path d="M-13 -4 L16 -3 M-6 -4 L2 -12 M10 -3 L18 8"/></g></g>
@@ -17,9 +17,9 @@
   </g></g>
   <g fill="none" stroke="#9aa0a6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">M100 175 Q148 157 196 175 Q244 157 292 175 Q340 157 388 175 Q436 157 484 175 Q532 157 580 175</g>
   <g fill="none" stroke="#9aa0a6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">M110 215 Q156 199.4 202 215 Q248 199.4 294 215 Q340 199.4 386 215 Q432 199.4 478 215 Q524 199.4 570 215</g>
-  <text x="360" y="118" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="14" fill="#d1495b">烟从顶上压下来</text>
-  <text x="360" y="205" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="22" fill="#d1495b">咳</text>
+  <text x="360" y="118" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="17" fill="#d1495b">烟从顶上压下来</text>
+  <text x="360" y="205" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="26" fill="#d1495b">咳</text>
 
-  <text x="340" y="390" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="13" fill="#6b6b6b">烧塑料味 · 有人尖叫 · 能见度两米</text>
-  <text x="648" y="390" text-anchor="end" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="12" fill="#a8a8a8">2</text>
+  <text x="340" y="390" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="16" fill="#6b6b6b">烧塑料味 · 有人尖叫 · 能见度两米</text>
+  <text x="648" y="390" text-anchor="end" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="14" fill="#a8a8a8">2</text>
 </svg>

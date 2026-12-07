@@ -7,18 +7,18 @@
   <g fill="none" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">
     <path d="M17 21 Q340 15 663 20 Q669 216 662 409 Q340 415 17 409 Q11 214 17 21Z"/>
   </g>
-  <text x="340" y="48" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="22" fill="#2b2b2b">窗框下摸到红把手</text>
-  <g filter="url(#sk)"><rect x="28" y="30" width="97" height="25" rx="12" fill="#a85520"/></g><text x="76.5" y="47" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="13" fill="#fff">红把手开窗</text>
+  <text x="340" y="48" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="26" fill="#2b2b2b">窗框下摸到红把手</text>
+  <g filter="url(#sk)"><rect x="28" y="30" width="114" height="27" rx="13" fill="#a85520"/></g><text x="85" y="48" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="16" fill="#fff">红把手开窗</text>
   
   <g fill="none" stroke="#2b2b2b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><rect x="220" y="110" width="200" height="190" rx="3"/><path d="M412 280 L400 280" stroke="#d1495b" stroke-width="4"/><path d="M420 116 L450 94 M420 294 L448 276"/></g>
   <g fill="none" stroke="#3a6ea5" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><g transform="translate(135 235) scale(1)">
     <circle cx="0" cy="-22" r="8"/><path d="M0 -14 L0 8 M0 -8 L-11 2 M0 -8 L11 -2 M0 8 L-9 24 M0 8 L9 24"/>
   </g></g>
   <g fill="none" stroke="#d1495b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M190 280 L250 280 M242.10175694298664 284.3148298474378 L250 280 L242.10175694298664 275.6851701525622" /></g>
-  <text x="430" y="180" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="16" fill="#d1495b">认准红色把手</text>
+  <text x="430" y="180" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="19" fill="#d1495b">认准红色把手</text>
   <g fill="none" stroke="#2e7d5b" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M448 250 L462.6666666666667 265.4 L492 232.4"/></g>
-  <text x="470" y="295" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="14" fill="#2e7d5b">干净的洞口</text>
+  <text x="470" y="295" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="17" fill="#2e7d5b">干净的洞口</text>
 
-  <text x="340" y="390" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="13" fill="#6b6b6b">可开启逃生窗 · 整块向外翻开 · 没有碎玻璃</text>
-  <text x="648" y="390" text-anchor="end" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="12" fill="#a8a8a8">26</text>
+  <text x="340" y="390" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="16" fill="#6b6b6b">可开启逃生窗 · 整块向外翻开 · 没有碎玻璃</text>
+  <text x="648" y="390" text-anchor="end" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="14" fill="#a8a8a8">26</text>
 </svg>

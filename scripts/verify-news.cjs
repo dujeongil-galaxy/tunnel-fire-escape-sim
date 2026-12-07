@@ -7,7 +7,7 @@ const vm = require('vm');
 const ROOT = path.join(__dirname, '..');
 const LANGS = ['zh', 'en', 'ko', 'ja'];
 // 每条公告首条必须出现的最新变更关键词（按语言）
-const LATEST_KEYWORD = { zh: '手绘图', en: 'hand-drawn sketches', ko: '손그림', ja: '手描き図' };
+const LATEST_KEYWORD = { zh: '放大', en: 'larger', ko: '확대', ja: '拡大' };
 // 资源版本号与弹窗版本号的绑定偏移（历史：v31->?v=41, v32->?v=42）
 const ASSET_OFFSET = 10;
 

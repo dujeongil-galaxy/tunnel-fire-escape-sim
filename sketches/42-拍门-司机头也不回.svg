@@ -7,8 +7,8 @@
   <g fill="none" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">
     <path d="M17 21 Q340 15 663 20 Q669 216 662 409 Q340 415 17 409 Q11 214 17 21Z"/>
   </g>
-  <text x="340" y="48" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="22" fill="#2b2b2b">拍门、喊、踹 · 司机头也没回</text>
-  <g filter="url(#sk)"><rect x="28" y="30" width="112" height="25" rx="12" fill="#b3272d"/></g><text x="84" y="47" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="13" fill="#fff">等司机·走远</text>
+  <text x="340" y="48" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="26" fill="#2b2b2b">拍门、喊、踹 · 司机头也没回</text>
+  <g filter="url(#sk)"><rect x="28" y="30" width="132" height="27" rx="13" fill="#b3272d"/></g><text x="94" y="48" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="16" fill="#fff">等司机·走远</text>
   
   <g fill="none" stroke="#2b2b2b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><rect x="60" y="120" width="330" height="190" rx="14"/><path d="M82 310 L82 322 M368 310 L368 322"/><circle cx="112" cy="322" r="7"/><circle cx="338" cy="322" r="7"/></g>
   <g fill="none" stroke="#2b2b2b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><rect x="340" y="150" width="80" height="150" rx="5"/><path d="M380 158 L380 292"/></g>
@@ -20,8 +20,8 @@
   </g></g>
   <g fill="none" stroke="#3a6ea5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M430 220 L540 220 M532.1017569429866 224.31482984743784 L540 220 L532.1017569429866 215.68517015256216" /></g>
   <g fill="none" stroke="#d1495b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M364 204 L396 236 M396 204 L364 236"/></g>
-  <text x="490" y="300" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="13" fill="#3a6ea5">越走越远</text>
+  <text x="490" y="300" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="16" fill="#3a6ea5">越走越远</text>
 
-  <text x="340" y="390" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="13" fill="#6b6b6b">三十秒里 · 拉阀和拿锤一件都没做</text>
-  <text x="648" y="390" text-anchor="end" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="12" fill="#a8a8a8">42</text>
+  <text x="340" y="390" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="16" fill="#6b6b6b">三十秒里 · 拉阀和拿锤一件都没做</text>
+  <text x="648" y="390" text-anchor="end" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="14" fill="#a8a8a8">42</text>
 </svg>

@@ -45,7 +45,7 @@ body{
 main{flex:1}
 /* 手绘场景图：贴图在文字上方，白纸底像便签，不喧宾夺主 */
 #sketch{margin:0 0 18px;text-align:center;animation:fade .4s ease both}
-#sketch img{display:inline-block;width:100%;max-width:460px;height:auto;
+#sketch img{display:inline-block;width:100%;max-width:680px;height:auto;
   border-radius:10px;background:#fffdf7;box-shadow:0 6px 22px rgba(0,0,0,.38);
   border:1px solid rgba(255,255,255,.12)}
 #sketch .cap{font-size:11px;color:var(--dim);letter-spacing:.1em;margin-top:6px}

@@ -7,8 +7,8 @@
   <g fill="none" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">
     <path d="M17 21 Q340 15 663 20 Q669 216 662 409 Q340 415 17 409 Q11 214 17 21Z"/>
   </g>
-  <text x="340" y="48" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="22" fill="#2b2b2b">喊着火 · 没有人跟你动</text>
-  <g filter="url(#sk)"><rect x="28" y="30" width="82" height="25" rx="12" fill="#2e7d5b"/></g><text x="69" y="47" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="13" fill="#fff">无人响应</text>
+  <text x="340" y="48" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="26" fill="#2b2b2b">喊着火 · 没有人跟你动</text>
+  <g filter="url(#sk)"><rect x="28" y="30" width="96" height="27" rx="13" fill="#2e7d5b"/></g><text x="76" y="48" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="16" fill="#fff">无人响应</text>
   
   <g fill="none" stroke="#2b2b2b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><rect x="60" y="120" width="380" height="190" rx="14"/><path d="M82 310 L82 322 M418 310 L418 322"/><circle cx="112" cy="322" r="7"/><circle cx="388" cy="322" r="7"/></g>
   <g fill="none" stroke="#d1495b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><g transform="translate(150 245) scale(1)">
@@ -18,8 +18,8 @@
   <g fill="none" stroke="#c8c8c8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><g transform="translate(340 270)"><circle cx="-20" cy="-4" r="7"/><path d="M-13 -4 L16 -3 M-6 -4 L2 -12 M10 -3 L18 8"/></g></g>
   <g fill="none" stroke="#2b2b2b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><rect x="360" y="150" width="70" height="150" rx="5"/><path d="M395 158 L395 292"/></g>
   <g fill="none" stroke="#9aa0a6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">M80 165 Q116 149.4 152 165 Q188 149.4 224 165 Q260 149.4 296 165 Q332 149.4 368 165 Q404 149.4 440 165</g>
-  <text x="180" y="110" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="15" fill="#d1495b">“都别慌”</text>
+  <text x="180" y="110" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="18" fill="#d1495b">“都别慌”</text>
 
-  <text x="340" y="390" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="13" fill="#6b6b6b">有人抱被子发愣 · 车门关着</text>
-  <text x="648" y="390" text-anchor="end" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="12" fill="#a8a8a8">9</text>
+  <text x="340" y="390" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="16" fill="#6b6b6b">有人抱被子发愣 · 车门关着</text>
+  <text x="648" y="390" text-anchor="end" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="14" fill="#a8a8a8">9</text>
 </svg>

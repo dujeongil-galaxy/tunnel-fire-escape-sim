@@ -7,8 +7,8 @@
   <g fill="none" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">
     <path d="M17 21 Q340 15 663 20 Q669 216 662 409 Q340 415 17 409 Q11 214 17 21Z"/>
   </g>
-  <text x="340" y="48" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="22" fill="#2b2b2b">第一锤 · 四角之一</text>
-  <g filter="url(#sk)"><rect x="28" y="30" width="82" height="25" rx="12" fill="#a85520"/></g><text x="69" y="47" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="13" fill="#fff">砸窗四角</text>
+  <text x="340" y="48" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="26" fill="#2b2b2b">第一锤 · 四角之一</text>
+  <g filter="url(#sk)"><rect x="28" y="30" width="96" height="27" rx="13" fill="#a85520"/></g><text x="76" y="48" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="16" fill="#fff">砸窗四角</text>
   
   <g fill="none" stroke="#2b2b2b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><rect x="230" y="100" width="230" height="190" rx="3"/><path d="M440 270 L418 248 M440 270 L456 250 M440 270 L430 288"/><path d="M240 284 L248 272 M260 284 L266 268 M280 284 L284 270"/></g>
   <g fill="none" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><g transform="translate(175 230) rotate(-35)">
@@ -17,9 +17,9 @@
     <path d="M0 -12 L0 -22" stroke="#6b7280" stroke-width="4"/>
   </g></g>
   <g fill="none" stroke="#d1495b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M220 250 L255 265 M246.04067440128037 265.85468404461955 L255 265 L249.4400638952627 257.9227752253275" /></g>
-  <text x="470" y="170" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="15" fill="#d1495b">盯住一个角</text>
-  <text x="470" y="205" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="15" fill="#d1495b">连续重击</text>
+  <text x="470" y="170" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="18" fill="#d1495b">盯住一个角</text>
+  <text x="470" y="205" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="18" fill="#d1495b">连续重击</text>
 
-  <text x="340" y="390" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="13" fill="#6b6b6b">同一个角连砸 · 整块垮下去</text>
-  <text x="648" y="390" text-anchor="end" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="12" fill="#a8a8a8">29</text>
+  <text x="340" y="390" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="16" fill="#6b6b6b">同一个角连砸 · 整块垮下去</text>
+  <text x="648" y="390" text-anchor="end" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="14" fill="#a8a8a8">29</text>
 </svg>

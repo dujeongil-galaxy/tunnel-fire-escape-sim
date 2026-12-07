@@ -24,8 +24,8 @@ let tagged = 0, numbered = 0;
 const seq = new Set();
 for (const f of files) {
   const src = fs.readFileSync(path.join(DIR, f), 'utf8');
-  const pill = STAGE_COLORS.some(c => src.includes(`rx="12" fill="${c}"`));
-  const text = /<text[^>]*font-size="13" fill="#fff">[^<]+<\/text>/.test(src);
+  const pill = STAGE_COLORS.some(c => src.includes(`rx="13" fill="${c}"`));
+  const text = /<text[^>]*font-size="16" fill="#fff">[^<]+<\/text>/.test(src);
   if (pill && text) tagged++;
   const m = f.match(/^(\d{2})-/);
   if (m) { numbered++; seq.add(Number(m[1])); }
