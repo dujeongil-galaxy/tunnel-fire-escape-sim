@@ -1,4 +1,6 @@
 > Language: **English** · [中文](README.zh.md) · [한국어](README.ko.md) · [日本語](README.ja.md)
+> **CI push rule (added 2026-12-07, long-term)**: before every push, run the full local verification suite and confirm all CI checks pass — push only when everything is green. Never verify after pushing or fix a red CI afterwards; "broken after push" keeps triggering email alerts. README changes must also be synced across all four languages before pushing.
+
 
 # Tunnel Fire Escape Sim · 90 Seconds
 
