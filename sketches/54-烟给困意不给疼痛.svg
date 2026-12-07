@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 430" width="680" height="430" role="img">
+  <defs><filter id="sk" x="-8%" y="-8%" width="116%" height="116%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.017" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/>
+  </filter></defs>
+  <rect width="680" height="430" fill="#fffdf7"/>
+  <g fill="none" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">
+    <path d="M17 21 Q340 15 663 20 Q669 216 662 409 Q340 415 17 409 Q11 214 17 21Z"/>
+  </g>
+  <text x="340" y="48" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="22" fill="#2b2b2b">身体先停下来 · 膝盖一点点软</text>
+  <g filter="url(#sk)"><rect x="28" y="30" width="82" height="25" rx="12" fill="#b3272d"/></g><text x="69" y="47" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="13" fill="#fff">烟中困倒</text>
+  
+  <g fill="none" stroke="#8a8a8a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M100 120 L100 320 M580 120 L580 320"/></g>
+  <g fill="none" stroke="#d1495b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><g transform="translate(340 250) scale(1)">
+    <circle cx="0" cy="-22" r="8"/><path d="M0 -14 L0 8 M0 -8 L-11 2 M0 -8 L11 -2 M0 8 L-9 24 M0 8 L9 24"/>
+  </g></g>
+  <g fill="none" stroke="#d1495b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M330 275 L315 310 M350 275 L365 310"/></g>
+  <g fill="none" stroke="#9aa0a6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">M80 180 Q132 160.8 184 180 Q236 160.8 288 180 Q340 160.8 392 180 Q444 160.8 496 180 Q548 160.8 600 180</g>
+  <g fill="none" stroke="#9aa0a6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">M80 260 Q132 242 184 260 Q236 242 288 260 Q340 242 392 260 Q444 242 496 260 Q548 242 600 260</g>
+  <text x="340" y="80" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="15" fill="#d1495b">困意，不是疼痛</text>
+
+  <text x="340" y="390" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="13" fill="#6b6b6b">方向你知道 · 只是那口气吸不进去</text>
+  <text x="648" y="390" text-anchor="end" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="12" fill="#a8a8a8">54</text>
+</svg>

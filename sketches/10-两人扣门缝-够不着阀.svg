@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 430" width="680" height="430" role="img">
+  <defs><filter id="sk" x="-8%" y="-8%" width="116%" height="116%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.017" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/>
+  </filter></defs>
+  <rect width="680" height="430" fill="#fffdf7"/>
+  <g fill="none" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">
+    <path d="M17 21 Q340 15 663 20 Q669 216 662 409 Q340 415 17 409 Q11 214 17 21Z"/>
+  </g>
+  <text x="340" y="48" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="22" fill="#2b2b2b">两人扣门缝 · 气锁着</text>
+  <g filter="url(#sk)"><rect x="28" y="30" width="82" height="25" rx="12" fill="#3a6ea5"/></g><text x="69" y="47" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="13" fill="#fff">够不着阀</text>
+  
+  <g fill="none" stroke="#2b2b2b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><rect x="250" y="110" width="110" height="220" rx="5"/><path d="M305 118 L305 322"/><circle cx="305" cy="96" r="10"/><path d="M299 92 L311 100"/></g>
+  <g fill="none" stroke="#d1495b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><g transform="translate(185 285) scale(1.05)">
+    <circle cx="0" cy="-22" r="8"/><path d="M0 -14 L0 8 M0 -8 L-11 2 M0 -8 L11 -2 M0 8 L-9 24 M0 8 L9 24"/>
+  </g></g>
+  <g fill="none" stroke="#3a6ea5" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><g transform="translate(425 285) scale(1.05)">
+    <circle cx="0" cy="-22" r="8"/><path d="M0 -14 L0 8 M0 -8 L-11 2 M0 -8 L11 -2 M0 8 L-9 24 M0 8 L9 24"/>
+  </g></g>
+  <g fill="none" stroke="#d1495b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M215 220 L250 220 M242.10175694298664 224.31482984743784 L250 220 L242.10175694298664 215.68517015256216" /></g>
+  <g fill="none" stroke="#3a6ea5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M425 220 L360 220 M367.89824305701336 215.68517015256216 L360 220 L367.89824305701336 224.31482984743784" /></g>
+  <g fill="none" stroke="#d1495b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M340 175 L340 95 M344.3148298474378 102.89824305701336 L340 95 L335.6851701525622 102.89824305701336" /></g>
+  <text x="400" y="85" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="14" fill="#d1495b">够不着</text>
+
+  <text x="340" y="390" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="13" fill="#6b6b6b">红色旋钮在门框上方 · 谁都够不着</text>
+  <text x="648" y="390" text-anchor="end" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="12" fill="#a8a8a8">10</text>
+</svg>

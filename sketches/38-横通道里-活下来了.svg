@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 430" width="680" height="430" role="img">
+  <defs><filter id="sk" x="-8%" y="-8%" width="116%" height="116%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.017" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/>
+  </filter></defs>
+  <rect width="680" height="430" fill="#fffdf7"/>
+  <g fill="none" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">
+    <path d="M17 21 Q340 15 663 20 Q669 216 662 409 Q340 415 17 409 Q11 214 17 21Z"/>
+  </g>
+  <text x="340" y="48" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="22" fill="#2b2b2b">拉下红拉手 · 挤进横通道</text>
+  <g filter="url(#sk)"><rect x="28" y="30" width="82" height="25" rx="12" fill="#2f6f78"/></g><text x="69" y="47" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="13" fill="#fff">成功生还</text>
+  
+  <g filter="url(#sk)" stroke-width="2.8"><rect x="90" y="110" width="130" height="200" rx="4" stroke="#2e7d5b" fill="none"/><path d="M155 116 L155 304" stroke="#2e7d5b" fill="none"/><rect x="96" y="86" width="118" height="17" rx="3" stroke="#2e7d5b" fill="#2e7d5b"/></g>
+  <g fill="none" stroke="#3a6ea5" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><g transform="translate(270 285) scale(0.95)">
+    <circle cx="0" cy="-22" r="8"/><path d="M0 -14 L0 8 M0 -8 L-11 2 M0 -8 L11 -2 M0 8 L-9 24 M0 8 L9 24"/>
+  </g></g><g fill="none" stroke="#3a6ea5" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><g transform="translate(292.8 290) scale(0.95)">
+    <circle cx="0" cy="-22" r="8"/><path d="M0 -14 L0 8 M0 -8 L-11 2 M0 -8 L11 -2 M0 8 L-9 24 M0 8 L9 24"/>
+  </g></g><g fill="none" stroke="#3a6ea5" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><g transform="translate(315.6 285) scale(0.95)">
+    <circle cx="0" cy="-22" r="8"/><path d="M0 -14 L0 8 M0 -8 L-11 2 M0 -8 L11 -2 M0 8 L-9 24 M0 8 L9 24"/>
+  </g></g><g fill="none" stroke="#3a6ea5" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><g transform="translate(338.4 290) scale(0.95)">
+    <circle cx="0" cy="-22" r="8"/><path d="M0 -14 L0 8 M0 -8 L-11 2 M0 -8 L11 -2 M0 8 L-9 24 M0 8 L9 24"/>
+  </g></g><g fill="none" stroke="#3a6ea5" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><g transform="translate(361.2 285) scale(0.95)">
+    <circle cx="0" cy="-22" r="8"/><path d="M0 -14 L0 8 M0 -8 L-11 2 M0 -8 L11 -2 M0 8 L-9 24 M0 8 L9 24"/>
+  </g></g>
+  <g fill="none" stroke="#2e7d5b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><g transform="translate(180 270) scale(1)">
+    <circle cx="0" cy="-22" r="8"/><path d="M0 -14 L0 8 M0 -8 L-11 2 M0 -8 L11 -2 M0 8 L-9 24 M0 8 L9 24"/>
+  </g></g>
+  <g fill="none" stroke="#f5d76e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M520 130 L620 190 M611.0073508111541 189.63632354166296 L620 190 L615.4472740949516 182.23645140200043" /></g>
+  <g fill="none" stroke="#f5d76e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M610 175 L630 195"/></g>
+  <g fill="none" stroke="#2e7d5b" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M400 165 L420 186 L460 141"/></g>
+  <text x="430" y="215" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="17" fill="#2e7d5b">活下来了</text>
+
+  <text x="340" y="390" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="13" fill="#6b6b6b">隔音隔烟隔热 · 二十多分钟后救援来了</text>
+  <text x="648" y="390" text-anchor="end" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="12" fill="#a8a8a8">38</text>
+</svg>

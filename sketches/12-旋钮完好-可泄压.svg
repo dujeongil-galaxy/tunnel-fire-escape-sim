@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 430" width="680" height="430" role="img">
+  <defs><filter id="sk" x="-8%" y="-8%" width="116%" height="116%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.017" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/>
+  </filter></defs>
+  <rect width="680" height="430" fill="#fffdf7"/>
+  <g fill="none" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">
+    <path d="M17 21 Q340 15 663 20 Q669 216 662 409 Q340 415 17 409 Q11 214 17 21Z"/>
+  </g>
+  <text x="340" y="48" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="22" fill="#2b2b2b">摸到红旋钮 · 完好</text>
+  <g filter="url(#sk)"><rect x="28" y="30" width="82" height="25" rx="12" fill="#3a6ea5"/></g><text x="69" y="47" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="13" fill="#fff">旋钮完好</text>
+  
+  <circle cx="340" cy="205" r="52" stroke="#d1495b" stroke-width="6" fill="none" filter="url(#sk)"/>
+  <path d="M308 205 L372 205 M340 173 L340 237" stroke="#d1495b" stroke-width="5" filter="url(#sk)"/>
+  <g fill="none" stroke="#d1495b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M380 155 L420 195 M411.36405333013687 192.4661442197157 L420 195 L417.4661442197157 186.3640533301369" /></g>
+  <text x="340" y="300" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="16" fill="#d1495b">顺时针转 · 泄压</text>
+  <text x="340" y="115" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="15" fill="#2b2b2b">应急释放阀</text>
+
+  <text x="340" y="390" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="13" fill="#6b6b6b">气动门应急释放阀 · 顺时针转</text>
+  <text x="648" y="390" text-anchor="end" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="12" fill="#a8a8a8">12</text>
+</svg>

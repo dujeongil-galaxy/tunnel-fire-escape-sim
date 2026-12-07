@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 430" width="680" height="430" role="img">
+  <defs><filter id="sk" x="-8%" y="-8%" width="116%" height="116%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.017" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/>
+  </filter></defs>
+  <rect width="680" height="430" fill="#fffdf7"/>
+  <g fill="none" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">
+    <path d="M17 21 Q340 15 663 20 Q669 216 662 409 Q340 415 17 409 Q11 214 17 21Z"/>
+  </g>
+  <text x="340" y="48" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="22" fill="#2b2b2b">推、敲、拽 · 窗纹丝不动</text>
+  <g filter="url(#sk)"><rect x="28" y="30" width="67" height="25" rx="12" fill="#a85520"/></g><text x="61.5" y="47" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="13" fill="#fff">固定窗</text>
+  
+  <g fill="none" stroke="#2b2b2b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><rect x="240" y="110" width="220" height="190" rx="3"/><path d="M252 122 L448 288 M448 122 L252 288" stroke="#d1495b"/></g>
+  <g fill="none" stroke="#d1495b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><g transform="translate(150 240) scale(1)">
+    <circle cx="0" cy="-22" r="8"/><path d="M0 -14 L0 8 M0 -8 L-11 2 M0 -8 L11 -2 M0 8 L-9 24 M0 8 L9 24"/>
+  </g></g>
+  <g fill="none" stroke="#d1495b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M205 200 L240 200 M232.10175694298664 204.31482984743784 L240 200 L232.10175694298664 195.68517015256216" /></g>
+  <g fill="none" stroke="#d1495b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M324 179 L376 231 M376 179 L324 231"/></g>
+  <text x="350" y="345" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="15" fill="#d1495b">固定窗 · 推不开</text>
+
+  <text x="340" y="390" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="13" fill="#6b6b6b">固定窗 · 没有可开启机构 · 又废十几秒</text>
+  <text x="648" y="390" text-anchor="end" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="12" fill="#a8a8a8">25</text>
+</svg>

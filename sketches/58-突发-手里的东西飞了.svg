@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 430" width="680" height="430" role="img">
+  <defs><filter id="sk" x="-8%" y="-8%" width="116%" height="116%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.017" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/>
+  </filter></defs>
+  <rect width="680" height="430" fill="#fffdf7"/>
+  <g fill="none" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">
+    <path d="M17 21 Q340 15 663 20 Q669 216 662 409 Q340 415 17 409 Q11 214 17 21Z"/>
+  </g>
+  <text x="340" y="48" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="22" fill="#2b2b2b">突发 · 被人从侧面狠撞</text>
+  <g filter="url(#sk)"><rect x="28" y="30" width="82" height="25" rx="12" fill="#d1495b"/></g><text x="69" y="47" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="13" fill="#fff">锤子撞飞</text>
+  
+  <g fill="none" stroke="#d1495b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><g transform="translate(250 250) scale(1)">
+    <circle cx="0" cy="-22" r="8"/><path d="M0 -14 L0 8 M0 -8 L-11 2 M0 -8 L11 -2 M0 8 L-9 24 M0 8 L9 24"/>
+  </g></g>
+  <g fill="none" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><g transform="translate(330 140) rotate(-35)">
+    <rect x="-5" y="0" width="10" height="40" rx="3" fill="#d1495b" stroke="none"/>
+    <path d="M-14 -12 L14 -12 L8 2 L-8 2Z" fill="#6b7280" stroke="none"/>
+    <path d="M0 -12 L0 -22" stroke="#6b7280" stroke-width="4"/>
+  </g></g>
+  <g fill="none" stroke="#d1495b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M280 215 L330 175 M326.5279611841127 183.3033093680154 L330 175 L321.1370555106439 176.56467727617934" /></g>
+  <g fill="none" stroke="#d1495b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M125 250 L225 250 M217.10175694298664 254.31482984743784 L225 250 L217.10175694298664 245.68517015256216" /></g>
+  <path d="M150 150 L142 137 L152 137 L145 124 L160 140 L150 140 L157 150Z" fill="#d1495b" stroke="#d1495b" stroke-width="1.5" stroke-linejoin="round" filter="url(#sk)"/>
+  <text x="250" y="335" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="15" fill="#d1495b">手里空了</text>
+
+  <text x="340" y="390" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="13" fill="#6b6b6b">手里的东西脱手飞出去 · 现在什么都没有</text>
+  <text x="648" y="390" text-anchor="end" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="12" fill="#a8a8a8">58</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 430" width="680" height="430" role="img">
+  <defs><filter id="sk" x="-8%" y="-8%" width="116%" height="116%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.017" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/>
+  </filter></defs>
+  <rect width="680" height="430" fill="#fffdf7"/>
+  <g fill="none" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">
+    <path d="M17 21 Q340 15 663 20 Q669 216 662 409 Q340 415 17 409 Q11 214 17 21Z"/>
+  </g>
+  <text x="340" y="48" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="22" fill="#2b2b2b">第一锤正中 · 裂纹但不碎</text>
+  <g filter="url(#sk)"><rect x="28" y="30" width="97" height="25" rx="12" fill="#b3272d"/></g><text x="76.5" y="47" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="13" fill="#fff">一直砸中间</text>
+  
+  <g fill="none" stroke="#2b2b2b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><rect x="210" y="100" width="240" height="200" rx="3"/><path d="M430 280 L408 258 M430 280 L446 260 M430 280 L420 298"/></g>
+  <g fill="none" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><g transform="translate(155 230) rotate(-35)">
+    <rect x="-5" y="0" width="10" height="40" rx="3" fill="#d1495b" stroke="none"/>
+    <path d="M-14 -12 L14 -12 L8 2 L-8 2Z" fill="#6b7280" stroke="none"/>
+    <path d="M0 -12 L0 -22" stroke="#6b7280" stroke-width="4"/>
+  </g></g>
+  <g fill="none" stroke="#d1495b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M200 200 L235 200 M227.10175694298664 204.31482984743784 L235 200 L227.10175694298664 195.68517015256216" /></g>
+  <g fill="none" stroke="#d1495b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><circle cx="330" cy="200" r="12" fill="#d1495b" stroke="none"/></g>
+  <g fill="none" stroke="#2e7d5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><circle cx="220" cy="285" r="6" fill="none" stroke="#2e7d5b" stroke-width="2.5"/></g><g fill="none" stroke="#2e7d5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><circle cx="220" cy="120" r="6" fill="none" stroke="#2e7d5b" stroke-width="2.5"/></g><g fill="none" stroke="#2e7d5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><circle cx="440" cy="285" r="6" fill="none" stroke="#2e7d5b" stroke-width="2.5"/></g><g fill="none" stroke="#2e7d5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><circle cx="440" cy="120" r="6" fill="none" stroke="#2e7d5b" stroke-width="2.5"/></g>
+  <text x="490" y="160" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="14" fill="#2e7d5b">该砸四角</text>
+  <g fill="none" stroke="#2e7d5b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M440 200 L470 140 M470.3270994644269 148.99405392136225 L470 140 L462.6084971842541 145.13475278127584" /></g>
+
+  <text x="340" y="390" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="13" fill="#6b6b6b">换地方还是砸中间 · 想起四角时已经没力气</text>
+  <text x="648" y="390" text-anchor="end" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="12" fill="#a8a8a8">48</text>
+</svg>

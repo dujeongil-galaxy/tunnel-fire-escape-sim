@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 430" width="680" height="430" role="img">
+  <defs><filter id="sk" x="-8%" y="-8%" width="116%" height="116%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.017" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/>
+  </filter></defs>
+  <rect width="680" height="430" fill="#fffdf7"/>
+  <g fill="none" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">
+    <path d="M17 21 Q340 15 663 20 Q669 216 662 409 Q340 415 17 409 Q11 214 17 21Z"/>
+  </g>
+  <text x="340" y="48" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="22" fill="#2b2b2b">一路摸过去 · 七扇窗全钢化</text>
+  <g filter="url(#sk)"><rect x="28" y="30" width="82" height="25" rx="12" fill="#a85520"/></g><text x="69" y="47" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="13" fill="#fff">全是钢化</text>
+  
+  <g fill="none" stroke="#2b2b2b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><rect x="90" y="140" width="150" height="140" rx="3"/></g><g fill="none" stroke="#2b2b2b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><rect x="280" y="140" width="150" height="140" rx="3"/></g><g fill="none" stroke="#2b2b2b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><rect x="470" y="140" width="150" height="140" rx="3"/></g>
+  <g fill="none" stroke="#d1495b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><circle cx="100" cy="276" r="4" fill="#d1495b" stroke="none"/><circle cx="230" cy="276" r="4" fill="#d1495b" stroke="none"/></g><g fill="none" stroke="#d1495b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><circle cx="290" cy="276" r="4" fill="#d1495b" stroke="none"/><circle cx="420" cy="276" r="4" fill="#d1495b" stroke="none"/></g><g fill="none" stroke="#d1495b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><circle cx="480" cy="276" r="4" fill="#d1495b" stroke="none"/><circle cx="610" cy="276" r="4" fill="#d1495b" stroke="none"/></g>
+  <g fill="none" stroke="#9aa0a6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">M80 310 Q136 295.6 192 310 Q248 295.6 304 310 Q360 295.6 416 310 Q472 295.6 528 310 Q584 295.6 640 310</g>
+  <text x="340" y="110" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="15" fill="#d1495b">无红把手 · 只能砸四角</text>
+
+  <text x="340" y="390" text-anchor="middle" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="13" fill="#6b6b6b">没有一个红把手 · 只有四个角能砸</text>
+  <text x="648" y="390" text-anchor="end" font-family="'Comic Sans MS','KaiTi','楷体',cursive" font-size="12" fill="#a8a8a8">27</text>
+</svg>

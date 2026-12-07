@@ -26,6 +26,7 @@ It is **not** a reconstruction of any real accident and does not depict real vic
 - **23 achievements**, Steam-style: unlocked / locked / hidden (conditions stay `???` until earned).
 - **Global completion rates** — star the repo to join the statistics (see [Global stats](#global-stats)).
 - **Four languages**, dark UI, mobile friendly, no ads, no tracking.
+- **68 hand-drawn scene sketches**, one per story beat — open the [gallery](sketches/game-index.html) to follow the plot without reading the text.
 
 ## Why it plays like this
 
@@ -112,6 +113,7 @@ MIT License.
 - **23 个成就**，Steam 式：已解锁 / 未解锁 / 隐藏（未达成只显示 `???`）。
 - **全球达成率**：Star 仓库后参与统计。
 - **四国语言**，深色界面，手机可用，无广告、无追踪。
+- **68 张手绘场景图**：每一幕一张，打开[画廊页](sketches/game-index.html)不用读文字也能跟上剧情。
 
 ## 为什么这样设计
 
@@ -172,6 +174,7 @@ MIT 协议。
 - **업적 23개**, Steam 방식: 해금 / 미해금 / 숨김(미달성 시 `???`).
 - **글로벌 달성률**: 저장소에 Star하면 통계에 참여합니다.
 - **4개 언어**, 다크 UI, 모바일 지원, 광고·추적 없음.
+- **손그림 장면 68장**: 각 장면마다 한 장씩, [갤러리](sketches/game-index.html)에서 글 없이도 줄거리를 따라갈 수 있습니다.
 
 ## 왜 이렇게 설계했나
 
@@ -229,6 +232,7 @@ MIT 라이선스.
 - **実績23個**、Steam方式：解除済み／未解除／隠し（未達成は `???`）。
 - **世界の達成率**：リポジトリにStarすると統計に参加できます。
 - **4言語**、ダークUI、モバイル対応、広告・トラッキングなし。
+- **手描きの場面図68枚**：各場面に1枚ずつ、[ギャラリー](sketches/game-index.html)を開けば文字を読まなくても筋が追えます。
 
 ## 設計意図
 
