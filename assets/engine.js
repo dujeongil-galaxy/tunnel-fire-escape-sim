@@ -468,6 +468,21 @@ function tok(s){
     .replace(/\{region\}/g, regionWord);
 }
 
+/* 手绘场景图：每个节点/变体一张，跟着文字一起出现。
+   映射表在 assets/sketches.js（window.SKETCHES），找不到就安静跳过，不影响游戏。 */
+function showSketch(id, vk){
+  var box = $("sketch");
+  if(!box) return;
+  var map = window.SKETCHES || {};
+  var src = map[id + ":" + vk] || map[id];
+  if(!src){ box.style.display = "none"; box.innerHTML = ""; return; }
+  box.innerHTML = '<img src="' + src + '" alt="">';
+  box.style.display = "block";
+}
+function hideSketch(){
+  var box = $("sketch");
+  if(box){ box.style.display = "none"; box.innerHTML = ""; }
+}
 function nodeText(id){
   var pk = P.nodes[id];
   if(!pk) return "";
@@ -551,6 +566,7 @@ function render(id){
   hesitate = 0;
   S.step++;
   vk = g.v ? g.v() : null;
+  showSketch(id, vk);
 
   if(g.sm) S.smoke += g.sm * (RUN ? RUN.smokeRate : 1);
   if(!g.end && !g.dead && mind() <= 0){ paint(); stopTyping(); stopTimer(); return render("d_smoke_generic"); }
