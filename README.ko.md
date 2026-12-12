@@ -76,3 +76,4 @@ MIT 라이선스.
 - [Japan Incident Records](https://dujeongil-galaxy.github.io/jp-attacks/) — 두 사건의 공개 기록
 - [Tunnel Fire Escape Guide](https://dujeongil-galaxy.github.io/tunnel-fire-escape/) — 이 주제의 한 페이지 버전
 - [After the Camps](https://dujeongil-galaxy.github.io/internet-addiction-camps/) — 2016년 자오창 사건 기록
+- [휴대폰 도난 응급 체크리스트](https://dujeongil-galaxy.github.io/phone-stolen-emergency-guide/) — 휴대폰 도난 시 30분 응급 체크리스트

@@ -110,4 +110,5 @@ Sister sites from the same author, linked both ways (order follows repo creation
 - [Japan Incident Records](https://dujeongil-galaxy.github.io/jp-attacks/) — public record of two incidents
 - [Tunnel Fire Escape Guide](https://dujeongil-galaxy.github.io/tunnel-fire-escape/) — the one-page version of this topic
 - [After the Camps](https://dujeongil-galaxy.github.io/internet-addiction-camps/) — the 2016 Zhaodong case, documented
+- [Phone Stolen Emergency Guide](https://dujeongil-galaxy.github.io/phone-stolen-emergency-guide/) — 30-minute stolen-phone emergency checklist
 
