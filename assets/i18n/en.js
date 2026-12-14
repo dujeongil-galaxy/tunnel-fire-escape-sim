@@ -68,7 +68,8 @@ cardLabels:["SEAT","SMOKE FROM","DOOR","OPEN WINDOWS","SMOKE","PEOPLE","GREEN DO
   {n:"Do Crabs Feel Pain?",d:"Notes on pain in crustaceans",u:"https://dujeongil-galaxy.github.io/crab-pain/"},
   {n:"Japan Incident Records",d:"Public record of two incidents and their timelines",u:"https://dujeongil-galaxy.github.io/jp-attacks/"},
   {n:"Tunnel Fire Escape Guide",d:"Three-second decisions, one-minute checklist",u:"https://dujeongil-galaxy.github.io/tunnel-fire-escape/"},
-  {n:"After the Camps",d:"The 2016 Zhaodong case, documented",u:"https://dujeongil-galaxy.github.io/internet-addiction-camps/"}
+  {n:"After the Camps",d:"The 2016 Zhaodong case, documented",u:"https://dujeongil-galaxy.github.io/internet-addiction-camps/"},
+  {n:"Parenting: The Switch Refund Debate",d:"parenting and gaming views after a saved-up console was refunded",u:"https://dujeongil-galaxy.github.io/parenting-switch-refund-debate/"}
   ],
 diff:{
   easy:{name:"LEISURELY",sub:"read at your pace",note:"Text types out, then a 3-second buffer before the timer starts. The 90-second budget is the same for everyone."},

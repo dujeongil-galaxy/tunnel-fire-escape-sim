@@ -80,4 +80,5 @@ MIT 协议。
 - [Japan Incident Records](https://dujeongil-galaxy.github.io/jp-attacks/) — 两起事件的公开记录
 - [Tunnel Fire Escape Guide](https://dujeongil-galaxy.github.io/tunnel-fire-escape/) — 本主题的单页版
 - [After the Camps](https://dujeongil-galaxy.github.io/internet-addiction-camps/) — 2016 年枣强戒网瘾学校事件记录
+- [家庭教育 · Switch 退货话题讨论](https://dujeongil-galaxy.github.io/parenting-switch-refund-debate/) — 攒钱买主机被退的亲子话题讨论
 - [手机被偷了应急清单](https://dujeongil-galaxy.github.io/phone-stolen-emergency-guide/) — 手机被盗30分钟应急清单

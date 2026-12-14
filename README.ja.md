@@ -76,4 +76,5 @@ MITライセンス。
 - [Japan Incident Records](https://dujeongil-galaxy.github.io/jp-attacks/) — 二つの事件の公開記録
 - [Tunnel Fire Escape Guide](https://dujeongil-galaxy.github.io/tunnel-fire-escape/) — この話題の1ページ版
 - [After the Camps](https://dujeongil-galaxy.github.io/internet-addiction-camps/) — 2016年棗強事件の記録
+- [子育て · Switch 返金をめぐる議論](https://dujeongil-galaxy.github.io/parenting-switch-refund-debate/) — 貯めた本体を返品された親子の話題
 - [Phone Stolen Emergency Guide](https://dujeongil-galaxy.github.io/phone-stolen-emergency-guide/) — 30-minute stolen-phone emergency checklist

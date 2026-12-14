@@ -68,7 +68,8 @@ cardLabels:["위치","연기 유입","문","열리는 창","연기","인원","�
   {n:"게는 아플까",d:"갑각류의 통증 관찰 노트",u:"https://dujeongil-galaxy.github.io/crab-pain/"},
   {n:"일본 사건 기록",d:"두 사건의 공개 기록과 타임라인",u:"https://dujeongil-galaxy.github.io/jp-attacks/"},
   {n:"터널 화재 탈출 가이드",d:"3초 판단 + 1분 체크리스트",u:"https://dujeongil-galaxy.github.io/tunnel-fire-escape/"},
-  {n:"인터넷 중독 학교 이후",d:"2016년 자오둥 사건 기록",u:"https://dujeongil-galaxy.github.io/internet-addiction-camps/"}
+  {n:"인터넷 중독 학교 이후",d:"2016년 자오둥 사건 기록",u:"https://dujeongil-galaxy.github.io/internet-addiction-camps/"},
+  {n:"자녀 교육 · Switch 환불 논쟁",d:"모은 돈으로 산 콘솔이 환불된 자녀 교육 논의",u:"https://dujeongil-galaxy.github.io/parenting-switch-refund-debate/"}
   ],
 diff:{
   easy:{name:"여유",sub:"천천히 읽어도 됨",note:"글자가 다 나타난 뒤 3초 더 기다렸다가 타이머가 시작됩니다. 90초 예산은 난이도와 무관하게 같습니다."},

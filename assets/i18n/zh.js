@@ -68,7 +68,8 @@ cardLabels:["位置","烟从哪来","车门","可开窗","烟情","人手","绿�
   {n:"螃蟹有痛觉吗？",d:"甲壳类疼痛观察笔记",u:"https://dujeongil-galaxy.github.io/crab-pain/"},
   {n:"日本恶性事件记录",d:"两起事件的公开记录与时间线",u:"https://dujeongil-galaxy.github.io/jp-attacks/"},
   {n:"隧道火灾怎么逃生",d:"隧道起火自救指南：三秒决策 + 一分钟清单",u:"https://dujeongil-galaxy.github.io/tunnel-fire-escape/"},
-  {n:"戒网瘾学校之后",d:"2016 肇东弑母案记录与时间线",u:"https://dujeongil-galaxy.github.io/internet-addiction-camps/"}
+  {n:"戒网瘾学校之后",d:"2016 肇东弑母案记录与时间线",u:"https://dujeongil-galaxy.github.io/internet-addiction-camps/"},
+  {n:"家庭教育 · Switch 退货话题讨论",d:"攒钱买主机被退的亲子与游戏观讨论",u:"https://dujeongil-galaxy.github.io/parenting-switch-refund-debate/"}
   ],
 diff:{
   easy:{name:"从容",sub:"慢慢读，不赶你",note:"文字逐字呈现后，再缓冲 3 秒才开始计时。90 秒的额度对所有难度都一样，宽限的只是思考时间。"},

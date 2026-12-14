@@ -63,14 +63,14 @@ if (Object.keys(texts).length === Object.keys(FILES).length) {
     check(!/img\.shields\.io\/badge\/i18n-/.test(texts[lang]), `${FILES[lang]} 无整页多语徽章`);
   }
 
-  // 4) 友链数量一致（每语 10 条），URL 集合一致
+  // 4) 友链数量一致（每语 12 条），URL 集合一致
   const urlsByLang = {};
   for (const lang of Object.keys(FILES)) {
     // 只取 ## Friends 段之后的链接，避开顶部 Play 徽章的官网链接
     const friendsPart = texts[lang].split(/^## (?:Friends|友链|친구 사이트|リンク)\s*$/m)[1] || '';
     const urls = [...friendsPart.matchAll(/\]\((https:\/\/dujeongil-galaxy\.github\.io\/[^)]+)\)/g)].map(m => m[1]);
     urlsByLang[lang] = [...new Set(urls)].sort();
-    check(urlsByLang[lang].length === 10, `${FILES[lang]} 友链 10 条（实际 ${urlsByLang[lang].length}）`);
+    check(urlsByLang[lang].length === 12, `${FILES[lang]} 友链 12 条（实际 ${urlsByLang[lang].length}）`);
   }
   const base = urlsByLang.en.join('|');
   for (const lang of Object.keys(FILES)) {

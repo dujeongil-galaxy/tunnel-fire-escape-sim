@@ -68,7 +68,8 @@ cardLabels:["位置","煙の流入","ドア","開く窓","煙","人数","緑の�
   {n:"カニは痛みを感じるか",d:"甲殻類の痛みに関する観察ノート",u:"https://dujeongil-galaxy.github.io/crab-pain/"},
   {n:"日本事件記録",d:"二つの事件の公開記録と時系列",u:"https://dujeongil-galaxy.github.io/jp-attacks/"},
   {n:"トンネル火災 脱出ガイド",d:"3秒判断＋1分チェック",u:"https://dujeongil-galaxy.github.io/tunnel-fire-escape/"},
-  {n:"ネット依存施設のあとで",d:"2016年ザオドン事件の記録",u:"https://dujeongil-galaxy.github.io/internet-addiction-camps/"}
+  {n:"ネット依存施設のあとで",d:"2016年ザオドン事件の記録",u:"https://dujeongil-galaxy.github.io/internet-addiction-camps/"},
+  {n:"子育て · Switch 返金をめぐる議論",d:"貯めた本体を返品された親子の話題",u:"https://dujeongil-galaxy.github.io/parenting-switch-refund-debate/"}
   ],
 diff:{
   easy:{name:"ゆったり",sub:"ゆっくり読んでいい",note:"文字が出きったあと3秒待ってからタイマー開始。90秒の予算はどの難易度でも同じです。"},
