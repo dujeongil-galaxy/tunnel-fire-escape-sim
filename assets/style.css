@@ -5,15 +5,19 @@
   --ok:#3fbf8f; --bad:#e5484d; --warn:#e0a33e;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
+html{height:100%}
 body{
   margin:0;
   background:radial-gradient(120% 70% at 50% -10%, #1a1210 0%, transparent 60%), var(--bg);
   color:var(--text);
   font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC","Hiragino Sans",system-ui,sans-serif;
   line-height:1.85; font-size:16px; display:flex; justify-content:center;
+  /* 允许换行：根站注入的友链区块也是 body 的 flex 子项，必须能换到游戏区下方独占一行 */
+  flex-wrap:wrap; align-content:flex-start; min-height:100%; height:auto;
 }
-#app{width:100%; max-width:720px; min-height:100%; padding:20px 20px 40px; display:flex; flex-direction:column}
+#app{width:100%; max-width:720px; min-height:100vh; padding:20px 20px 40px; display:flex; flex-direction:column}
+/* 友链区块独占整行并恢复自身居中宽度，避免被游戏区挤到右侧、高度被 stretch 锁死导致内容溢出 */
+#friend-links{flex:0 0 100%; width:100%}
 
 /* HUD */
 #hud{position:sticky;top:0;z-index:5;padding:10px 0 12px;
