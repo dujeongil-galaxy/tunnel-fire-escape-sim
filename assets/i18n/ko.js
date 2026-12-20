@@ -36,7 +36,6 @@ ui:{
   starCount:"전 세계 {n}명이 Star",
   starDone:"제출 완료, GitHub 검증 대기 중",
   starGate:"Star한 계정의 제출만 세계 순위에 집계됩니다",
-  linksTitle:"링크",
   scoreBtn:"세계 순위에 기록 제출",
   scoreHint:"기록은 입력하는 것이 아니라 이 판이 만들어 냅니다. 버튼을 누르면 제출용 페이지가 열리고, 본문을 한 글자라도 고치면 서버가 폐기합니다. 수정된 본문과 불가능한 경로는 집계되지 않습니다.",
   pctLocked:"제출해야 순위에 포함됩니다",
@@ -58,19 +57,6 @@ ui:{
 },
 seats:["하단 침대, 통로 쪽","하단 침대, 창가 쪽","상단 침대, 가운데","상단 침대, 통로 쪽"],
 cardLabels:["위치","연기 유입","문","열리는 창","연기","인원","초록 문","비상 밸브"],
-  links:[
-  {n:"ShuangxiuGo",d:"주 5일 근무 등급 조회",u:"https://dujeongil-galaxy.github.io/shuangxiugou/"},
-  {n:"연애 데이터 검증",d:"데이터 검증과 사기 예방 가이드",u:"https://dujeongil-galaxy.github.io/dating-data-factcheck/"},
-  {n:"한국을 좋아하는 이유",d:"고양이와 선의, 맑은 호감에 대하여",u:"https://dujeongil-galaxy.github.io/why-i-like-korea/"},
-  {n:"푸톈계 병원 명단",d:"공개 데이터로 정리한 병원 명단",u:"https://dujeongil-galaxy.github.io/putian-hospital-list/"},
-  {n:"ETC 요금 비교",d:"제조사별 ETC·주행보조 요금",u:"https://dujeongil-galaxy.github.io/etc-fee-comparison/"},
-  {n:"청두 지하철 16년",d:"1개 노선에서 758km까지",u:"https://dujeongil-galaxy.github.io/chengdu-metro-16-years/"},
-  {n:"게는 아플까",d:"갑각류의 통증 관찰 노트",u:"https://dujeongil-galaxy.github.io/crab-pain/"},
-  {n:"일본 사건 기록",d:"두 사건의 공개 기록과 타임라인",u:"https://dujeongil-galaxy.github.io/jp-attacks/"},
-  {n:"터널 화재 탈출 가이드",d:"3초 판단 + 1분 체크리스트",u:"https://dujeongil-galaxy.github.io/tunnel-fire-escape/"},
-  {n:"인터넷 중독 학교 이후",d:"2016년 자오둥 사건 기록",u:"https://dujeongil-galaxy.github.io/internet-addiction-camps/"},
-  {n:"자녀 교육 · Switch 환불 논쟁",d:"모은 돈으로 산 콘솔이 환불된 자녀 교육 논의",u:"https://dujeongil-galaxy.github.io/parenting-switch-refund-debate/"}
-  ],
 diff:{
   easy:{name:"여유",sub:"천천히 읽어도 됨",note:"글자가 다 나타난 뒤 3초 더 기다렸다가 타이머가 시작됩니다. 90초 예산은 난이도와 무관하게 같습니다."},
   normal:{name:"기본",sub:"읽고 바로 판단",note:"글자가 끝나고 1.5초 뒤 타이머가 시작됩니다. 단계당 판단 시간은 기본값. 추천."},

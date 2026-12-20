@@ -1,6 +1,8 @@
 /* 统一友链卡片校验 + 故障注入。
- * 规则（站长 2026-12-10 指令，写死机器强制）：
- *   1. 每个有 <body> 的 HTML 页面必须有统一卡片区（#friend-links + fl-grid）；
+ * 规则（站长 2026-12-10 指令，写死机器强制；2026-12-21 起支持本站整体退出友链）：
+ *   0. 仓库根目录存在 .no-friendlinks 标记时，视为本站已按站长指令移除友链区块，
+ *      跳过第 1~2、4、5 条卡片/源码按钮检查，仅保留 qpet 禁用检查；
+ *   1. 未退出友链时，每个有 <body> 的 HTML 页面必须有统一卡片区（#friend-links + fl-grid）；
  *   2. 卡片数 >= 2，全部带 target="_blank" rel="noopener"；
  *   3. 全站禁止 qpet / QPetGamesWeb / qpetlover.cn（含 HTML、README、i18n）；
  *   4. 不允许残留旧的纯文字链 .fln-net 或未打包的 FLN 区块；
@@ -35,9 +37,16 @@ function check(root) {
   // 纯文档仓库（如 investment-formulas 只有 README）没有 HTML 页面，跳过卡片检查，
   // 但仍然执行下面的 qpet 活链接禁用检查。
   const noHtml = pages.length === 0;
+  // 本站整体退出友链（站长 2026-12-21 指令：删除 sim 站友链区块）
+  const optOutLinks = fs.existsSync(path.join(root, '.no-friendlinks'));
   for (const f of pages) {
     const rel = path.relative(root, f).replace(/\\/g, '/');
     const s = fs.readFileSync(f, 'utf8');
+    if (optOutLinks) {
+      // 已退出友链：只禁止残留旧纯文字链，其余卡片规则不适用
+      if (/class="fln-net"|<!-- FLN:START -->|id="links"[^>]*class="links"/.test(s)) issues.push(rel + ': 退出友链后仍残留友链区块');
+      continue;
+    }
     if (!/<style id="friend-links-cards">[\s\S]*?<\/style>/.test(s)) { issues.push(rel + ': 缺卡片 CSS'); continue; }
     const m = /<section id="friend-links">[\s\S]*?<\/section>/.exec(s);
     if (!m) { issues.push(rel + ': 缺卡片 section'); continue; }
@@ -87,11 +96,11 @@ const tmp = fs.mkdtempSync(path.join(CACHE, 'flink-inject-'));
 try {
   const src = walk(process.cwd()).find(f => /\.html$/.test(f) && /<section id="friend-links">/.test(fs.readFileSync(f, 'utf8')));
   if (!src) {
-    // 纯文档仓库没有 HTML：只验证 qpet 禁用检查本身有效（造一个带 qpet 活链接的 README）
+    // 没有友链区块（纯文档仓库或已退出友链）：只验证 qpet 禁用检查本身有效
     const probe = path.join(tmp, 'README.md');
     fs.writeFileSync(probe, '[qpet](https://qpetlover.cn/QPetGamesWeb/)');
     const detected = check(tmp).some(i => /被禁友链/.test(i));
-    console.log(detected ? '  ✅ 无HTML仓库：qpet 活链接注入被判红' : '  ❌ 无HTML仓库：qpet 注入未被发现');
+    console.log(detected ? '  ✅ 无友链区块：qpet 活链接注入被判红' : '  ❌ 无友链区块：qpet 注入未被发现');
     process.exit(issues.length || !detected ? 1 : 0);
   }
   const rel = path.relative(process.cwd(), src);

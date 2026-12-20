@@ -36,7 +36,6 @@ ui:{
   starCount:"世界で {n} 人がStar",
   starDone:"提出済み・GitHubの照合待ち",
   starGate:"Starしたアカウントの提出のみ世界ランキングに集計されます",
-  linksTitle:"リンク",
   scoreBtn:"世界ランキングに記録を提出",
   scoreHint:"記録は入力するものではなく、この一局が作ります。ボタンを押すと提出用ページが開くので、本文は一文字も変えずにSubmit。本文を編集したもの、経路が成立しないものはサーバー側で破棄されます。",
   pctLocked:"提出するとランキングに反映されます",
@@ -58,19 +57,6 @@ ui:{
 },
 seats:["下段ベッド・通路側","下段ベッド・窓側","上段ベッド・中央","上段ベッド・通路側"],
 cardLabels:["位置","煙の流入","ドア","開く窓","煙","人数","緑のドア","非常バルブ"],
-  links:[
-  {n:"ShuangxiuGo",d:"週休2日の評価を検索",u:"https://dujeongil-galaxy.github.io/shuangxiugou/"},
-  {n:"婚活データ検証",d:"データ検証と詐欺対策ガイド",u:"https://dujeongil-galaxy.github.io/dating-data-factcheck/"},
-  {n:"韓国が好きな理由",d:"猫と善意、澄んだ好意について",u:"https://dujeongil-galaxy.github.io/why-i-like-korea/"},
-  {n:"プティエン系病院リスト",d:"公開データによる病院リスト",u:"https://dujeongil-galaxy.github.io/putian-hospital-list/"},
-  {n:"ETC料金の比較",d:"メーカー別ETC・運転支援の料金",u:"https://dujeongil-galaxy.github.io/etc-fee-comparison/"},
-  {n:"チェンドゥ・メトロ16年",d:"1路線から758kmへの路線網",u:"https://dujeongil-galaxy.github.io/chengdu-metro-16-years/"},
-  {n:"カニは痛みを感じるか",d:"甲殻類の痛みに関する観察ノート",u:"https://dujeongil-galaxy.github.io/crab-pain/"},
-  {n:"日本事件記録",d:"二つの事件の公開記録と時系列",u:"https://dujeongil-galaxy.github.io/jp-attacks/"},
-  {n:"トンネル火災 脱出ガイド",d:"3秒判断＋1分チェック",u:"https://dujeongil-galaxy.github.io/tunnel-fire-escape/"},
-  {n:"ネット依存施設のあとで",d:"2016年ザオドン事件の記録",u:"https://dujeongil-galaxy.github.io/internet-addiction-camps/"},
-  {n:"子育て · Switch 返金をめぐる議論",d:"貯めた本体を返品された親子の話題",u:"https://dujeongil-galaxy.github.io/parenting-switch-refund-debate/"}
-  ],
 diff:{
   easy:{name:"ゆったり",sub:"ゆっくり読んでいい",note:"文字が出きったあと3秒待ってからタイマー開始。90秒の予算はどの難易度でも同じです。"},
   normal:{name:"標準",sub:"読んだら動く",note:"文字が出きって1.5秒後にタイマー開始。1ステップの思考時間は標準値。推奨。"},

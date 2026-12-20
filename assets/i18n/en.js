@@ -36,7 +36,6 @@ ui:{
   starCount:"{n} stars worldwide",
   starDone:"Submitted, awaiting GitHub verification",
   starGate:"Only submissions from accounts that starred the repo are counted",
-  linksTitle:"FRIENDS",
   scoreBtn:"SUBMIT TO GLOBAL BOARD",
   scoreHint:"You do not type a score — the run produces it. The button opens a ready-made GitHub submission; change a single character and the server throws it out. Edited bodies and impossible routes are rejected.",
   pctLocked:"Counted after you submit",
@@ -58,19 +57,6 @@ ui:{
 },
 seats:["lower berth, aisle side","lower berth, window side","upper berth, middle","upper berth, aisle side"],
 cardLabels:["SEAT","SMOKE FROM","DOOR","OPEN WINDOWS","SMOKE","PEOPLE","GREEN DOOR","RELEASE VALVE"],
-  links:[
-  {n:"ShuangxiuGo",d:"Company ratings for real days off",u:"https://dujeongil-galaxy.github.io/shuangxiugou/"},
-  {n:"Dating Data Fact-Check",d:"Fact-checking and scam-prevention guide",u:"https://dujeongil-galaxy.github.io/dating-data-factcheck/"},
-  {n:"Why I Like Korea",d:"On cats, kindness and clear-eyed affection",u:"https://dujeongil-galaxy.github.io/why-i-like-korea/"},
-  {n:"Putian Hospital List",d:"Public-data list to check before a visit",u:"https://dujeongil-galaxy.github.io/putian-hospital-list/"},
-  {n:"ETC Fees, Compared",d:"What automakers charge for ETC and driver assist",u:"https://dujeongil-galaxy.github.io/etc-fee-comparison/"},
-  {n:"Chengdu Metro: 16 Years",d:"One line to 758 km, the network visualised",u:"https://dujeongil-galaxy.github.io/chengdu-metro-16-years/"},
-  {n:"Do Crabs Feel Pain?",d:"Notes on pain in crustaceans",u:"https://dujeongil-galaxy.github.io/crab-pain/"},
-  {n:"Japan Incident Records",d:"Public record of two incidents and their timelines",u:"https://dujeongil-galaxy.github.io/jp-attacks/"},
-  {n:"Tunnel Fire Escape Guide",d:"Three-second decisions, one-minute checklist",u:"https://dujeongil-galaxy.github.io/tunnel-fire-escape/"},
-  {n:"After the Camps",d:"The 2016 Zhaodong case, documented",u:"https://dujeongil-galaxy.github.io/internet-addiction-camps/"},
-  {n:"Parenting: The Switch Refund Debate",d:"parenting and gaming views after a saved-up console was refunded",u:"https://dujeongil-galaxy.github.io/parenting-switch-refund-debate/"}
-  ],
 diff:{
   easy:{name:"LEISURELY",sub:"read at your pace",note:"Text types out, then a 3-second buffer before the timer starts. The 90-second budget is the same for everyone."},
   normal:{name:"DEFAULT",sub:"read, then move",note:"Timer starts 1.5s after the text finishes. Standard thinking time per step."},

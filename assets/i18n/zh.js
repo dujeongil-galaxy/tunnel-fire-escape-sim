@@ -36,7 +36,6 @@ ui:{
   starCount:"全球 {n} 人已 Star",
   starDone:"已提交，等待 GitHub 校验",
   starGate:"只有 Star 过的账号，提交的成绩才计入全球排行",
-  linksTitle:"友 链",
   scoreBtn:"提 交 成 绩 到 全 球 榜",
   scoreHint:"成绩不是你填的，是这一局跑出来的：点下面按钮，GitHub 会开一条已生成好的提交页，正文不要动一个字，直接 Submit。正文被编辑过、或者轨迹对不上，服务端一律判作废。",
   pctLocked:"提交后才计入全球排行",
@@ -58,19 +57,6 @@ ui:{
 },
 seats:["下铺，靠过道","下铺，靠窗","上铺，中间","上铺，靠过道"],
 cardLabels:["位置","烟从哪来","车门","可开窗","烟情","人手","绿门","应急阀"],
-  links:[
-  {n:"双休购",d:"查公司双休评级，避雷单休、大小周、996",u:"https://dujeongil-galaxy.github.io/shuangxiugou/"},
-  {n:"婚恋数据溯源核查",d:"婚恋数据核查与防骗指南",u:"https://dujeongil-galaxy.github.io/dating-data-factcheck/"},
-  {n:"哈韩的一个理由",d:"关于猫、善意与清醒的喜欢",u:"https://dujeongil-galaxy.github.io/why-i-like-korea/"},
-  {n:"莆田系医院名单",d:"公开数据整理的名单，就医前参考",u:"https://dujeongil-galaxy.github.io/putian-hospital-list/"},
-  {n:"车企 ETC 费用对比",d:"各车企 ETC 与智驾订阅收费口径",u:"https://dujeongil-galaxy.github.io/etc-fee-comparison/"},
-  {n:"成都地铁16年",d:"从 1 条线到 758 公里的线网生长",u:"https://dujeongil-galaxy.github.io/chengdu-metro-16-years/"},
-  {n:"螃蟹有痛觉吗？",d:"甲壳类疼痛观察笔记",u:"https://dujeongil-galaxy.github.io/crab-pain/"},
-  {n:"日本恶性事件记录",d:"两起事件的公开记录与时间线",u:"https://dujeongil-galaxy.github.io/jp-attacks/"},
-  {n:"隧道火灾怎么逃生",d:"隧道起火自救指南：三秒决策 + 一分钟清单",u:"https://dujeongil-galaxy.github.io/tunnel-fire-escape/"},
-  {n:"戒网瘾学校之后",d:"2016 肇东弑母案记录与时间线",u:"https://dujeongil-galaxy.github.io/internet-addiction-camps/"},
-  {n:"家庭教育 · Switch 退货话题讨论",d:"攒钱买主机被退的亲子与游戏观讨论",u:"https://dujeongil-galaxy.github.io/parenting-switch-refund-debate/"}
-  ],
 diff:{
   easy:{name:"从容",sub:"慢慢读，不赶你",note:"文字逐字呈现后，再缓冲 3 秒才开始计时。90 秒的额度对所有难度都一样，宽限的只是思考时间。"},
   normal:{name:"默认",sub:"读完就走",note:"文字呈现完毕 + 1.5 秒缓冲开始计时，每步思考时间按原值。推荐。"},

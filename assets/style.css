@@ -5,19 +5,15 @@
   --ok:#3fbf8f; --bad:#e5484d; --warn:#e0a33e;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{height:100%}
+html,body{height:100%}
 body{
   margin:0;
   background:radial-gradient(120% 70% at 50% -10%, #1a1210 0%, transparent 60%), var(--bg);
   color:var(--text);
   font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC","Hiragino Sans",system-ui,sans-serif;
   line-height:1.85; font-size:16px; display:flex; justify-content:center;
-  /* 允许换行：根站注入的友链区块也是 body 的 flex 子项，必须能换到游戏区下方独占一行 */
-  flex-wrap:wrap; align-content:flex-start; min-height:100%; height:auto;
 }
-#app{width:100%; max-width:720px; min-height:100vh; padding:20px 20px 40px; display:flex; flex-direction:column}
-/* 友链区块独占整行并恢复自身居中宽度，避免被游戏区挤到右侧、高度被 stretch 锁死导致内容溢出 */
-#friend-links{flex:0 0 100%; width:100%}
+#app{width:100%; max-width:720px; min-height:100%; padding:20px 20px 40px; display:flex; flex-direction:column}
 
 /* HUD */
 #hud{position:sticky;top:0;z-index:5;padding:10px 0 12px;
@@ -121,16 +117,6 @@ button.opt .idx{color:var(--dim);font-size:12px;margin-right:8px;font-variant-nu
 .scoretip{font-size:11.5px;color:#4a4f5b;margin-top:10px;line-height:1.8;max-width:520px}
 
 .foot{margin-top:32px;font-size:11.5px;color:#4a4f5b;letter-spacing:.06em;line-height:1.9}
-
-/* 友链 */
-.links{margin-top:46px;padding-top:26px;border-top:1px solid var(--line)}
-.links .lhead{font-size:11px;letter-spacing:.3em;color:#5b6273;font-weight:400;margin-bottom:14px}
-.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
-.lcard{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:8px;
-  text-decoration:none;color:var(--text);transition:.18s;background:var(--panel)}
-.lcard:hover{border-color:#3a4152;background:#171a22;transform:translateY(-1px)}
-.lcard b{display:block;font-size:13px;font-weight:500;margin-bottom:5px;color:var(--ember)}
-.lcard span{display:block;font-size:11.5px;color:#6b7280;line-height:1.6}
 
 /* intro */
 #intro{display:flex;flex-direction:column;justify-content:center;min-height:64vh;animation:fade .7s ease both}

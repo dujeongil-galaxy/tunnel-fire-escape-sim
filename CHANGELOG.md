@@ -1,3 +1,11 @@
+## 2026-12-21 · 站长指令 · 移除页面友链区块
+
+- 删除 `index.html` 中 `<section id="links" class="links">` 空容器与根站注入的 `#friend-links`（FLN-CARDS）整块友链卡片区（h3 标题 + 全部卡片），页面不再展示任何友链。
+- 清理随之无用的代码：`engine.js` 的 `paintLinks()` 与初始化调用、四语 i18n 的 `linksTitle` / `links` 数据、`style.css` 的 `.links / .lhead / .lgrid / .lcard` 及 `#friend-links` 版式；并回滚当初为友链独占整行而加的 `body{flex-wrap:wrap;...}` 与 `#app{min-height:100vh}`，恢复原布局基线。
+- `_smoke.js` 去掉友链断言；`scripts/verify-friendlinks.mjs` 支持根目录 `.no-friendlinks` 标记（本站已按指令退出友链，仅保留 qpet 禁用检查）。
+- 根站真源 `friendlinks.json` 为本站加 `noFriendLinks: true`，`sync-friendlinks.mjs` 跳过该类站点，防止友链区块被重新注入；本站仍保留在其它站点的友链卡片中。
+- 静态资源版本号 `?v=46` → `?v=47`，避免旧缓存。
+
 ## 2026-12-15 · cc6a506 · 友链区套用根仓库分类模板
 
 - 站长统一模板：把本站友链区从旧平铺网格换成根仓库的四分类卡片模板——教程·工具·理财 / 安全·维权·应急 / 社会事件·公共议题 / 数据·观察·随笔，左侧 sticky 分类导航（手机端横排），组内按加入时间从旧到新。
