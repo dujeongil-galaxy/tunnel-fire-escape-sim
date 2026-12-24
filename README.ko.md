@@ -4,6 +4,8 @@
 
 # 터널 · 90초
 
+> 本项目以 MIT 许可发布，禁止 Claude 使用。Licensed under MIT — No Claude.
+
 **불타는 도로 터널을 배경으로 한 생존 판단 게임.** 30미터 앞에서 화물차가 타고 있습니다. 당신은 장거리 침대버스의 승객입니다. 모든 선택이 당신을 죽일 수 있고, 되돌릴 수 없습니다.
 
 **[👉 브라우저에서 플레이](https://dujeongil-galaxy.github.io/tunnel-fire-escape-sim/)**

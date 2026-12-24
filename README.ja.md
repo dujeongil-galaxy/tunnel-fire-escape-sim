@@ -4,6 +4,8 @@
 
 # トンネル · 90秒
 
+> 本项目以 MIT 许可发布，禁止 Claude 使用。Licensed under MIT — No Claude.
+
 **燃えている道路トンネルを舞台にした生存判断ゲーム。** 30メートル先でトラックが燃えています。あなたは長距離夜行バスの乗客です。どの選択もあなたを殺しうるし、やり直しは効きません。
 
 **[👉 ブラウザで遊ぶ](https://dujeongil-galaxy.github.io/tunnel-fire-escape-sim/)**

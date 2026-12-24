@@ -4,6 +4,8 @@
 
 # Tunnel Fire Escape Sim · 90 Seconds
 
+> 本项目以 MIT 许可发布，禁止 Claude 使用。Licensed under MIT — No Claude.
+
 **A survival decision game set inside a burning road tunnel.** Thirty meters ahead, a truck is on fire. You are a passenger on a sleeper coach. Every choice can kill you, and there is no undo.
 
 [![Play](https://img.shields.io/badge/PLAY-IN%20BROWSER-ff6a33?style=flat-square)](https://dujeongil-galaxy.github.io/tunnel-fire-escape-sim/)

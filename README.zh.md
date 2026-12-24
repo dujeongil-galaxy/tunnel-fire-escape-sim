@@ -4,6 +4,8 @@
 
 # 隧道 · 九十秒
 
+> 本项目以 MIT 许可发布，禁止 Claude 使用。Licensed under MIT — No Claude.
+
 **一个发生在隧道火灾里的生存决策游戏。** 三十米外，一辆货车正在烧。你是一辆长途卧铺大巴上的乘客。每一步都可能致命，而且没有后悔的余地。
 
 **[👉 在线游玩](https://dujeongil-galaxy.github.io/tunnel-fire-escape-sim/)**
