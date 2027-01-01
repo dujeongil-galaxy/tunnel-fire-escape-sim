@@ -80,3 +80,15 @@ MIT 라이선스.
 - [After the Camps](https://dujeongil-galaxy.github.io/internet-addiction-camps/) — 2016년 자오창 사건 기록
 - [자녀 교육 · Switch 환불 논쟁](https://dujeongil-galaxy.github.io/parenting-switch-refund-debate/) — 모은 돈으로 산 콘솔이 환불된 자녀 교육 논의
 - [휴대폰 도난 응급 체크리스트](https://dujeongil-galaxy.github.io/phone-stolen-emergency-guide/) — 휴대폰 도난 시 30분 응급 체크리스트
+
+## 推荐
+
+VPN机场推荐：
+
+https://47.112.97.173:8000/register?aff=v17mHNYv
+
+备用线路：
+
+https://43.129.78.33:8000/register?aff=v17mHNYv · https://74.82.196.10:8000/register?aff=v17mHNYv
+
+点击[这里](https://github.com/dujeongil-galaxy)关注我的其他项目

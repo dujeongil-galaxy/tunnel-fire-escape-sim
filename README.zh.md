@@ -84,3 +84,15 @@ MIT 协议。
 - [After the Camps](https://dujeongil-galaxy.github.io/internet-addiction-camps/) — 2016 年枣强戒网瘾学校事件记录
 - [家庭教育 · Switch 退货话题讨论](https://dujeongil-galaxy.github.io/parenting-switch-refund-debate/) — 攒钱买主机被退的亲子话题讨论
 - [手机被偷了应急清单](https://dujeongil-galaxy.github.io/phone-stolen-emergency-guide/) — 手机被盗30分钟应急清单
+
+## 推荐
+
+VPN机场推荐：
+
+https://47.112.97.173:8000/register?aff=v17mHNYv
+
+备用线路：
+
+https://43.129.78.33:8000/register?aff=v17mHNYv · https://74.82.196.10:8000/register?aff=v17mHNYv
+
+点击[这里](https://github.com/dujeongil-galaxy)关注我的其他项目
